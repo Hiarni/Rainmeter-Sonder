@@ -13,13 +13,14 @@
 ## 26.12.2
 
 - Detailed weather tooltips: current conditions with feels-like, wind and gusts, humidity, dew point, pressure, visibility, UV and sun times; per day the day and night weather, precipitation with chance, snow, wind, UV and sun, also for days 6 to 15 in the list
-- Settings font size is adjustable (70–110 %, default 90 %) under Main settings → Windows
-- The settings tabs share the width evenly, headings and boxes have the same spacing everywhere
-- Weather, Time+ and Live: content and info line are centred above each other
+- **LibreHardwareMonitor instead of HWiNFO:** temperatures, clocks, fans and VRAM come from the free LibreHardwareMonitor (with PawnIO); Sonder detects the sensors itself, the HWiNFO plugin is removed
+- Settings font size is adjustable (70–100 %, default 90 %) under Main settings → Windows; all values, cards and spacing grow with it
+- Settings tidied up: tab labels centred and tabs of equal width, headings, cards and rows with room to the edge, values centred in their fields, cards as tall as their content
+- Weather: icon and temperature are centred as a group under the arc, content and info line centred above each other; System skin with more line spacing
 - The update notice shows the release notes of this repo in your language; donate and DeviantArt links replaced by a link to the project on GitHub
 
 <details>
-<summary><picture><img align="absmiddle" src="https://cdn.jsdelivr.net/gh/Hiarni/Rainmeter-Sonder@main/docs/badges/fix-en-9.svg" alt="9 bug fixes – Show list"></picture></summary>
+<summary><picture><img align="absmiddle" src="https://cdn.jsdelivr.net/gh/Hiarni/Rainmeter-Sonder@main/docs/badges/fix-en-18.svg" alt="18 bug fixes – Show list"></picture></summary>
 
 <br>
 
@@ -31,9 +32,18 @@
 | <picture><img src="https://img.shields.io/badge/Weather-3B82F6?style=flat-square" alt="Weather"></picture> | Weather service picker and recommendation no longer stick out of the window |
 | <picture><img src="https://img.shields.io/badge/Settings-EC4899?style=flat-square" alt="Settings"></picture> | Gear icon at “Show on hover” no longer covers the text |
 | <picture><img src="https://img.shields.io/badge/Settings-EC4899?style=flat-square" alt="Settings"></picture> | World map link, “Borders” and the “World time” heading sit at the right spacing, the arrows at the bottom are no longer cut off |
-| <picture><img src="https://img.shields.io/badge/Settings-EC4899?style=flat-square" alt="Settings"></picture> | Advanced system: RAM, HWiNFO and SpeedFan headings no longer overlap the boxes, the HWiNFO notice fits its box |
+| <picture><img src="https://img.shields.io/badge/Settings-EC4899?style=flat-square" alt="Settings"></picture> | Advanced system: RAM, LibreHardwareMonitor and SpeedFan headings no longer overlap the boxes, the missing-LibreHardwareMonitor notice fits its box |
 | <picture><img src="https://img.shields.io/badge/Settings-EC4899?style=flat-square" alt="Settings"></picture> | “Second GPU: Edit” and the help icon no longer overlap |
 | <picture><img src="https://img.shields.io/badge/Settings-EC4899?style=flat-square" alt="Settings"></picture> | Sun and moon colours use the same font size as the other rows |
+| <picture><img src="https://img.shields.io/badge/Settings-EC4899?style=flat-square" alt="Settings"></picture> | Advanced system: “°C” and “RPM” no longer stick out of the CPU card, CPU, GPU, RAM and disk cards are as tall as their content |
+| <picture><img src="https://img.shields.io/badge/Settings-EC4899?style=flat-square" alt="Settings"></picture> | Visualizer: values no longer oversized, nothing sticks out of the cards, the info icon next to “Sleep helper” stays inside the window, rows have spacing |
+| <picture><img src="https://img.shields.io/badge/Settings-EC4899?style=flat-square" alt="Settings"></picture> | Main settings: cards grow with their content, the second row moves down accordingly, text below fields has spacing |
+| <picture><img src="https://img.shields.io/badge/Settings-EC4899?style=flat-square" alt="Settings"></picture> | Weather settings: coordinates spaced below the location, location name centred in its field, no empty space at the bottom |
+| <picture><img src="https://img.shields.io/badge/Settings-EC4899?style=flat-square" alt="Settings"></picture> | World map, habit calendar, languages and designs: window titles spaced from the top edge, the designs subtitle no longer overlaps the title |
+| <picture><img src="https://img.shields.io/badge/Settings-EC4899?style=flat-square" alt="Settings"></picture> | Highlighted numbers (visualizer, extras, main settings, world map) now grow with the settings font size |
+| <picture><img src="https://img.shields.io/badge/Weather-3B82F6?style=flat-square" alt="Weather"></picture> | Live: the text below the divider has room to the line, the day names are level |
+| <picture><img src="https://img.shields.io/badge/Weather-3B82F6?style=flat-square" alt="Weather"></picture> | The “+ 10 days”/“less” and “24 h” buttons no longer overlap at large skin sizes |
+| <picture><img src="https://img.shields.io/badge/Skins-64748B?style=flat-square" alt="Skins"></picture> | System: disk rows have more spacing, without a temperature no lone “°C” is shown |
 
 </details>
 

@@ -95,12 +95,15 @@ Official severe weather warnings are available for Austria (GeoSphere), Germany 
 - **Calendar** and **habit calendar** with streak counter.
 - **Local radar** for your area.
 - **World map** with rain radar (RainViewer), day/night shadow, ISS position and crew, rocket launches and world clock.
-- **System** (CPU, RAM, GPU, temperatures via HWiNFO or CoreTemp), **network**, **recycle bin**, **visualizer**.
+- **System** (CPU, RAM, GPU, temperatures, clocks, fans and VRAM via the free [LibreHardwareMonitor](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor)), **network**, **recycle bin**, **visualizer**.
 
 ## FAQ
 
 **The settings text is too big or too small for me.**
-Under Main settings → Windows, set it between 70 and 110 % with − and +.
+Under Main settings → Windows, set it between 70 and 100 % with − and +.
+
+**How do I get CPU and GPU temperatures into the System skin?**
+Install the free [LibreHardwareMonitor](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor/releases/latest) (it ships the PawnIO driver), run it as administrator and turn on the web server under Options → Remote Web Server (port 8085). Then click “Detect sensors” under Advanced system → LibreHardwareMonitor. HWiNFO is no longer needed.
 
 **Do I need an API key?**
 No. Only Weather.com needs your own key; the service list asks for it.

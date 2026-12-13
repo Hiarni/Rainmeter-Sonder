@@ -95,12 +95,15 @@ Das Wetter holt `@Resources\Weather\SonderWeather.ps1` (PowerShell, alle 10 Minu
 - **Kalender** und **Gewohnheits-Kalender** mit Serienzähler.
 - **Radar vor Ort** für deine Umgebung.
 - **Weltkarte** mit Regenradar (RainViewer), Tag-Nacht-Schatten, ISS-Position und Besatzung, Raketenstarts und Weltuhr.
-- **System** (CPU, RAM, GPU, Temperaturen über HWiNFO oder CoreTemp), **Netzwerk**, **Papierkorb**, **Visualizer**.
+- **System** (CPU, RAM, GPU, Temperaturen, Takt, Lüfter und VRAM über das freie [LibreHardwareMonitor](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor)), **Netzwerk**, **Papierkorb**, **Visualizer**.
 
 ## Häufige Fragen
 
 **Die Schrift in den Einstellungen ist mir zu groß oder zu klein.**
-Unter Allgemein → Fenster stellst du sie mit − und + zwischen 70 und 110 % ein.
+Unter Allgemein → Fenster stellst du sie mit − und + zwischen 70 und 100 % ein.
+
+**Wie bekomme ich CPU- und GPU-Temperaturen in den System-Skin?**
+Installiere das kostenlose [LibreHardwareMonitor](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor/releases/latest) (bringt den Treiber PawnIO mit), starte es als Administrator und schalte unter Optionen → Remote Web Server den Webserver ein (Port 8085). Danach unter System erweitert → LibreHardwareMonitor auf „Sensoren erkennen“ klicken. HWiNFO wird nicht mehr gebraucht.
 
 **Brauche ich einen API-Schlüssel?**
 Nein. Nur für Weather.com ist ein eigener Schlüssel nötig; die Auswahl fragt dann danach.

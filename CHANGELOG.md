@@ -13,13 +13,14 @@
 ## 26.12.2
 
 - Ausführliche Tooltips beim Wetter: aktuell mit gefühlter Temperatur, Wind und Böen, Luftfeuchte, Taupunkt, Luftdruck, Sicht, UV und Sonnenzeiten; je Tag Tag- und Nachtwetter, Niederschlag mit Wahrscheinlichkeit, Schnee, Wind, UV und Sonne, auch für die Tage 6 bis 15 in der Liste
-- Schriftgröße der Einstellungen einstellbar (70–110 %, Vorgabe 90 %) unter Allgemein → Fenster
-- Die Reiter der Einstellungen teilen sich die Breite gleichmäßig, Überschriften und Kästen haben überall den gleichen Abstand
-- Weather, Time+ und Live: Inhalt und Infozeile stehen mittig übereinander
+- **LibreHardwareMonitor statt HWiNFO:** Temperaturen, Takt, Lüfter und VRAM kommen aus dem freien LibreHardwareMonitor (mit PawnIO); Sonder erkennt die Sensoren selbst, das HWiNFO-Plugin ist entfernt
+- Schriftgröße der Einstellungen einstellbar (70–100 %, Vorgabe 90 %) unter Allgemein → Fenster; alle Werte, Kacheln und Abstände wachsen mit
+- Einstellungen aufgeräumt: Reiter mittig beschriftet und gleich breit, Überschriften, Kacheln und Zeilen mit Luft zum Rand, Werte mittig in ihren Feldern, Kacheln so hoch wie ihr Inhalt
+- Wetter: Symbol und Temperatur stehen als Gruppe mittig unter dem Bogen, Inhalt und Infozeile mittig übereinander; System-Skin mit mehr Zeilenabstand
 - Update-Hinweis zeigt die Neuerungen aus dem Release dieses Repos in deiner Sprache; Spenden- und DeviantArt-Links ersetzt durch den Link zum Projekt auf GitHub
 
 <details>
-<summary><picture><img align="absmiddle" src="https://cdn.jsdelivr.net/gh/Hiarni/Rainmeter-Sonder@main/docs/badges/fix-de-9.svg" alt="9 Fehlerbehebungen – Liste anzeigen"></picture></summary>
+<summary><picture><img align="absmiddle" src="https://cdn.jsdelivr.net/gh/Hiarni/Rainmeter-Sonder@main/docs/badges/fix-de-18.svg" alt="18 Fehlerbehebungen – Liste anzeigen"></picture></summary>
 
 <br>
 
@@ -31,9 +32,18 @@
 | <picture><img src="https://img.shields.io/badge/Wetter-3B82F6?style=flat-square" alt="Wetter"></picture> | Wetterdienst-Auswahl und Empfehlung ragen nicht mehr aus dem Fenster |
 | <picture><img src="https://img.shields.io/badge/Einstellungen-EC4899?style=flat-square" alt="Einstellungen"></picture> | Zahnrad-Symbol bei „Bei Hover zeigen“ verdeckt den Text nicht mehr |
 | <picture><img src="https://img.shields.io/badge/Einstellungen-EC4899?style=flat-square" alt="Einstellungen"></picture> | Weltkarten-Link, „Grenzen“ und die Überschrift „Weltzeit“ sitzen im richtigen Abstand, die Pfeile unten werden nicht mehr abgeschnitten |
-| <picture><img src="https://img.shields.io/badge/Einstellungen-EC4899?style=flat-square" alt="Einstellungen"></picture> | System erweitert: RAM-, HWiNFO- und SpeedFan-Überschriften überlappen die Kästen nicht mehr, der HWiNFO-Hinweis passt in seinen Kasten |
+| <picture><img src="https://img.shields.io/badge/Einstellungen-EC4899?style=flat-square" alt="Einstellungen"></picture> | System erweitert: RAM-, LibreHardwareMonitor- und SpeedFan-Überschriften überlappen die Kästen nicht mehr, der Hinweis bei fehlendem LibreHardwareMonitor passt in seinen Kasten |
 | <picture><img src="https://img.shields.io/badge/Einstellungen-EC4899?style=flat-square" alt="Einstellungen"></picture> | „Zweite GPU: Ändern“ und das Hilfe-Symbol überlappen sich nicht mehr |
 | <picture><img src="https://img.shields.io/badge/Einstellungen-EC4899?style=flat-square" alt="Einstellungen"></picture> | Sonnen- und Mondfarben haben die gleiche Schriftgröße wie die übrigen Zeilen |
+| <picture><img src="https://img.shields.io/badge/Einstellungen-EC4899?style=flat-square" alt="Einstellungen"></picture> | System erweitert: „°C“ und „RPM“ ragen nicht mehr aus der CPU-Kachel, CPU-, GPU-, RAM- und Disk-Kacheln sind so hoch wie ihr Inhalt |
+| <picture><img src="https://img.shields.io/badge/Einstellungen-EC4899?style=flat-square" alt="Einstellungen"></picture> | Visualizer: Werte nicht mehr übergroß, nichts ragt aus den Kacheln, das Info-Symbol neben „Ruhezustand-Helfer“ bleibt im Fenster, Zeilen mit Abstand |
+| <picture><img src="https://img.shields.io/badge/Einstellungen-EC4899?style=flat-square" alt="Einstellungen"></picture> | Allgemein: die Kacheln wachsen mit ihrem Inhalt, die zweite Reihe rutscht nach, Text unter Feldern hat Abstand |
+| <picture><img src="https://img.shields.io/badge/Einstellungen-EC4899?style=flat-square" alt="Einstellungen"></picture> | Wetter-Einstellungen: Koordinaten mit Abstand unter dem Ort, Ortsname mittig im Feld, kein leerer Rand unten |
+| <picture><img src="https://img.shields.io/badge/Einstellungen-EC4899?style=flat-square" alt="Einstellungen"></picture> | Weltkarte, Gewohnheits-Kalender, Sprachen und Designs: Fenstertitel mit Abstand zum oberen Rand, Untertitel der Designs überlappt den Titel nicht mehr |
+| <picture><img src="https://img.shields.io/badge/Einstellungen-EC4899?style=flat-square" alt="Einstellungen"></picture> | Hervorgehobene Zahlen (Visualizer, Extras, Allgemein, Weltkarte) wachsen jetzt mit der Schriftgröße der Einstellungen |
+| <picture><img src="https://img.shields.io/badge/Wetter-3B82F6?style=flat-square" alt="Wetter"></picture> | Live: der Text unter der Trennlinie hat Abstand zur Linie, die Tagesnamen stehen auf einer Höhe |
+| <picture><img src="https://img.shields.io/badge/Wetter-3B82F6?style=flat-square" alt="Wetter"></picture> | Die Knöpfe „+ 10 Tage“/„weniger“ und „24 Std.“ überlappen sich bei großer Skin-Größe nicht mehr |
+| <picture><img src="https://img.shields.io/badge/Skins-64748B?style=flat-square" alt="Skins"></picture> | System: Laufwerkszeilen mit mehr Abstand, ohne Temperatur steht kein einzelnes „°C“ mehr |
 
 </details>
 

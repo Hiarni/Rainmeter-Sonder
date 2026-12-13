@@ -1,0 +1,103 @@
+# Sonder: Sensoren von LibreHardwareMonitor (Webserver, data.json) erkennen und als Variablen nach LHM-Sensors.inc schreiben.
+# Die System-Skins lesen die Werte dann per WebParser über die SensorId (Rohwert "RawValue", feste Einheiten).
+# Ausgabe: "ok" (Datei neu geschrieben), "same" (nichts geändert) oder "offline" (Webserver nicht erreichbar).
+param([int]$Port = 8085, [string]$Out = (Join-Path $PSScriptRoot '..\LHM-Sensors.inc'), [string]$Json = '')
+$ErrorActionPreference = 'Stop'
+try {
+    if ($Json) { $j = Get-Content -Raw -Encoding UTF8 $Json | ConvertFrom-Json }
+    else { $j = Invoke-RestMethod -Uri "http://127.0.0.1:$Port/data.json" -TimeoutSec 5 -UseBasicParsing }
+} catch { 'offline'; exit 1 }
+
+# Baum flach machen: jede Hardware (auch Unter-Hardware wie der Super-I/O-Chip) mit ihren Sensoren
+$hw = New-Object System.Collections.ArrayList
+function Add-Node($n, $h) {
+    if ($n.HardwareId) { $h = [pscustomobject]@{ Id = [string]$n.HardwareId; Name = [string]$n.Text; Sensors = (New-Object System.Collections.ArrayList) }; [void]$hw.Add($h) }
+    elseif ($n.SensorId -and $h) { [void]$h.Sensors.Add($n) }
+    foreach ($c in @($n.Children)) { if ($c) { Add-Node $c $h } }
+}
+Add-Node $j $null
+
+# erster Sensor des Typs, dessen Name auf eines der Muster passt (Muster der Reihe nach)
+function Find-Sensor($h, [string[]]$types, [string[]]$patterns) {
+    if (-not $h) { return $null }
+    foreach ($p in $patterns) {
+        foreach ($s in $h.Sensors) { if ($types -contains $s.Type -and $s.Text -match $p) { return $s } }
+    }
+    $null
+}
+# SensorId so, wie sie im JSON steht, als Regex-Teil (WebParser sucht danach)
+function Get-Rx($s) { if ($s) { [regex]::Escape(([string]$s.SensorId).Replace('\', '\\')) } else { 'none' } }
+function Get-Raw($s) { if ($s -and "$($s.RawValue)" -match '^-?[\d.]+$') { [double]$s.RawValue } else { $null } }
+
+$v = [ordered]@{}
+$v['lhmFound'] = 1
+$v['lhmPort'] = $Port
+
+# ---- CPU ----
+$cpu = $hw | Where-Object { $_.Id -match '^/(intel|amd|generic)cpu/' } | Select-Object -First 1
+$pkg = Find-Sensor $cpu @('Temperature') @('^CPU Package$', '^Core \(Tctl/Tdie\)$', '^Core \(Tdie\)$', '^Core \(Tctl\)$', '^Core Max$', '^CPU Core$', '.')
+$v['LHM-CPU0-PackageTemp'] = Get-Rx $pkg
+$cpuVolt = Find-Sensor $cpu @('Voltage') @('^CPU Core$', '^Core \(SVI\d TFN\)$', '^Core VIDs$')
+for ($i = 0; $i -lt 32; $i++) {
+    $n = $i + 1
+    $t = Find-Sensor $cpu @('Temperature') @("^(CPU )?Core #$n$")
+    $vid = Find-Sensor $cpu @('Voltage') @("^(CPU )?Core #$n VID$", "^(CPU )?Core #$n$")
+    # AMD Zen meldet keine Temperatur je Kern: dann die Gesamttemperatur zeigen
+    $v["LHM-CPU0-Core$($i)Temp"] = Get-Rx $(if ($t) { $t } else { $pkg })
+    $v["LHM-CPU0-Core$($i)Vid"] = Get-Rx $(if ($vid) { $vid } else { $cpuVolt })
+}
+$v['LHM-CPU0-RingClock'] = Get-Rx (Find-Sensor $cpu @('Clock') @('^(CPU )?Core #1$', '^Cores \(Average\)$', '^(?!Bus).+'))
+# TjMax: Intel = Kerntemperatur + Abstand zu TjMax, AMD Zen 95 °C, sonst 100 °C
+$dist = Get-Raw (Find-Sensor $cpu @('Temperature') @('^(CPU )?Core #1 Distance to TjMax$'))
+$core1 = Get-Raw (Find-Sensor $cpu @('Temperature') @('^(CPU )?Core #1$'))
+$v['LHM-CPU0-TjMax'] = $(if ($null -ne $dist -and $null -ne $core1) { [math]::Round($core1 + $dist) } elseif ($cpu -and $cpu.Id -match 'amd') { 95 } else { 100 })
+$v['lhmCpuName'] = $(if ($cpu) { $cpu.Name } else { '' })
+
+# ---- CPU-Lüfter (Super-I/O auf dem Mainboard) ----
+$fans = @($hw | Where-Object { $_.Id -match '^/(lpc|motherboard|ec)' } | ForEach-Object { $_.Sensors } | Where-Object { $_.Type -eq 'Fan' })
+$fan = ($fans | Where-Object { $_.Text -match 'CPU' } | Select-Object -First 1)
+if (-not $fan) { $fan = ($fans | Where-Object { (Get-Raw $_) -gt 0 } | Select-Object -First 1) }
+if (-not $fan) { $fan = $fans | Select-Object -First 1 }
+$v['LHM-MOBO-CPUFan'] = Get-Rx $fan
+
+# ---- Grafikkarten (Reihenfolge wie in LibreHardwareMonitor) ----
+$gpus = @($hw | Where-Object { $_.Id -match '^/gpu-' })
+for ($g = 0; $g -lt 4; $g++) {
+    $h = $(if ($g -lt $gpus.Count) { $gpus[$g] } else { $null })
+    $p = "LHM-GPU$g-"
+    $v[$p + 'Name'] = $(if ($h) { $h.Name } else { '' })
+    $v[$p + 'Clock'] = Get-Rx (Find-Sensor $h @('Clock') @('^GPU Core$', '^GPU Graphics$', '^GPU'))
+    $v[$p + 'Temp'] = Get-Rx (Find-Sensor $h @('Temperature') @('^GPU Core$', '^GPU'))
+    $v[$p + 'CoreLoad'] = Get-Rx (Find-Sensor $h @('Load') @('^GPU Core$', '^D3D 3D$', '^GPU'))
+    $v[$p + 'MemoryClock'] = Get-Rx (Find-Sensor $h @('Clock') @('^GPU Memory$'))
+    $mem = Find-Sensor $h @('SmallData', 'Data') @('^GPU Memory Used$', '^D3D Dedicated Memory Used$')
+    $v[$p + 'MemoryAlloc'] = Get-Rx $mem
+    # HWiNFO lieferte MB: SmallData ist schon MB, Data ist GB
+    $v[$p + 'MemoryAllocMB'] = $(if ($mem -and $mem.Type -eq 'Data') { 1024 } else { 1 })
+    $v[$p + 'MemoryUsage'] = Get-Rx (Find-Sensor $h @('Load') @('^GPU Memory$', '^D3D Dedicated Memory$'))
+    $v[$p + 'FanSpeed'] = Get-Rx (Find-Sensor $h @('Fan') @('.'))
+    $v[$p + 'FanUsage'] = Get-Rx (Find-Sensor $h @('Control') @('.'))
+    $v[$p + 'VideoClock'] = Get-Rx (Find-Sensor $h @('Clock') @('^GPU Video$', '^GPU Shader$'))
+    $v[$p + 'MemController'] = Get-Rx (Find-Sensor $h @('Load') @('^GPU Memory Controller$', '^GPU Bus$'))
+    $v[$p + 'CoreVoltage'] = Get-Rx (Find-Sensor $h @('Voltage') @('^GPU Core( Voltage)?$', '^GPU'))
+}
+
+# ---- Laufwerke: Buchstabe -> Datenträgernummer -> Speicher-Hardware /<typ>/<nummer> ----
+$byNum = @{}
+foreach ($h in $hw) { if ($h.Id -match '^/(ata|scsi|nvme|usb|sd|mmc|raid|sas|ahci|virtual|disk|hdd|ssd)/(\d+)$') { $byNum[[int]$Matches[2]] = $h } }
+$letters = @{}
+try { foreach ($pt in Get-Partition -ErrorAction Stop | Where-Object { $_.DriveLetter }) { $letters[[string]$pt.DriveLetter] = [int]$pt.DiskNumber } } catch { }
+foreach ($c in [char[]]'ABCDEFGHIJKLMNOPQRSTUVWXYZ') {
+    $h = $(if ($letters.ContainsKey([string]$c)) { $byNum[$letters[[string]$c]] } else { $null })
+    $v["LHM-SMART-Disk$($c)Temp"] = Get-Rx (Find-Sensor $h @('Temperature') @('^Temperature$', '^Temperature #1$', '.'))
+}
+
+$sb = New-Object System.Text.StringBuilder
+[void]$sb.AppendLine('; Von LhmSensors.ps1 erzeugt (LibreHardwareMonitor). Neu erkennen: Einstellungen -> System erweitert -> Sensoren erkennen.')
+[void]$sb.AppendLine('[Variables]')
+foreach ($k in $v.Keys) { [void]$sb.AppendLine("$k=$($v[$k])") }
+$text = $sb.ToString()
+$old = $(if (Test-Path $Out) { [IO.File]::ReadAllText($Out) } else { '' })
+if ($old -eq $text) { 'same'; exit 0 }
+[IO.File]::WriteAllText($Out, $text, [Text.Encoding]::Unicode)
+'ok'
