@@ -6,9 +6,9 @@
 
 **Clean desktop skins for time, weather, calendar, system and world map, brought up to date.**
 
-Choose your weather service · national services suggested per country · official warnings · rain radar on the world map · no API key needed · no tracking
+Choose your weather service · national services suggested per country · coloured weather warnings · "rain from 14:45" · up to 15-day forecast · rain radar on the world map · no API key needed · no tracking
 
-[Download](../../releases/latest) · [How it works](#how-it-works) · [Weather services](#weather-services) · [FAQ](#faq) · [Changes](CHANGELOG.en.md)
+[Download](../../releases/latest) · [How it works](#how-it-works) · [Warning, rain, forecast](#warning-rain-and-15-days) · [Weather services](#weather-services) · [FAQ](#faq) · [Changes](CHANGELOG.en.md)
 
 <sub>Windows 10/11 · <a href="https://www.rainmeter.net">Rainmeter</a> 4.5 or newer · German and English interface · continued from <a href="https://github.com/mpurses/Sonder">Sonder v22.1.0</a> by mpurses</sub>
 
@@ -25,6 +25,22 @@ Choose your weather service · national services suggested per country · offici
 4. Next to "Language/Units" you see **Data: …**. Click it to pick a weather service; below it Sonder shows the service suggested for your country (click to use it).
 
 ![Weather settings with the service list open](docs/screenshots/wetter-einstellungen.png)
+
+## Warning, rain and 15 days
+
+<img src="docs/screenshots/wetter-liste.png" width="340" align="right" alt="Weather with the 15-day list open, warning band, rain preview and source">
+
+Below the forecast there is an info line:
+
+- **Warning band** in the colour of the warning level (yellow, orange, red, purple). Click it to open the weather service's warning page.
+- **Rain in the next 2 hours**, e.g. "Light rain from 14:45", with a small bar per quarter hour. Only shown when something is coming.
+- **Data source and time**, small below.
+
+In the weather settings you can turn each part off and choose the alignment (left, centre, right).
+
+In the **EXTD**, **EXTD2** and **EXTD3** variants, **+ 10 days** below the row opens a list up to day 15 with temperature bars, like phone weather apps. Sonder remembers whether it is open. MET Norway gives about 9 days.
+
+<br clear="right">
 
 ## Weather services
 
@@ -71,6 +87,9 @@ No. Only Weather.com needs your own key; the service list asks for it.
 Middle-click the weather skin to reload. If that does not help, the reason is in `Skins\Sonder\@Resources\Weather\Data\last-error.txt`.
 PowerShell must be able to run scripts; Sonder uses `-ExecutionPolicy Bypass` for this one script only.
 
+**Why do some fonts look different?**
+The original shipped commercial fonts without redistribution rights. They are replaced by free fonts that look alike (list with licenses in `@Resources\Fonts\FONTS.md`). After the update the font choice is reset to the default once.
+
 **Why are there no more ISS pass times?**
 The old service (open-notify) was shut down. ISS position and crew still work.
 
@@ -81,5 +100,6 @@ The original's Google Analytics calls are removed. Weather, location search, rad
 
 - Sonder is by [mpurses](https://github.com/mpurses/Sonder) and contains parts by xxenium (AstroWeather), lilshizzy (Elegance), Kaelri (Enigma), raiguard (Modern Gadgets) and XukaKun. License per the skins: [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/), see [LICENSE.md](LICENSE.md).
 - Weather data: [Open-Meteo](https://open-meteo.com) (CC BY 4.0) with the models of the services listed, [MET Norway](https://api.met.no) (CC BY 4.0), warnings from GeoSphere Austria, DWD via [Bright Sky](https://brightsky.dev) and NWS. Radar: [RainViewer](https://www.rainviewer.com). Location search: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors (Nominatim). IP location: [GeoJS](https://www.geojs.io).
+- Fonts: free fonts under the SIL Open Font License, GUST Font License and Apache 2.0, each listed in [`FONTS.md`](Skins/Sonder/@Resources/Fonts/FONTS.md).
 - Provided without warranty. Always follow official sources for severe weather warnings.
 - Weather.com is a trademark of The Weather Company; Rainmeter-Sonder is not affiliated with any of the services named.

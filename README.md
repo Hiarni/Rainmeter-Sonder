@@ -6,9 +6,9 @@
 
 **Schlichte Desktop-Skins für Uhrzeit, Wetter, Kalender, System und Weltkarte, auf aktuellen Stand gebracht.**
 
-Wetterdienst frei wählbar · nationale Wetterdienste je Land empfohlen · amtliche Warnungen · Regenradar auf der Weltkarte · kein API-Schlüssel nötig · ohne Tracking
+Wetterdienst frei wählbar · nationale Wetterdienste je Land empfohlen · farbige Unwetterwarnungen · „Regen ab 14:45“ · bis 15 Tage Vorhersage · Regenradar auf der Weltkarte · kein API-Schlüssel nötig · ohne Tracking
 
-[Download](../../releases/latest) · [So gehts](#so-gehts) · [Wetterdienste](#wetterdienste) · [Häufige Fragen](#häufige-fragen) · [Änderungen](CHANGELOG.md)
+[Download](../../releases/latest) · [So gehts](#so-gehts) · [Warnung, Regen, Vorhersage](#warnung-regen-und-15-tage) · [Wetterdienste](#wetterdienste) · [Häufige Fragen](#häufige-fragen) · [Änderungen](CHANGELOG.md)
 
 <sub>Windows 10/11 · <a href="https://www.rainmeter.net">Rainmeter</a> 4.5 oder neuer · Oberfläche Deutsch und Englisch · weiterentwickelt aus <a href="https://github.com/mpurses/Sonder">Sonder v22.1.0</a> von mpurses</sub>
 
@@ -25,6 +25,22 @@ Wetterdienst frei wählbar · nationale Wetterdienste je Land empfohlen · amtli
 4. Neben „Language/Units“ steht **Daten: …**. Ein Klick öffnet die Liste der Wetterdienste; darunter steht, welcher Dienst für dein Land empfohlen ist (Klick übernimmt ihn).
 
 ![Wetter-Einstellungen mit geöffneter Dienst-Auswahl](docs/screenshots/wetter-einstellungen.png)
+
+## Warnung, Regen und 15 Tage
+
+<img src="docs/screenshots/wetter-liste.png" width="340" align="right" alt="Wetter mit aufgeklappter 15-Tage-Liste, Warnband, Regen-Vorschau und Quelle">
+
+Unter der Vorhersage steht eine Infozeile:
+
+- **Warnband** in der Farbe der Warnstufe (Gelb, Orange, Rot, Violett). Ein Klick öffnet die Warnseite des Wetterdienstes.
+- **Regen in den nächsten 2 Stunden**, etwa „Leichter Regen ab 14:45“, mit einem kleinen Balken je Viertelstunde. Erscheint nur, wenn etwas kommt.
+- **Datenquelle und Stand**, klein darunter.
+
+In den Wetter-Einstellungen lässt sich jedes Teil abschalten und die Ausrichtung (links, mittig, rechts) wählen.
+
+In den Varianten **EXTD**, **EXTD2** und **EXTD3** klappt **+ 10 Tage** unter der Reihe eine Liste bis Tag 15 auf, mit Temperatur-Balken wie in Handy-Wetter-Apps. Sonder merkt sich, ob sie offen ist. MET Norway liefert etwa 9 Tage.
+
+<br clear="right">
 
 ## Wetterdienste
 
@@ -71,6 +87,9 @@ Nein. Nur für Weather.com ist ein eigener Schlüssel nötig; die Auswahl fragt 
 Mittelklick auf den Wetter-Skin lädt neu. Hilft das nicht, steht der Grund in `Skins\Sonder\@Resources\Weather\Data\last-error.txt`.
 PowerShell muss Skripte starten dürfen; Sonder ruft sie mit `-ExecutionPolicy Bypass` nur für dieses eine Skript auf.
 
+**Warum sehen manche Schriften anders aus als früher?**
+Das Original enthielt kommerzielle Schriften ohne Weitergaberecht. Sie sind durch freie, ähnlich aussehende Schriften ersetzt (Liste mit Lizenzen in `@Resources\Fonts\FONTS.md`). Nach dem Update wird die Schrift-Auswahl einmal auf den Standard gesetzt.
+
 **Warum gibt es keine ISS-Überflugzeiten mehr?**
 Der frühere Dienst (open-notify) ist abgeschaltet. Position und Besatzung der ISS funktionieren weiter.
 
@@ -81,5 +100,6 @@ Die Google-Analytics-Aufrufe des Originals sind entfernt. Für Wetter, Ortssuche
 
 - Sonder stammt von [mpurses](https://github.com/mpurses/Sonder) und enthält Teile von xxenium (AstroWeather), lilshizzy (Elegance), Kaelri (Enigma), raiguard (Modern Gadgets) und XukaKun. Lizenz laut Skins: [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/deed.de), siehe [LICENSE.md](LICENSE.md).
 - Wetterdaten: [Open-Meteo](https://open-meteo.com) (CC BY 4.0) mit den Modellen der genannten Wetterdienste, [MET Norway](https://api.met.no) (CC BY 4.0), Warnungen von GeoSphere Austria, DWD über [Bright Sky](https://brightsky.dev) und NWS. Radar: [RainViewer](https://www.rainviewer.com). Ortssuche: © [OpenStreetMap](https://www.openstreetmap.org/copyright)-Mitwirkende (Nominatim). IP-Ortung: [GeoJS](https://www.geojs.io).
+- Schriften: freie Schriften unter SIL Open Font License, GUST Font License und Apache 2.0, je Schrift aufgeführt in [`FONTS.md`](Skins/Sonder/@Resources/Fonts/FONTS.md).
 - Bereitgestellt ohne Gewähr. Für Unwetterwarnungen immer die offiziellen Stellen beachten.
 - Weather.com ist eine Marke von The Weather Company; Rainmeter-Sonder steht in keiner Verbindung zu den genannten Diensten.

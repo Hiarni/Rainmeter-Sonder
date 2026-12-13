@@ -215,7 +215,9 @@ function New-Daily($days, [string]$offset) {
         $d.moonPhase += $moon.Name; $d.moonPhaseCode += $moon.Code; $d.moonPhaseDay += $moon.Day
         $mr = if ($astro) { Fmt-Iso $astro.moonrise } else { '' }; $ms = if ($astro) { Fmt-Iso $astro.moonset } else { '' }
         $d.moonriseTimeLocal += $mr; $d.moonriseTimeUtc += 0; $d.moonsetTimeLocal += $ms; $d.moonsetTimeUtc += 0
-        $d.narrative += $null; $d.qpf += U-Precip $x.Rain; $d.qpfSnow += U-Snow $x.Snow
+        # Kurztext für "Heute:"/Tooltips (Open-Meteo und MET liefern keinen); ohne Komma, die Skin-Regex trennt daran
+        $pop = if ($null -ne $x.Pop) { ' ' + ((T 'Precipitation {0} %.' 'Niederschlag {0} %.') -f [math]::Round($x.Pop)) } else { '' }
+        $d.narrative += ('{0}. {1} {2}° / {3}°.{4}' -f $Phrase[[int]$x.IconDay], (T 'High/low' 'Höchst/Tiefst'), (U-Temp $x.Max), (U-Temp $x.Min), $pop); $d.qpf += U-Precip $x.Rain; $d.qpfSnow += U-Snow $x.Snow
         $d.sunriseTimeLocal += $sr; $d.sunriseTimeUtc += 0; $d.sunsetTimeLocal += $ss; $d.sunsetTimeUtc += 0
         $d.temperatureMax += U-Temp $x.Max; $d.temperatureMin += U-Temp $x.Min
         $d.validTimeLocal += ($date.ToString("yyyy-MM-dd'T'07:00:00", $Inv) + $offset.Replace(':', '')); $d.validTimeUtc += 0
@@ -223,7 +225,7 @@ function New-Daily($days, [string]$offset) {
             $icon = if ($part -eq 'D') { $x.IconDay } else { $x.IconNight }
             $name = if ($n -eq 0) { if ($part -eq 'D') { T 'Today' 'Heute' } else { T 'Tonight' 'Heute Nacht' } } elseif ($part -eq 'D') { $dn.GetDayName($date.DayOfWeek) } else { (T '{0} night' '{0} Nacht') -f $dn.GetDayName($date.DayOfWeek) }
             $p.cloudCover += $null; $p.dayOrNight += $part; $p.daypartName += $name; $p.iconCode += $icon; $p.iconCodeExtend += $icon * 100
-            $p.narrative += $null; $p.precipChance += $x.Pop; $p.precipType += $(if ($x.Snow -gt 0) { 'snow' } else { 'rain' })
+            $p.narrative += ('{0}. {1} {2}°.{3}' -f $Phrase[[int]$icon], $(if ($part -eq 'D') { T 'High' 'Höchstwert' } else { T 'Low' 'Tiefstwert' }), (U-Temp $(if ($part -eq 'D') { $x.Max } else { $x.Min })), $pop); $p.precipChance += $x.Pop; $p.precipType += $(if ($x.Snow -gt 0) { 'snow' } else { 'rain' })
             $p.qpf += U-Precip ($x.Rain / 2); $p.qpfSnow += U-Snow ($x.Snow / 2); $p.qualifierCode += $null; $p.qualifierPhrase += $null
             $p.relativeHumidity += $null; $p.snowRange += ''; $p.temperature += U-Temp $(if ($part -eq 'D') { $x.Max } else { $x.Min })
             $p.temperatureHeatIndex += U-Temp $x.Max; $p.temperatureWindChill += U-Temp $x.Min; $p.thunderCategory += $null; $p.thunderIndex += 0
@@ -368,7 +370,7 @@ function Get-MetNo {
         $sr = [DateTimeOffset]::Parse($astro.sunrise, $Inv).TimeOfDay; $ss = [DateTimeOffset]::Parse($astro.sunset, $Inv).TimeOfDay
         foreach ($h in @($hours) + $cur) { $h.IsDay = $h.Time.TimeOfDay -ge $sr -and $h.Time.TimeOfDay -lt $ss }
     }
-    [pscustomobject]@{ Current = $cur; Days = @($days | Select-Object -First 10); Hours = @($hours); Offset = $offset; TzAbbr = '' }
+    [pscustomobject]@{ Current = $cur; Days = @($days | Select-Object -First 15); Hours = @($hours); Offset = $offset; TzAbbr = '' }
 }
 
 function Write-Atomic([string]$text, [string]$path = $Out) {
@@ -418,6 +420,25 @@ function Get-Nowcast {
     while ($bars.Count -lt 8) { $bars += 0 }
     @($text, ($bars -join ','))
 }
+# Tage 6-15 für die aufklappbare Liste unter dem Wetter (Data\days.txt), aus der fertigen weather.com-Struktur
+function Write-Days($d) {
+    $lines = @(); $temps = @()
+    for ($i = 5; $i -lt [math]::Min(@($d.dayOfWeek).Count, 15); $i++) {
+        $ic = $d.daypart[0].iconCode[2 * $i]; if ($null -eq $ic) { $ic = $d.daypart[0].iconCode[2 * $i + 1] }
+        $hi = $d.calendarDayTemperatureMax[$i]; $lo = $d.calendarDayTemperatureMin[$i]
+        if ($null -eq $hi -or $null -eq $lo -or $null -eq $ic) { break }
+        $date = [datetime]::ParseExact(([string]$d.validTimeLocal[$i]).Substring(0, 10), 'yyyy-MM-dd', $Inv)
+        $lbl = $Culture.DateTimeFormat.GetAbbreviatedDayName($date.DayOfWeek).TrimEnd('.') + ' ' + $date.Day + $(if ($De) { '.' } else { '' })
+        $lines += "d=$lbl|$ic|$lo|$hi"; $temps += $lo, $hi
+    }
+    $cnt = $lines.Count
+    while ($lines.Count -lt 10) { $lines += 'd=|44|0|0' }
+    $min = 0; $max = 1
+    if ($cnt) { $min = ($temps | Measure-Object -Minimum).Minimum; $max = [math]::Max($min + 1, ($temps | Measure-Object -Maximum).Maximum) }
+    $head = "count=$cnt`nrange=$min|$max`nmore=" + (T "+ $cnt days" "+ $cnt Tage") + "`nless=" + (T '− less' '− weniger') + "`n"
+    Write-Atomic ($head + ($lines -join "`n") + "`nend=1`n") (Join-Path $DataDir 'days.txt')
+}
+
 function Write-Info([string]$cc) {
     $warn = @(@($script:AlertList) | Where-Object { $_ } | Sort-Object { -[int]$_[1] })
     $lvl = 0; $wtext = ''; $wurl = ''
@@ -445,6 +466,7 @@ try {
         try { $tzAbbr = (Get-Json "https://api.weather.com/v3/dateTime?geocode=$Lat,$Lon&format=json&apiKey=$ApiKey").timeZoneAbbreviation } catch {}
         Write-Atomic ($raw.TrimEnd().TrimEnd('}') + ",`"timeZoneAbbreviation`":`"$tzAbbr`"}")
         $place = Get-Place; [void](Get-Alerts $place.countryCode); Write-Info $place.countryCode
+        Write-Days ($raw | ConvertFrom-Json).'v3-wx-forecast-daily-15day'
     } else {
         $w = if ($Provider -eq 'metno') { Get-MetNo } else { Get-OpenMeteo }
         $place = Get-Place
@@ -458,6 +480,7 @@ try {
         }
         Write-Atomic ($obj | ConvertTo-Json -Depth 8 -Compress)
         Write-Info $place.countryCode
+        Write-Days $obj['v3-wx-forecast-daily-15day']
     }
     Remove-Item (Join-Path $DataDir 'last-error.txt') -ErrorAction SilentlyContinue
     exit 0

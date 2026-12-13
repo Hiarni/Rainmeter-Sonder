@@ -16,6 +16,10 @@
 - Die Wetter-Einstellungen empfehlen den passenden Dienst für das Land deines Orts, ein Klick übernimmt ihn
 - Amtliche Unwetterwarnungen für Österreich, Deutschland und die USA
 - Läuft ohne API-Schlüssel; Wettertexte in Deutsch oder Englisch
+- Infozeile unter dem Wetter: farbiges Warnband (Klick öffnet die Warnseite), „Regen ab 14:45“ mit Balken für die nächsten 2 Stunden, Datenquelle und Stand; jedes Teil abschaltbar, Ausrichtung links, mittig oder rechts
+- Vorhersage bis 15 Tage: „+ 10 Tage“ klappt eine Liste mit Temperatur-Balken auf (EXTD, EXTD2, EXTD3)
+- Freie Schriften statt kommerzieller: 30 Schriften ohne Weitergaberecht durch ähnliche freie ersetzt, Lizenzen in `Fonts/FONTS.md`
+- Tagestexte („Heute: …“) und Tooltips zeigen wieder Wetter, Höchst-/Tiefstwert und Niederschlag
 
 <details>
 <summary><picture><img align="absmiddle" src="docs/badges/fix-de-10.svg" alt="10 Fehlerbehebungen – Liste anzeigen"></picture></summary>

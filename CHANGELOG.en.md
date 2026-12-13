@@ -16,6 +16,10 @@
 - The weather settings suggest the right service for your location's country; one click uses it
 - Official severe weather warnings for Austria, Germany and the US
 - Works without an API key; weather texts in German or English
+- Info line below the weather: coloured warning band (click opens the warning page), "rain from 14:45" with bars for the next 2 hours, data source and time; each part can be turned off, aligned left, centre or right
+- Forecast up to 15 days: "+ 10 days" opens a list with temperature bars (EXTD, EXTD2, EXTD3)
+- Free fonts instead of commercial ones: 30 fonts without redistribution rights replaced by similar free fonts, licenses in `Fonts/FONTS.md`
+- Day texts ("Today: …") and tooltips show weather, high/low and precipitation again
 
 <details>
 <summary><picture><img align="absmiddle" src="docs/badges/fix-en-10.svg" alt="10 bug fixes – Show list"></picture></summary>
