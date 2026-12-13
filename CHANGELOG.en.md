@@ -1,0 +1,42 @@
+<div align="center">
+
+<img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1e9-1f1ea.svg" width="18" alt="DE"> <a href="CHANGELOG.md">Deutsch</a> &nbsp;·&nbsp; <img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ec-1f1e7.svg" width="18" alt="GB"> <b>English</b>
+
+# Changes
+
+**Everything new in Sonder for Rainmeter, newest version first.**
+
+[README](README.en.md)
+
+</div>
+
+## 26.12.0
+
+- Choose your weather service: Open-Meteo automatic, 14 national weather services (GeoSphere, DWD, MeteoSchweiz, Météo-France …), MET Norway or Weather.com with your own key
+- The weather settings suggest the right service for your location's country; one click uses it
+- Official severe weather warnings for Austria, Germany and the US
+- Works without an API key; weather texts in German or English
+
+<details>
+<summary><picture><img align="absmiddle" src="docs/badges/fix-en-10.svg" alt="10 bug fixes – Show list"></picture></summary>
+
+<br>
+
+| Area | What is better now |
+|:--|:--|
+| <picture><img src="https://img.shields.io/badge/Weather-3B82F6?style=flat-square" alt="Weather"></picture> | Weather no longer stays empty: the bundled Weather.com key was blocked, data now comes without a key |
+| <picture><img src="https://img.shields.io/badge/Weather-3B82F6?style=flat-square" alt="Weather"></picture> | If the weather service is briefly down, the last values stay instead of disappearing |
+| <picture><img src="https://img.shields.io/badge/Weather-3B82F6?style=flat-square" alt="Weather"></picture> | Weather.com now takes your own key; the broken automatic key lookup is gone |
+| <picture><img src="https://img.shields.io/badge/Location-10B981?style=flat-square" alt="Location"></picture> | Auto-Detect Location finds your place again (it used a Google search that no longer works) |
+| <picture><img src="https://img.shields.io/badge/Location-10B981?style=flat-square" alt="Location"></picture> | Location search returns results again (OpenStreetMap rejected the old request) |
+| <picture><img src="https://img.shields.io/badge/Radar-14B8A6?style=flat-square" alt="Radar"></picture> | The rain radar on the world map shows data again and lines up with the countries |
+| <picture><img src="https://img.shields.io/badge/ISS-8B5CF6?style=flat-square" alt="ISS"></picture> | The ISS crew is up to date again |
+| <picture><img src="https://img.shields.io/badge/ISS-8B5CF6?style=flat-square" alt="ISS"></picture> | The ISS pass times, whose service was shut down, no longer show junk |
+| <picture><img src="https://img.shields.io/badge/Privacy-EF4444?style=flat-square" alt="Privacy"></picture> | No more Google Analytics when opening calendar, weather, system and settings |
+| <picture><img src="https://img.shields.io/badge/Updates-F59E0B?style=flat-square" alt="Updates"></picture> | The update check looks at this repo instead of the old original |
+
+</details>
+
+## 22.1.0
+
+- Starting point: [Sonder v22.1.0](https://github.com/mpurses/Sonder/releases) by mpurses

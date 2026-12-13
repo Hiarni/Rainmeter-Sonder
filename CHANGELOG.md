@@ -1,0 +1,42 @@
+<div align="center">
+
+<img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1e9-1f1ea.svg" width="18" alt="DE"> <b>Deutsch</b> &nbsp;·&nbsp; <img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ec-1f1e7.svg" width="18" alt="GB"> <a href="CHANGELOG.en.md">English</a>
+
+# Änderungen
+
+**Alle Neuerungen in Sonder für Rainmeter, die neueste Version zuerst.**
+
+[README](README.md)
+
+</div>
+
+## 26.12.0
+
+- Wetterdienst frei wählbar: Open-Meteo automatisch, 14 nationale Wetterdienste (GeoSphere, DWD, MeteoSchweiz, Météo-France …), MET Norway oder Weather.com mit eigenem Schlüssel
+- Die Wetter-Einstellungen empfehlen den passenden Dienst für das Land deines Orts, ein Klick übernimmt ihn
+- Amtliche Unwetterwarnungen für Österreich, Deutschland und die USA
+- Läuft ohne API-Schlüssel; Wettertexte in Deutsch oder Englisch
+
+<details>
+<summary><picture><img align="absmiddle" src="docs/badges/fix-de-10.svg" alt="10 Fehlerbehebungen – Liste anzeigen"></picture></summary>
+
+<br>
+
+| Bereich | Was jetzt besser ist |
+|:--|:--|
+| <picture><img src="https://img.shields.io/badge/Wetter-3B82F6?style=flat-square" alt="Wetter"></picture> | Das Wetter bleibt nicht mehr leer: der mitgelieferte Weather.com-Schlüssel war gesperrt, jetzt kommen die Daten ohne Schlüssel |
+| <picture><img src="https://img.shields.io/badge/Wetter-3B82F6?style=flat-square" alt="Wetter"></picture> | Fällt der Wetterdienst kurz aus, bleiben die letzten Werte stehen statt zu verschwinden |
+| <picture><img src="https://img.shields.io/badge/Wetter-3B82F6?style=flat-square" alt="Wetter"></picture> | Weather.com nimmt jetzt einen eigenen Schlüssel an; der kaputte automatische Schlüssel-Abruf ist weg |
+| <picture><img src="https://img.shields.io/badge/Ort-10B981?style=flat-square" alt="Ort"></picture> | Auto-Detect Location findet den Ort wieder (vorher über eine Google-Suche, die nicht mehr geht) |
+| <picture><img src="https://img.shields.io/badge/Ort-10B981?style=flat-square" alt="Ort"></picture> | Die Ortssuche liefert wieder Treffer (OpenStreetMap lehnte die alte Abfrage ab) |
+| <picture><img src="https://img.shields.io/badge/Radar-14B8A6?style=flat-square" alt="Radar"></picture> | Das Regenradar auf der Weltkarte zeigt wieder Daten und liegt genau auf den Ländern |
+| <picture><img src="https://img.shields.io/badge/ISS-8B5CF6?style=flat-square" alt="ISS"></picture> | Die ISS-Besatzung ist wieder aktuell |
+| <picture><img src="https://img.shields.io/badge/ISS-8B5CF6?style=flat-square" alt="ISS"></picture> | Die abgeschalteten ISS-Überflugzeiten zeigen keinen Unsinn mehr an |
+| <picture><img src="https://img.shields.io/badge/Datenschutz-EF4444?style=flat-square" alt="Datenschutz"></picture> | Kein Google Analytics mehr beim Öffnen von Kalender, Wetter, System und Einstellungen |
+| <picture><img src="https://img.shields.io/badge/Updates-F59E0B?style=flat-square" alt="Updates"></picture> | Die Update-Prüfung schaut auf dieses Repo statt auf das alte Original |
+
+</details>
+
+## 22.1.0
+
+- Ausgangsstand: [Sonder v22.1.0](https://github.com/mpurses/Sonder/releases) von mpurses

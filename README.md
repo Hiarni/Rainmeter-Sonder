@@ -1,83 +1,85 @@
-<h1 align="center">
-  Sonder - <a href="https://www.rainmeter.net/">Rainmeter</a> skin
-  <br>
-</h1>
-<h4 align="center">Download from Github or DeviantArt...</h4>
-<p align="center">
-   <a href="https://github.com/mpurses/Sonder/releases">
-    <img alt="GitHub Downloads" src="https://img.shields.io/github/downloads/mpurses/Sonder/total?colorB=699B73&style=for-the-badge&logo=github">
-  </a>
-  <a href="https://www.deviantart.com/michaelpurses/art/Sonder-Rainmeter-skin-838147223">
-    <img alt="DeviantArt Downloads" src="https://img.shields.io/badge/dynamic/json?logo=deviantart&label=Downloads&color=05cc47&style=for-the-badge&query=%24.community.statistics._attributes.downloads&url=https%3A%2F%2Fbackend.deviantart.com%2Foembed%3Furl%3Dhttps%253A%252F%252Fwww.deviantart.com%252Fmichaelpurses%252Fart%252FSonder-Rainmeter-skin-838147223%26format%3Djson">
-  </a>   
-  <img src="https://raw.githubusercontent.com/mpurses/Sonder/master/Plugins/Screenshots/Sonder-v21.11.png">
-</p>
- 
+<div align="center">
 
-Sonder is a [Rainmeter](https://www.rainmeter.net/) skin with the essentials...  
+<img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1e9-1f1ea.svg" width="18" alt="DE"> <b>Deutsch</b> &nbsp;·&nbsp; <img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ec-1f1e7.svg" width="18" alt="GB"> <a href="README.en.md">English</a>
 
-### Time and Date  
-- 12hr, 24hr, vertical and horizontal layout, custom colors, scaling, and formatting.  
-- Handwritten skin (Laro mod)  
-- Large Date skin (Ageo mod)  
-- Global Date and more...  
-  
-### Weather  
-- Gets data from Weather Channel website (updated for August 2020 Weather Channel API) 
-- Click current temperature to open the settings to customize.  
-- Hourly info displayed on hover. 
-- Change any text or icon color. 
-- 8 variants  
- 
-### Calendar
-- Minimal Monthly Calendar  
-- Options for Sunday/Monday first, open Google Calendar, and To-do List.  
+# Sonder für Rainmeter
 
-### Everyday Habit Calendar and Tracker  
-- A full year calendar to help you stay on top of your daily habits or goals.  
-- Keeps track of your current streak number (days without breaking the chain)  
-- Month-view to track individual habits.  
-- Settings for customizing any color and open at a certain time as a reminder.  
+**Schlichte Desktop-Skins für Uhrzeit, Wetter, Kalender, System und Weltkarte, auf aktuellen Stand gebracht.**
 
-### World Map - with ISS, Rocket Launches, Clock, Radar...  
-- Track the international Space Station on a map and data on when it passes over your area.  
-- Data on the next 5 Rocket Launches.  
-- World Clock.  
-- Weather Radar Data.  
-- Dynamic Day/Night Shadow.  
+Wetterdienst frei wählbar · nationale Wetterdienste je Land empfohlen · amtliche Warnungen · Regenradar auf der Weltkarte · kein API-Schlüssel nötig · ohne Tracking
 
-### System  
-- Overall CPU % and RAM usage. (GPU%, Swap, and Core Temp options available in settings)  
-- Advanced System stats skin using HWINFO (based off raiguard's Modern Gadgets code)  
-- Click on System text to open Task Manager.  
-- Ability to change bar color, height, width, and scale.  
-- Volume, Brightness, Wifi, Bluetooth, Power, Restart, Sleep, & Lock controls
+[Download](../../releases/latest) · [So gehts](#so-gehts) · [Wetterdienste](#wetterdienste) · [Häufige Fragen](#häufige-fragen) · [Änderungen](CHANGELOG.md)
 
-### Network Graph   
-- Network info and automatic adjusting graph/text of up/down usage.  
-- Click on graph to open Resource Monitor  
-- Ability to change any color  
+<sub>Windows 10/11 · <a href="https://www.rainmeter.net">Rainmeter</a> 4.5 oder neuer · Oberfläche Deutsch und Englisch · weiterentwickelt aus <a href="https://github.com/mpurses/Sonder">Sonder v22.1.0</a> von mpurses</sub>
 
-### Recycle bin  
-- Right Click to empty, Left Click to Open. 
+</div>
 
-### Dot-based Visualizer (based on code by XukaKun)  
-- Dots > Bars
+![Wetter-Skin mit 5-Tage-Vorhersage, Sonnen- und Mondbahn](docs/screenshots/wetter.png)
 
-### Wallpaper  
-https://raw.githubusercontent.com/mpurses/Sonder/master/Skins/Sonder/Wallpapers/Trees-22.jpg 
+## So gehts
 
-### Centered/Transparent Taskbar  
-TaskbarX: https://chrisandriessen.nl/taskbarx/  
+1. [Rainmeter](https://www.rainmeter.net) (4.5 oder neuer) installieren.
+2. Aus den [Releases](../../releases/latest) **`Sonder-v….rmskin`** laden und doppelklicken. Bei der ersten Installation das Layout **Sonder Layout** laden lassen.
+   Bei einem Update bleiben deine Einstellungen in `Variables.inc` erhalten.
+3. Auf die aktuelle Temperatur klicken: die Wetter-Einstellungen öffnen sich. Ort eintragen oder **Auto-Detect Location** einschalten.
+4. Neben „Language/Units“ steht **Daten: …**. Ein Klick öffnet die Liste der Wetterdienste; darunter steht, welcher Dienst für dein Land empfohlen ist (Klick übernimmt ihn).
 
-## Requirements
-Rainmeter 4.3 or newer: https://www.rainmeter.net  
-System supports [CoreTemp](https://www.alcpu.com/CoreTemp/) for CPU core temperatures and [HWINFO](https://www.hwinfo.com/) for others.
+![Wetter-Einstellungen mit geöffneter Dienst-Auswahl](docs/screenshots/wetter-einstellungen.png)
 
-## Installation Instructions
-Download the .RMSKIN package from here or Deviantart: [![Github All Releases](https://img.shields.io/github/downloads/mpurses/Sonder/total?colorB=699B73&style=for-the-badge&logo=github)](https://github.com/mpurses/Sonder/releases) [![DeviantArt All Releases](https://img.shields.io/badge/dynamic/json?logo=deviantart&label=Downloads&color=05cc47&style=for-the-badge&query=%24.community.statistics._attributes.downloads&url=https%3A%2F%2Fbackend.deviantart.com%2Foembed%3Furl%3Dhttps%253A%252F%252Fwww.deviantart.com%252Fmichaelpurses%252Fart%252FSonder-Rainmeter-skin-838147223%26format%3Djson)](https://www.deviantart.com/michaelpurses/art/Sonder-Rainmeter-skin-838147223)  
-Make sure you have Rainmeter installed, then simply open the file to install the suite. It is recommended that you load the included layout if it is your first time installing. If you are updating from a prior version, you do not need to load the layout.  
-  
-## Contact me and other projects  
-https://www.michaelpurses.com/   
+## Wetterdienste
 
+| Auswahl | Quelle | Gebiet |
+|:--|:--|:--|
+| Open-Meteo · automatisch | bestes Modell für den Ort | weltweit |
+| GeoSphere Austria | Österreichs Wetterdienst | AT |
+| Deutscher Wetterdienst | ICON | DE |
+| MeteoSchweiz | ICON-CH | CH · LI |
+| Météo-France | AROME / ARPEGE | FR |
+| ItaliaMeteo | ICON-2I | IT |
+| KNMI | HARMONIE | NL · BE |
+| DMI | HARMONIE | DK |
+| MET Nordic | MET Norway über Open-Meteo | NO · SE · FI |
+| Met Office | UKMO | GB · IE |
+| NOAA | GFS | US |
+| Environment Canada | GEM | CA |
+| JMA | Japans Wetterdienst | JP |
+| BOM | ACCESS | AU |
+| ECMWF | IFS | weltweit |
+| MET Norway API | direkt von api.met.no | weltweit |
+| Weather.com | braucht einen eigenen API-Schlüssel | weltweit |
+
+Die nationalen Modelle kommen über [Open-Meteo](https://open-meteo.com). Liegt ein Ort außerhalb des Gebiets eines Modells, nimmt Sonder automatisch das beste Modell für den Ort.
+Amtliche Unwetterwarnungen gibt es für Österreich (GeoSphere), Deutschland (DWD über Bright Sky) und die USA (NWS).
+
+Das Wetter holt `@Resources\Weather\SonderWeather.ps1` (PowerShell, alle 10 Minuten) und legt es in `@Resources\Weather\Data` ab. Fällt ein Dienst aus, bleiben die letzten Daten stehen; der Grund steht in `Data\last-error.txt`.
+
+## Weitere Skins
+
+- **Uhrzeit und Datum**: 12/24 h, waagrecht oder senkrecht, Handschrift- und Groß-Varianten, Weltzeit.
+- **Kalender** und **Gewohnheits-Kalender** mit Serienzähler.
+- **Weltkarte** mit Regenradar (RainViewer), Tag-Nacht-Schatten, ISS-Position und Besatzung, Raketenstarts und Weltuhr.
+- **System** (CPU, RAM, GPU, Temperaturen über HWiNFO oder CoreTemp), **Netzwerk**, **Papierkorb**, **Visualizer**.
+
+![Weltkarte mit Regenradar und Tag-Nacht-Schatten](docs/screenshots/weltkarte-radar.png)
+
+## Häufige Fragen
+
+**Brauche ich einen API-Schlüssel?**
+Nein. Nur für Weather.com ist ein eigener Schlüssel nötig; die Auswahl fragt dann danach.
+
+**Das Wetter zeigt nichts an.**
+Mittelklick auf den Wetter-Skin lädt neu. Hilft das nicht, steht der Grund in `Skins\Sonder\@Resources\Weather\Data\last-error.txt`.
+PowerShell muss Skripte starten dürfen; Sonder ruft sie mit `-ExecutionPolicy Bypass` nur für dieses eine Skript auf.
+
+**Warum gibt es keine ISS-Überflugzeiten mehr?**
+Der frühere Dienst (open-notify) ist abgeschaltet. Position und Besatzung der ISS funktionieren weiter.
+
+**Sendet Sonder Daten an Dritte?**
+Die Google-Analytics-Aufrufe des Originals sind entfernt. Für Wetter, Ortssuche, Radar und ISS werden nur die jeweiligen Dienste mit Koordinaten oder Suchbegriff abgefragt.
+
+## Lizenz und Rechtliches
+
+- Sonder stammt von [mpurses](https://github.com/mpurses/Sonder) und enthält Teile von xxenium (AstroWeather), lilshizzy (Elegance), Kaelri (Enigma), raiguard (Modern Gadgets) und XukaKun. Lizenz laut Skins: [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/deed.de), siehe [LICENSE.md](LICENSE.md).
+- Wetterdaten: [Open-Meteo](https://open-meteo.com) (CC BY 4.0) mit den Modellen der genannten Wetterdienste, [MET Norway](https://api.met.no) (CC BY 4.0), Warnungen von GeoSphere Austria, DWD über [Bright Sky](https://brightsky.dev) und NWS. Radar: [RainViewer](https://www.rainviewer.com). Ortssuche: © [OpenStreetMap](https://www.openstreetmap.org/copyright)-Mitwirkende (Nominatim). IP-Ortung: [GeoJS](https://www.geojs.io).
+- Bereitgestellt ohne Gewähr. Für Unwetterwarnungen immer die offiziellen Stellen beachten.
+- Weather.com ist eine Marke von The Weather Company; Rainmeter-Sonder steht in keiner Verbindung zu den genannten Diensten.
