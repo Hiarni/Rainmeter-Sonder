@@ -10,6 +10,28 @@
 
 </div>
 
+## 26.12.3
+
+- Settings fit at 100 % font size too: info icons, input fields and hints stay inside their cards, cards and windows grow with their content
+- Weather: day name and date are cleanly spaced at every size, the rain preview wraps in narrow skins instead of being cut off
+
+<details>
+<summary><picture><img align="absmiddle" src="https://cdn.jsdelivr.net/gh/Hiarni/Rainmeter-Sonder@main/docs/badges/fix-en-7.svg" alt="7 bug fixes – Show list"></picture></summary>
+
+<br>
+
+| Area | What is better now |
+|:--|:--|
+| <picture><img src="https://img.shields.io/badge/Settings-EC4899?style=flat-square" alt="Settings"></picture> | Advanced system: the info icons next to “Average CPU usage”, “Hide drives” and “Hide elements” no longer stick out of the card at 100 % |
+| <picture><img src="https://img.shields.io/badge/Settings-EC4899?style=flat-square" alt="Settings"></picture> | Visualizer: “Preview mode” and “Sleep helper” stay inside the card together with their info icon, however wide the tabs get |
+| <picture><img src="https://img.shields.io/badge/Settings-EC4899?style=flat-square" alt="Settings"></picture> | Weather settings: the location field is wider, places like “Annaberg, Salzburg” are no longer shortened |
+| <picture><img src="https://img.shields.io/badge/Settings-EC4899?style=flat-square" alt="Settings"></picture> | World map: the “World time” card and the window grow with their content, “Time zones” no longer sits on the edge |
+| <picture><img src="https://img.shields.io/badge/Settings-EC4899?style=flat-square" alt="Settings"></picture> | General: the hints under Network and Theme presets wrap cleanly inside their card |
+| <picture><img src="https://img.shields.io/badge/Weather-3B82F6?style=flat-square" alt="Weather"></picture> | EXTD, EXTD2, EXTD3 and Live: day name and date no longer touch at small sizes |
+| <picture><img src="https://img.shields.io/badge/Weather-3B82F6?style=flat-square" alt="Weather"></picture> | The rain preview (“Light snow from 23:30”) wraps onto two lines in narrow skins instead of being cut off with “…” |
+
+</details>
+
 ## 26.12.2
 
 - Detailed weather tooltips: current conditions with feels-like, wind and gusts, humidity, dew point, pressure, visibility, UV and sun times; per day the day and night weather, precipitation with chance, snow, wind, UV and sun, also for days 6 to 15 in the list

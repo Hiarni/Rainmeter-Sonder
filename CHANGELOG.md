@@ -10,6 +10,28 @@
 
 </div>
 
+## 26.12.3
+
+- Einstellungen passen auch bei 100 % Schriftgröße: Info-Symbole, Eingabefelder und Hinweise bleiben in ihren Kacheln, Kacheln und Fenster wachsen mit dem Inhalt
+- Wetter: Tagesname und Datum haben in jeder Größe sauberen Abstand, die Regen-Vorschau bricht in schmalen Skins um statt abgeschnitten zu werden
+
+<details>
+<summary><picture><img align="absmiddle" src="https://cdn.jsdelivr.net/gh/Hiarni/Rainmeter-Sonder@main/docs/badges/fix-de-7.svg" alt="7 Fehlerbehebungen – Liste anzeigen"></picture></summary>
+
+<br>
+
+| Bereich | Was jetzt besser ist |
+|:--|:--|
+| <picture><img src="https://img.shields.io/badge/Einstellungen-EC4899?style=flat-square" alt="Einstellungen"></picture> | System erweitert: die Info-Symbole bei „Durchschnittliche CPU-Last“, „Laufwerke ausblenden“ und „Elemente ausblenden“ stehen bei 100 % nicht mehr über dem Kachelrand |
+| <picture><img src="https://img.shields.io/badge/Einstellungen-EC4899?style=flat-square" alt="Einstellungen"></picture> | Visualizer: „Vorschaumodus“ und „Ruhezustand-Helfer“ bleiben samt Info-Symbol in der Kachel, egal wie breit die Reiter werden |
+| <picture><img src="https://img.shields.io/badge/Einstellungen-EC4899?style=flat-square" alt="Einstellungen"></picture> | Wetter-Einstellungen: das Standortfeld ist breiter, Orte wie „Annaberg, Salzburg“ werden nicht mehr gekürzt |
+| <picture><img src="https://img.shields.io/badge/Einstellungen-EC4899?style=flat-square" alt="Einstellungen"></picture> | Weltkarte: die Kachel „Weltzeit“ und das Fenster wachsen mit dem Inhalt, „Zeitzonen“ sitzt nicht mehr auf dem Rand |
+| <picture><img src="https://img.shields.io/badge/Einstellungen-EC4899?style=flat-square" alt="Einstellungen"></picture> | Allgemein: die Hinweise unter Netzwerk und Design-Vorlagen brechen sauber innerhalb der Kachel um |
+| <picture><img src="https://img.shields.io/badge/Wetter-3B82F6?style=flat-square" alt="Wetter"></picture> | EXTD, EXTD2, EXTD3 und Live: Tagesname und Datum berühren sich bei kleiner Größe nicht mehr |
+| <picture><img src="https://img.shields.io/badge/Wetter-3B82F6?style=flat-square" alt="Wetter"></picture> | Die Regen-Vorschau („Leichter Schnee ab 23:30“) bricht in schmalen Skins auf zwei Zeilen um statt mit „…“ abgeschnitten zu werden |
+
+</details>
+
 ## 26.12.2
 
 - Ausführliche Tooltips beim Wetter: aktuell mit gefühlter Temperatur, Wind und Böen, Luftfeuchte, Taupunkt, Luftdruck, Sicht, UV und Sonnenzeiten; je Tag Tag- und Nachtwetter, Niederschlag mit Wahrscheinlichkeit, Schnee, Wind, UV und Sonne, auch für die Tage 6 bis 15 in der Liste
