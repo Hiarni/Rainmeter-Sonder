@@ -56,6 +56,8 @@ In the **EXTD**, **EXTD2** and **EXTD3** variants, **+ 10 days** below the row o
 
 Next to it, **24 h** opens the next 24 hours as a temperature curve with precipitation bars and icons every 3 hours (Weather.com gives 12 hours).
 
+Hover over the current weather or a day and a tooltip shows the details: feels-like temperature, wind and gusts, humidity, dew point, pressure, visibility, UV, sun times, and per day also the night weather, precipitation with chance and snow.
+
 ## Local radar
 
 The **Radar** skin animates the rain radar of the last 2 hours around your location (RainViewer on a darkened OpenStreetMap map). Scroll to zoom, double-click opens the live map in the browser. Turn it on or off in the weather settings under **Local radar...**.
@@ -96,6 +98,9 @@ Official severe weather warnings are available for Austria (GeoSphere), Germany 
 - **System** (CPU, RAM, GPU, temperatures via HWiNFO or CoreTemp), **network**, **recycle bin**, **visualizer**.
 
 ## FAQ
+
+**The settings text is too big or too small for me.**
+Under Main settings → Windows, set it between 70 and 110 % with − and +.
 
 **Do I need an API key?**
 No. Only Weather.com needs your own key; the service list asks for it.

@@ -10,6 +10,33 @@
 
 </div>
 
+## 26.12.2
+
+- Detailed weather tooltips: current conditions with feels-like, wind and gusts, humidity, dew point, pressure, visibility, UV and sun times; per day the day and night weather, precipitation with chance, snow, wind, UV and sun, also for days 6 to 15 in the list
+- Settings font size is adjustable (70–110 %, default 90 %) under Main settings → Windows
+- The settings tabs share the width evenly, headings and boxes have the same spacing everywhere
+- Weather, Time+ and Live: content and info line are centred above each other
+- The update notice shows the release notes of this repo in your language; donate and DeviantArt links replaced by a link to the project on GitHub
+
+<details>
+<summary><picture><img align="absmiddle" src="https://cdn.jsdelivr.net/gh/Hiarni/Rainmeter-Sonder@main/docs/badges/fix-en-9.svg" alt="9 bug fixes – Show list"></picture></summary>
+
+<br>
+
+| Area | What is better now |
+|:--|:--|
+| <picture><img src="https://img.shields.io/badge/Weather-3B82F6?style=flat-square" alt="Weather"></picture> | When the size changes, the 24-hour temperatures no longer overlap the line and icons; values at low points sit below the curve |
+| <picture><img src="https://img.shields.io/badge/Weather-3B82F6?style=flat-square" alt="Weather"></picture> | The hour labels of the 24-hour view have equal margins on both sides |
+| <picture><img src="https://img.shields.io/badge/Weather-3B82F6?style=flat-square" alt="Weather"></picture> | The hourly mouse-over under EXTD, EXTD2 and EXTD3 is gone, it got in the way of “+ 10 days” and “24 h” |
+| <picture><img src="https://img.shields.io/badge/Weather-3B82F6?style=flat-square" alt="Weather"></picture> | Weather service picker and recommendation no longer stick out of the window |
+| <picture><img src="https://img.shields.io/badge/Settings-EC4899?style=flat-square" alt="Settings"></picture> | Gear icon at “Show on hover” no longer covers the text |
+| <picture><img src="https://img.shields.io/badge/Settings-EC4899?style=flat-square" alt="Settings"></picture> | World map link, “Borders” and the “World time” heading sit at the right spacing, the arrows at the bottom are no longer cut off |
+| <picture><img src="https://img.shields.io/badge/Settings-EC4899?style=flat-square" alt="Settings"></picture> | Advanced system: RAM, HWiNFO and SpeedFan headings no longer overlap the boxes, the HWiNFO notice fits its box |
+| <picture><img src="https://img.shields.io/badge/Settings-EC4899?style=flat-square" alt="Settings"></picture> | “Second GPU: Edit” and the help icon no longer overlap |
+| <picture><img src="https://img.shields.io/badge/Settings-EC4899?style=flat-square" alt="Settings"></picture> | Sun and moon colours use the same font size as the other rows |
+
+</details>
+
 ## 26.12.1
 
 - Settings fully translatable: more than 500 formerly hard-coded English labels now come from the language file (complete in German and English)

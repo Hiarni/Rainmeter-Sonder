@@ -10,6 +10,33 @@
 
 </div>
 
+## 26.12.2
+
+- Ausführliche Tooltips beim Wetter: aktuell mit gefühlter Temperatur, Wind und Böen, Luftfeuchte, Taupunkt, Luftdruck, Sicht, UV und Sonnenzeiten; je Tag Tag- und Nachtwetter, Niederschlag mit Wahrscheinlichkeit, Schnee, Wind, UV und Sonne, auch für die Tage 6 bis 15 in der Liste
+- Schriftgröße der Einstellungen einstellbar (70–110 %, Vorgabe 90 %) unter Allgemein → Fenster
+- Die Reiter der Einstellungen teilen sich die Breite gleichmäßig, Überschriften und Kästen haben überall den gleichen Abstand
+- Weather, Time+ und Live: Inhalt und Infozeile stehen mittig übereinander
+- Update-Hinweis zeigt die Neuerungen aus dem Release dieses Repos in deiner Sprache; Spenden- und DeviantArt-Links ersetzt durch den Link zum Projekt auf GitHub
+
+<details>
+<summary><picture><img align="absmiddle" src="https://cdn.jsdelivr.net/gh/Hiarni/Rainmeter-Sonder@main/docs/badges/fix-de-9.svg" alt="9 Fehlerbehebungen – Liste anzeigen"></picture></summary>
+
+<br>
+
+| Bereich | Was jetzt besser ist |
+|:--|:--|
+| <picture><img src="https://img.shields.io/badge/Wetter-3B82F6?style=flat-square" alt="Wetter"></picture> | Beim Ändern der Größe überlappen sich die Temperaturen der 24-Stunden-Kurve nicht mehr mit Linie und Symbolen; Werte an Tiefpunkten stehen unter der Kurve |
+| <picture><img src="https://img.shields.io/badge/Wetter-3B82F6?style=flat-square" alt="Wetter"></picture> | Die Stunden-Beschriftung der 24-Stunden-Ansicht hat links und rechts gleich viel Rand |
+| <picture><img src="https://img.shields.io/badge/Wetter-3B82F6?style=flat-square" alt="Wetter"></picture> | Das Mouse-over mit den Stunden unter EXTD, EXTD2 und EXTD3 ist weg, es störte beim Klick auf „+ 10 Tage“ und „24 Std.“ |
+| <picture><img src="https://img.shields.io/badge/Wetter-3B82F6?style=flat-square" alt="Wetter"></picture> | Wetterdienst-Auswahl und Empfehlung ragen nicht mehr aus dem Fenster |
+| <picture><img src="https://img.shields.io/badge/Einstellungen-EC4899?style=flat-square" alt="Einstellungen"></picture> | Zahnrad-Symbol bei „Bei Hover zeigen“ verdeckt den Text nicht mehr |
+| <picture><img src="https://img.shields.io/badge/Einstellungen-EC4899?style=flat-square" alt="Einstellungen"></picture> | Weltkarten-Link, „Grenzen“ und die Überschrift „Weltzeit“ sitzen im richtigen Abstand, die Pfeile unten werden nicht mehr abgeschnitten |
+| <picture><img src="https://img.shields.io/badge/Einstellungen-EC4899?style=flat-square" alt="Einstellungen"></picture> | System erweitert: RAM-, HWiNFO- und SpeedFan-Überschriften überlappen die Kästen nicht mehr, der HWiNFO-Hinweis passt in seinen Kasten |
+| <picture><img src="https://img.shields.io/badge/Einstellungen-EC4899?style=flat-square" alt="Einstellungen"></picture> | „Zweite GPU: Ändern“ und das Hilfe-Symbol überlappen sich nicht mehr |
+| <picture><img src="https://img.shields.io/badge/Einstellungen-EC4899?style=flat-square" alt="Einstellungen"></picture> | Sonnen- und Mondfarben haben die gleiche Schriftgröße wie die übrigen Zeilen |
+
+</details>
+
 ## 26.12.1
 
 - Einstellungen komplett auf Deutsch: über 500 bisher fest englische Beschriftungen kommen jetzt aus der Sprachdatei (andere Sprachen zeigen Englisch)

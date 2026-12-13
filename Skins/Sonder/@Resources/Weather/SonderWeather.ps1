@@ -458,6 +458,56 @@ function Write-Days($d) {
     Write-Atomic ($head + ($lines -join "`n") + "`nend=1`n") (Join-Path $DataDir 'days.txt')
 }
 
+# Ausführliche Tooltips (Data\tips.txt): aktuelles Wetter und je Tag; Datensätze durch eine Zeile "@@" getrennt,
+# damit die Texte echte Zeilenumbrüche behalten (WebParser liest mehrzeilig)
+function Write-Tips($c, $d) {
+    $uSp = $(if ($Units -eq 'm') { 'km/h' } else { 'mph' }); $uPr = $(if ($Units -eq 'e') { 'in' } else { 'mm' }); $uSn = $(if ($Units -eq 'e') { 'in' } else { 'cm' })
+    $uPa = $(if ($Units -eq 'e') { 'inHg' } else { 'hPa' }); $uDi = $(if ($Units -eq 'm') { 'km' } else { 'mi' })
+    function N($v) { if ($null -eq $v -or "$v" -eq '') { $null } else { ([double]$v).ToString('0.##', $Culture) } }
+    function Hm($iso) { if ("$iso".Length -ge 16) { "$iso".Substring(11, 5) } else { $null } }
+    function Join-Lines($a) { (@($a | Where-Object { $_ }) -join "`n") }
+    $L = @()
+    $L += $c.wxPhraseLong
+    $L += (T 'Temperature {0}° · feels like {1}°' 'Temperatur {0}° · gefühlt {1}°') -f (N $c.temperature), (N $c.temperatureFeelsLike)
+    if ($null -ne $c.temperatureMin24Hour -and $null -ne $c.temperatureMax24Hour) { $L += (T 'Today {0}° to {1}°' 'Heute {0}° bis {1}°') -f (N $c.temperatureMin24Hour), (N $c.temperatureMax24Hour) }
+    if ($null -ne $c.windSpeed) {
+        $w = (T 'Wind {0} {1} {2}' 'Wind {0} {1} {2}') -f $c.windDirectionCardinal, (N $c.windSpeed), $uSp
+        if ($c.windGust) { $w += ((T ' · gusts {0} {1}' ' · Böen {0} {1}') -f (N $c.windGust), $uSp) }
+        $L += $w
+    }
+    $hum = @(); if ($null -ne $c.relativeHumidity) { $hum += (T 'Humidity {0} %' 'Luftfeuchte {0} %') -f $c.relativeHumidity }; if ($null -ne $c.temperatureDewPoint) { $hum += (T 'dew point {0}°' 'Taupunkt {0}°') -f (N $c.temperatureDewPoint) }; $L += ($hum -join ' · ')
+    $pa = $c.pressureMeanSeaLevel
+    # weather.com liefert den Meeresspiegel-Druck auch bei US-Einheiten in hPa
+    if ($null -ne $pa -and $Units -eq 'e' -and $pa -gt 100) { $pa = [math]::Round($pa / 33.8639, 2) }
+    if ($null -ne $pa) { $L += (T 'Pressure {0} {1} ({2})' 'Luftdruck {0} {1} ({2})') -f (N $pa), $uPa, "$($c.pressureTendencyTrend)".ToLower($Culture) }
+    $cv = @(); if ($null -ne $c.cloudCover) { $cv += (T 'Cloud cover {0} %' 'Bewölkung {0} %') -f $c.cloudCover }; if ($null -ne $c.visibility) { $cv += (T 'visibility {0} {1}' 'Sicht {0} {1}') -f (N $c.visibility), $uDi }; $L += ($cv -join ' · ')
+    if ($null -ne $c.uvIndex) { $L += (T 'UV index {0} ({1})' 'UV-Index {0} ({1})') -f $c.uvIndex, $c.uvDescription }
+    $sr = Hm $d.sunriseTimeLocal[0]; $ss = Hm $d.sunsetTimeLocal[0]
+    if ($sr -and $ss) { $L += (T 'Sunrise {0} · sunset {1}' 'Sonnenaufgang {0} · Untergang {1}') -f $sr, $ss }
+    $L += (T 'Updated {0} · {1}' 'Stand {0} · {1}') -f (Get-Date).ToString($Culture.DateTimeFormat.ShortTimePattern, $Culture), (Get-SourceName)
+    $recs = @('now=' + (Join-Lines $L))
+    $pt = $d.daypart[0]
+    for ($i = 0; $i -lt 15; $i++) {
+        if ($i -ge @($d.validTimeLocal).Count -or $null -eq $d.calendarDayTemperatureMax[$i]) { $recs += "d$($i + 1)="; continue }
+        $date = [datetime]::ParseExact(([string]$d.validTimeLocal[$i]).Substring(0, 10), 'yyyy-MM-dd', $Inv)
+        $Day = @($date.ToString($(if ($De) { 'dddd, d. MMMM' } else { 'dddd, MMMM d' }), $Culture))
+        $pd = $pt.wxPhraseLong[2 * $i]; $pn = $pt.wxPhraseLong[2 * $i + 1]
+        if ($pd -and $pn -and $pd -ne $pn) { $Day += '{0} · {1}: {2}' -f $pd, (T 'night' 'nachts'), $pn } elseif ($pd -or $pn) { $Day += $(if ($pd) { $pd } else { $pn }) }
+        $Day += (T 'High {0}° · low {1}°' 'Höchst {0}° · Tiefst {1}°') -f (N $d.calendarDayTemperatureMax[$i]), (N $d.calendarDayTemperatureMin[$i])
+        $pop = Get-Max @($pt.precipChance[2 * $i], $pt.precipChance[2 * $i + 1])
+        $pr = @(); if ($null -ne $d.qpf[$i]) { $pr += (T 'Precipitation {0} {1}' 'Niederschlag {0} {1}') -f (N $d.qpf[$i]), $uPr }; if ($null -ne $pop) { $pr += (T 'chance {0} %' 'Wahrscheinlichkeit {0} %') -f $pop }
+        if ($d.qpfSnow[$i] -gt 0) { $pr += (T 'snow {0} {1}' 'Schnee {0} {1}') -f (N $d.qpfSnow[$i]), $uSn }
+        $Day += ($pr -join ' · ')
+        $ws = Get-Max @($pt.windSpeed[2 * $i], $pt.windSpeed[2 * $i + 1]); $wd = $pt.windDirectionCardinal[2 * $i]
+        if ($null -ne $ws) { $Day += $(if ($wd) { (T 'Wind up to {0} {1} from {2}' 'Wind bis {0} {1} aus {2}') -f (N $ws), $uSp, $wd } else { (T 'Wind up to {0} {1}' 'Wind bis {0} {1}') -f (N $ws), $uSp }) }
+        $ex = @(); $uv = Get-Max @($pt.uvIndex[2 * $i], $pt.uvIndex[2 * $i + 1]); if ($null -ne $uv) { $ex += (T 'UV max {0}' 'UV max {0}') -f $uv }
+        $sr = Hm $d.sunriseTimeLocal[$i]; $ss = Hm $d.sunsetTimeLocal[$i]; if ($sr -and $ss) { $ex += (T 'sun {0} – {1}' 'Sonne {0} – {1}') -f $sr, $ss }
+        $Day += ($ex -join ' · ')
+        $recs += "d$($i + 1)=" + (Join-Lines $Day)
+    }
+    Write-Atomic (($recs -join "`n@@`n") + "`n@@`nend=1`n") (Join-Path $DataDir 'tips.txt')
+}
+
 # 24 Stunden für die Stundenansicht unter dem Wetter (Data\hours.txt): Uhrzeit|Temperatur|Niederschlag|Wahrscheinlichkeit|Icon
 function Write-Hours($hours) {
     $hs = @($hours | Where-Object { $null -ne $_.Temp } | Select-Object -First 24)
@@ -526,6 +576,7 @@ try {
         $place = Get-Place; [void](Get-Alerts $place.countryCode); Write-Info $place.countryCode
         $wc = $raw | ConvertFrom-Json
         Write-Days $wc.'v3-wx-forecast-daily-15day'
+        Write-Tips $wc.'v3-wx-observations-current' $wc.'v3-wx-forecast-daily-15day'
         $hc = $wc.'v3-wx-forecast-hourly-12hour'
         Write-Hours @(for ($j = 0; $j -lt @($hc.temperature).Count; $j++) { [pscustomobject]@{ Time = [datetime]::ParseExact($hc.validTimeLocal[$j].Substring(0, 19), "yyyy-MM-dd'T'HH:mm:ss", $Inv); Temp = $(if ($Units -eq 'e') { ($hc.temperature[$j] - 32) * 5 / 9 } else { $hc.temperature[$j] }); Rain = $hc.qpf[$j]; Pop = $hc.precipChance[$j]; Icon = $hc.iconCode[$j] } })
     } else {
@@ -542,6 +593,7 @@ try {
         Write-Atomic ($obj | ConvertTo-Json -Depth 8 -Compress)
         Write-Info $place.countryCode
         Write-Days $obj['v3-wx-forecast-daily-15day']
+        Write-Tips $obj['v3-wx-observations-current'] $obj['v3-wx-forecast-daily-15day']
         Write-Hours $w.Hours
     }
     Remove-Item (Join-Path $DataDir 'last-error.txt') -ErrorAction SilentlyContinue

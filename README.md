@@ -56,6 +56,8 @@ In den Varianten **EXTD**, **EXTD2** und **EXTD3** klappt **+ 10 Tage** unter de
 
 Daneben öffnet **24 Std.** die nächsten 24 Stunden als Temperaturkurve mit Niederschlags-Balken und Symbolen alle 3 Stunden (Weather.com liefert 12 Stunden).
 
+Fährst du mit der Maus über das aktuelle Wetter oder einen Tag, zeigt ein Tooltip die Einzelheiten: gefühlte Temperatur, Wind und Böen, Luftfeuchte, Taupunkt, Luftdruck, Sicht, UV, Sonnenzeiten, je Tag auch Nachtwetter, Niederschlag mit Wahrscheinlichkeit und Schnee.
+
 ## Radar vor Ort
 
 Der Skin **Radar** zeigt das Regenradar der letzten 2 Stunden rund um deinen Ort als Animation (RainViewer auf einer abgedunkelten OpenStreetMap-Karte). Mausrad zoomt, Doppelklick öffnet die Live-Karte im Browser. Ein- und ausschalten in den Wetter-Einstellungen unter **Radar vor Ort …**.
@@ -96,6 +98,9 @@ Das Wetter holt `@Resources\Weather\SonderWeather.ps1` (PowerShell, alle 10 Minu
 - **System** (CPU, RAM, GPU, Temperaturen über HWiNFO oder CoreTemp), **Netzwerk**, **Papierkorb**, **Visualizer**.
 
 ## Häufige Fragen
+
+**Die Schrift in den Einstellungen ist mir zu groß oder zu klein.**
+Unter Allgemein → Fenster stellst du sie mit − und + zwischen 70 und 110 % ein.
 
 **Brauche ich einen API-Schlüssel?**
 Nein. Nur für Weather.com ist ein eigener Schlüssel nötig; die Auswahl fragt dann danach.
