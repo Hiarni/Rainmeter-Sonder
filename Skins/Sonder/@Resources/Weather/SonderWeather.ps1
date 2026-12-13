@@ -1,0 +1,402 @@
+﻿# SonderWeather.ps1 - holt das Wetter vom gewählten Dienst und schreibt es im weather.com-v3-Format nach Data\weather.json,
+# damit alle vorhandenen WebParser-Messungen der Wetter-Skins unverändert weiterlaufen.
+# Dienste: openmeteo (mit wählbarem nationalem Wettermodell), metno (MET Norway), weathercom (eigener API-Schlüssel).
+param(
+    [string]$Provider = 'openmeteo',
+    [string]$Model = 'best_match',
+    [string]$Lat = '48.21',
+    [string]$Lon = '16.37',
+    [string]$Units = 'm',
+    [string]$Lang = 'en-US',
+    [string]$ApiKey = '',
+    [string]$Out = "$PSScriptRoot\Data\weather.json"
+)
+$ErrorActionPreference = 'Stop'
+[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+$UA = 'Rainmeter-Sonder (github.com/Hiarni/Rainmeter-Sonder)'
+$Inv = [Globalization.CultureInfo]::InvariantCulture
+
+# Alte Variables.inc kennen die neuen Variablen nicht, dann kommt "#WeatherProvider#" wörtlich an.
+if ($Provider -like '#*' -or -not $Provider) { $Provider = 'openmeteo' }
+if ($Model -like '#*' -or -not $Model) { $Model = 'best_match' }
+if ($Units -notin 'm', 'e', 'h') { $Units = 'm' }
+$LatD = [double]::Parse($Lat, $Inv); $LonD = [double]::Parse($Lon, $Inv)
+if ([math]::Abs($LatD) -gt 90 -or [math]::Abs($LonD) -gt 180) { throw "Ungültige Koordinaten: $Lat,$Lon" }
+$Lat = $LatD.ToString('0.####', $Inv); $Lon = $LonD.ToString('0.####', $Inv)
+try { $Culture = [Globalization.CultureInfo]::GetCultureInfo($Lang) } catch { $Culture = [Globalization.CultureInfo]::GetCultureInfo('en-US') }
+$De = $Culture.TwoLetterISOLanguageName -eq 'de'
+$DataDir = Split-Path $Out
+New-Item -ItemType Directory -Force $DataDir | Out-Null
+
+function Get-Json([string]$Url) { Invoke-RestMethod -Uri $Url -UserAgent $UA -TimeoutSec 25 }
+function T([string]$TextEn, [string]$TextDe) { if ($De) { $TextDe } else { $TextEn } }
+
+# ---------- Texte je weather.com-Symbolnummer (keine Kommas: die Regex der Skins trennen daran) ----------
+$Phrase = @{
+    3 = (T 'Severe Thunderstorms' 'Schwere Gewitter'); 4 = (T 'Thunderstorms' 'Gewitter')
+    8 = (T 'Freezing Drizzle' 'Gefrierender Nieselregen'); 9 = (T 'Drizzle' 'Nieselregen')
+    10 = (T 'Freezing Rain' 'Gefrierender Regen'); 11 = (T 'Light Rain' 'Leichter Regen'); 12 = (T 'Rain' 'Regen')
+    13 = (T 'Snow Grains' 'Schneegriesel'); 14 = (T 'Light Snow' 'Leichter Schneefall'); 16 = (T 'Snow' 'Schneefall')
+    18 = (T 'Sleet' 'Schneeregen'); 20 = (T 'Fog' 'Nebel'); 26 = (T 'Cloudy' 'Bedeckt')
+    29 = (T 'Partly Cloudy' 'Teilweise bewölkt'); 30 = (T 'Partly Cloudy' 'Teilweise bewölkt')
+    31 = (T 'Clear' 'Klar'); 32 = (T 'Sunny' 'Sonnig'); 33 = (T 'Mostly Clear' 'Überwiegend klar')
+    34 = (T 'Mostly Sunny' 'Überwiegend sonnig'); 39 = (T 'Showers' 'Schauer'); 40 = (T 'Heavy Rain' 'Starker Regen')
+    41 = (T 'Snow Showers' 'Schneeschauer'); 42 = (T 'Heavy Snow' 'Starker Schneefall'); 45 = (T 'Showers' 'Schauer')
+    46 = (T 'Snow Showers' 'Schneeschauer'); 47 = (T 'Thunderstorms' 'Gewitter')
+}
+
+# WMO-Wettercode (Open-Meteo) -> weather.com-Symbol
+function Convert-Wmo($code, [bool]$day) {
+    if ($null -eq $code) { return 26 }
+    switch ([int]$code) {
+        0 { if ($day) { 32 } else { 31 } } 1 { if ($day) { 34 } else { 33 } } 2 { if ($day) { 30 } else { 29 } }
+        3 { 26 } { $_ -in 45, 48 } { 20 } { $_ -in 51, 53, 55 } { 9 } { $_ -in 56, 57 } { 8 }
+        61 { 11 } 63 { 12 } 65 { 40 } { $_ -in 66, 67 } { 10 } 71 { 14 } 73 { 16 } 75 { 42 } 77 { 13 }
+        { $_ -in 80, 81 } { if ($day) { 39 } else { 45 } } 82 { 40 } { $_ -in 85, 86 } { if ($day) { 41 } else { 46 } }
+        95 { 4 } { $_ -in 96, 99 } { 3 } default { 26 }
+    }
+}
+
+# MET-Norway-Symbolname -> weather.com-Symbol
+function Convert-MetSymbol([string]$s) {
+    if (-not $s) { return 26 }
+    $day = $s -notmatch '_night'
+    if ($s -match 'thunder') { return 4 }
+    if ($s -match 'sleet') { return 18 }
+    if ($s -match 'snow') { if ($s -match 'heavy') { return 42 }; if ($s -match 'showers') { if ($day) { return 41 } else { return 46 } }; if ($s -match 'light') { return 14 }; return 16 }
+    if ($s -match 'rain') { if ($s -match 'heavy') { return 40 }; if ($s -match 'showers') { if ($day) { return 39 } else { return 45 } }; if ($s -match 'light') { return 11 }; return 12 }
+    if ($s -match 'fog') { return 20 }
+    if ($s -match '^cloudy') { return 26 }
+    if ($s -match 'partlycloudy') { if ($day) { return 30 } else { return 29 } }
+    if ($s -match 'fair') { if ($day) { return 34 } else { return 33 } }
+    if ($day) { 32 } else { 31 }
+}
+
+# ---------- Einheiten: intern immer metrisch, hier einmal umrechnen ----------
+function U-Temp($c) { if ($null -eq $c) { return $null }; if ($Units -eq 'e') { [math]::Round($c * 9 / 5 + 32) } else { [math]::Round($c) } }
+function U-Speed($kmh) { if ($null -eq $kmh) { return $null }; if ($Units -eq 'm') { [math]::Round($kmh) } else { [math]::Round($kmh / 1.609344) } }
+function U-Dist($km) { if ($null -eq $km) { return $null }; if ($Units -eq 'm') { [math]::Round($km, 1) } else { [math]::Round($km / 1.609344, 1) } }
+function U-Precip($mm) { if ($null -eq $mm) { return $null }; if ($Units -eq 'e') { [math]::Round($mm / 25.4, 2) } else { [math]::Round($mm, 1) } }
+function U-Snow($cm) { if ($null -eq $cm) { return $null }; if ($Units -eq 'e') { [math]::Round($cm / 2.54, 1) } else { [math]::Round($cm, 1) } }
+function U-Press($hpa) { if ($null -eq $hpa) { return $null }; if ($Units -eq 'e') { [math]::Round($hpa * 0.02953, 2) } else { [math]::Round($hpa, 1) } }
+
+function Get-Cardinal($deg) {
+    if ($null -eq $deg) { return $null }
+    $n = 'N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE', 'S', 'SSW', 'SW', 'WSW', 'W', 'WNW', 'NW', 'NNW'
+    $c = $n[[int][math]::Floor((([double]$deg % 360) + 11.25) / 22.5) % 16]
+    if ($De) { $c -replace 'E', 'O' } else { $c }
+}
+function Get-UvText($uv) {
+    if ($null -eq $uv) { return $null }
+    if ($uv -lt 3) { T 'Low' 'Niedrig' } elseif ($uv -lt 6) { T 'Moderate' 'Mäßig' } elseif ($uv -lt 8) { T 'High' 'Hoch' } elseif ($uv -lt 11) { T 'Very High' 'Sehr hoch' } else { T 'Extreme' 'Extrem' }
+}
+function Get-FeelsLike($t, $kmh, $rh) {
+    if ($null -eq $t) { return $null }
+    if ($t -le 10 -and $kmh -gt 4.8) { $v = [math]::Pow($kmh, 0.16); return 13.12 + 0.6215 * $t - 11.37 * $v + 0.3965 * $t * $v }
+    if ($t -ge 27 -and $null -ne $rh) { return $t + 0.33 * ($rh / 100 * 6.105 * [math]::Exp(17.27 * $t / (237.7 + $t))) - 4 }
+    $t
+}
+function Fmt-Time([DateTimeOffset]$d) { $d.ToString("yyyy-MM-dd'T'HH:mm:ss", $Inv) + $d.ToString('zzz', $Inv).Replace(':', '') }
+
+# Mondphase aus dem Datum (synodischer Monat ab Neumond 2000-01-06 18:14 UTC)
+function Get-Moon([datetime]$date) {
+    $age = (($date.ToUniversalTime().AddHours(12) - [datetime]::new(2000, 1, 6, 18, 14, 0, [DateTimeKind]::Utc)).TotalDays % 29.530588853 + 29.530588853) % 29.530588853
+    $i = [int][math]::Floor(($age / 29.530588853) * 8 + 0.5) % 8
+    $codes = 'N', 'WXC', 'FQ', 'WXG', 'F', 'WNG', 'LQ', 'WNC'
+    $names = if ($De) { 'Neumond', 'Zunehmende Sichel', 'Erstes Viertel', 'Zunehmender Mond', 'Vollmond', 'Abnehmender Mond', 'Letztes Viertel', 'Abnehmende Sichel' } else { 'New Moon', 'Waxing Crescent', 'First Quarter', 'Waxing Gibbous', 'Full Moon', 'Waning Gibbous', 'Last Quarter', 'Waning Crescent' }
+    [pscustomobject]@{ Code = $codes[$i]; Name = $names[$i]; Day = [int][math]::Floor($age) }
+}
+
+# Sonne/Mond-Zeiten von MET Norway, je Tag und Ort zwischengespeichert (die API will keine Dauerabfragen)
+function Get-Astro([datetime]$date, [string]$offset) {
+    $cacheFile = Join-Path $DataDir 'astro-cache.json'
+    $cache = @{}
+    if (Test-Path $cacheFile) { try { (Get-Content $cacheFile -Raw -Encoding UTF8 | ConvertFrom-Json).PSObject.Properties | ForEach-Object { $cache[$_.Name] = $_.Value } } catch {} }
+    $key = '{0}|{1}|{2}' -f $Lat, $Lon, $date.ToString('yyyy-MM-dd')
+    if (-not $cache.ContainsKey($key)) {
+        try {
+            $q = "lat=$Lat&lon=$Lon&date=$($date.ToString('yyyy-MM-dd'))&offset=$([uri]::EscapeDataString($offset))"
+            $sun = Get-Json "https://api.met.no/weatherapi/sunrise/3.0/sun?$q"
+            $moon = Get-Json "https://api.met.no/weatherapi/sunrise/3.0/moon?$q"
+            $cache[$key] = [pscustomobject]@{ sunrise = $sun.properties.sunrise.time; sunset = $sun.properties.sunset.time; moonrise = $moon.properties.moonrise.time; moonset = $moon.properties.moonset.time }
+            $keep = @{}; $cutoff = (Get-Date).AddDays(-2).ToString('yyyy-MM-dd')
+            foreach ($k in $cache.Keys) { if ($k.Split('|')[2] -ge $cutoff) { $keep[$k] = $cache[$k] } }
+            [IO.File]::WriteAllText($cacheFile, ($keep | ConvertTo-Json -Compress), (New-Object Text.UTF8Encoding $false))
+        } catch { return $null }
+    }
+    $cache[$key]
+}
+function Fmt-Iso($s) { if (-not $s) { return '' }; Fmt-Time ([DateTimeOffset]::Parse($s, $Inv)) }
+
+# Ortsname, Land und Ländercode über OpenStreetMap (einmal je Ort zwischengespeichert)
+function Get-Place {
+    $cacheFile = Join-Path $DataDir 'place-cache.json'
+    $key = "$Lat|$Lon|$($Culture.Name)"
+    if (Test-Path $cacheFile) { try { $c = Get-Content $cacheFile -Raw -Encoding UTF8 | ConvertFrom-Json; if ($c.key -eq $key) { return $c } } catch {} }
+    $p = [pscustomobject]@{ key = $key; name = "$Lat, $Lon"; district = ''; districtCode = ''; country = ''; countryCode = '' }
+    try {
+        $r = Get-Json "https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=10&lat=$Lat&lon=$Lon&accept-language=$($Culture.TwoLetterISOLanguageName)"
+        $a = $r.address
+        $p.name = @($a.city, $a.town, $a.village, $a.municipality, $a.county, $r.name | Where-Object { $_ })[0]
+        $p.district = "$($a.state)"; $p.districtCode = "$($a.'ISO3166-2-lvl4')" -replace '^.*-', ''
+        $p.country = "$($a.country)"; $p.countryCode = "$($a.country_code)".ToUpper()
+        [IO.File]::WriteAllText($cacheFile, ($p | ConvertTo-Json -Compress), (New-Object Text.UTF8Encoding $false))
+    } catch {}
+    $p
+}
+
+# Amtliche Warnungen dort, wo der nationale Dienst eine freie Schnittstelle hat: AT (GeoSphere), DE (DWD über Bright Sky), US (NWS)
+function Get-Alerts([string]$cc) {
+    $list = @()
+    try {
+        switch ($cc) {
+            'AT' {
+                $r = Get-Json "https://warnungen.zamg.at/wsapp/api/getWarningsForCoords?lon=$Lon&lat=$Lat&lang=$(if ($De) { 'de' } else { 'en' })"
+                foreach ($w in $r.properties.warnings) {
+                    $wp = $w.properties; $lvl = [int]$wp.warnstufeid
+                    $types = if ($De) { @{1 = 'Sturm'; 2 = 'Regen'; 3 = 'Schnee'; 4 = 'Glatteis'; 5 = 'Gewitter'; 6 = 'Hitze'; 7 = 'Kälte' } } else { @{1 = 'Wind'; 2 = 'Rain'; 3 = 'Snow'; 4 = 'Black ice'; 5 = 'Thunderstorm'; 6 = 'Heat'; 7 = 'Cold' } }
+                    $list += , @($types[[int]$wp.warntypid], $lvl, $wp.text)
+                }
+            }
+            'DE' {
+                $r = Get-Json "https://api.brightsky.dev/alerts?lat=$Lat&lon=$Lon"
+                foreach ($a in $r.alerts) {
+                    $lvl = @{ minor = 1; moderate = 2; severe = 3; extreme = 4 }[$a.severity]
+                    $list += , @($(if ($De) { $a.event_de } else { $a.event_en }), $lvl, $(if ($De) { $a.headline_de } else { $a.headline_en }))
+                }
+            }
+            'US' {
+                $r = Get-Json "https://api.weather.gov/alerts/active?point=$Lat,$Lon"
+                foreach ($f in $r.features) {
+                    $lvl = @{ Minor = 1; Moderate = 2; Severe = 3; Extreme = 4 }[$f.properties.severity]
+                    $list += , @($f.properties.event, $lvl, $f.properties.headline)
+                }
+            }
+        }
+    } catch {}
+    if (-not $list.Count) { return $null }
+    # weather.com zählt umgekehrt: 1 = Extreme ... 4 = Minor
+    $sev = @{ 1 = 'Minor'; 2 = 'Moderate'; 3 = 'Severe'; 4 = 'Extreme' }
+    $i = 0
+    $alerts = foreach ($l in ($list | Select-Object -First 8)) {
+        $i++
+        $lvl = if ($l[1]) { [int]$l[1] } else { 1 }
+        [ordered]@{ detailKey = "sonder$i"; messageTypeCode = 1; eventDescription = "$($l[0])" -replace '"', "'"; severityCode = 5 - $lvl; severity = $sev[$lvl]; source = $cc; headlineText = "$($l[2])" -replace '"', "'" -replace '\s+', ' '; areaName = '' }
+    }
+    [ordered]@{ alerts = @($alerts) }
+}
+
+function New-Location($place, [string]$tzAbbr) {
+    [ordered]@{ location = [ordered]@{ latitude = $LatD; longitude = $LonD; adminDistrict = $place.district; adminDistrictCode = $place.districtCode; country = $place.country; countryCode = $place.countryCode; displayName = $place.name; ianaTimeZone = ''; timeZoneAbbreviation = $tzAbbr } }
+}
+
+# Baut aus einheitlichen metrischen Tageswerten die weather.com-Struktur. $days: Liste mit Date, Max, Min, Rain, Snow, IconDay, IconNight, Pop, Wind, WindDir, Uv, Sunrise, Sunset
+function New-Daily($days, [string]$offset) {
+    $dn = $Culture.DateTimeFormat
+    $d = [ordered]@{ calendarDayTemperatureMax = @(); calendarDayTemperatureMin = @(); dayOfWeek = @(); expirationTimeUtc = @(); moonPhase = @(); moonPhaseCode = @(); moonPhaseDay = @(); moonriseTimeLocal = @(); moonriseTimeUtc = @(); moonsetTimeLocal = @(); moonsetTimeUtc = @(); narrative = @(); qpf = @(); qpfSnow = @(); sunriseTimeLocal = @(); sunriseTimeUtc = @(); sunsetTimeLocal = @(); sunsetTimeUtc = @(); temperatureMax = @(); temperatureMin = @(); validTimeLocal = @(); validTimeUtc = @() }
+    $p = [ordered]@{ cloudCover = @(); dayOrNight = @(); daypartName = @(); iconCode = @(); iconCodeExtend = @(); narrative = @(); precipChance = @(); precipType = @(); qpf = @(); qpfSnow = @(); qualifierCode = @(); qualifierPhrase = @(); relativeHumidity = @(); snowRange = @(); temperature = @(); temperatureHeatIndex = @(); temperatureWindChill = @(); thunderCategory = @(); thunderIndex = @(); uvDescription = @(); uvIndex = @(); windDirection = @(); windDirectionCardinal = @(); windPhrase = @(); windSpeed = @(); wxPhraseLong = @(); wxPhraseShort = @() }
+    $n = 0
+    foreach ($x in $days) {
+        $date = [datetime]$x.Date
+        $astro = if ($n -lt 7) { Get-Astro $date $offset } else { $null }
+        $moon = Get-Moon $date
+        $sr = if ($x.Sunrise) { $x.Sunrise } elseif ($astro) { Fmt-Iso $astro.sunrise } else { '' }
+        $ss = if ($x.Sunset) { $x.Sunset } elseif ($astro) { Fmt-Iso $astro.sunset } else { '' }
+        $d.calendarDayTemperatureMax += U-Temp $x.Max; $d.calendarDayTemperatureMin += U-Temp $x.Min
+        $d.dayOfWeek += $dn.GetDayName($date.DayOfWeek); $d.expirationTimeUtc += 0
+        $d.moonPhase += $moon.Name; $d.moonPhaseCode += $moon.Code; $d.moonPhaseDay += $moon.Day
+        $mr = if ($astro) { Fmt-Iso $astro.moonrise } else { '' }; $ms = if ($astro) { Fmt-Iso $astro.moonset } else { '' }
+        $d.moonriseTimeLocal += $mr; $d.moonriseTimeUtc += 0; $d.moonsetTimeLocal += $ms; $d.moonsetTimeUtc += 0
+        $d.narrative += $null; $d.qpf += U-Precip $x.Rain; $d.qpfSnow += U-Snow $x.Snow
+        $d.sunriseTimeLocal += $sr; $d.sunriseTimeUtc += 0; $d.sunsetTimeLocal += $ss; $d.sunsetTimeUtc += 0
+        $d.temperatureMax += U-Temp $x.Max; $d.temperatureMin += U-Temp $x.Min
+        $d.validTimeLocal += ($date.ToString("yyyy-MM-dd'T'07:00:00", $Inv) + $offset.Replace(':', '')); $d.validTimeUtc += 0
+        foreach ($part in 'D', 'N') {
+            $icon = if ($part -eq 'D') { $x.IconDay } else { $x.IconNight }
+            $name = if ($n -eq 0) { if ($part -eq 'D') { T 'Today' 'Heute' } else { T 'Tonight' 'Heute Nacht' } } elseif ($part -eq 'D') { $dn.GetDayName($date.DayOfWeek) } else { (T '{0} night' '{0} Nacht') -f $dn.GetDayName($date.DayOfWeek) }
+            $p.cloudCover += $null; $p.dayOrNight += $part; $p.daypartName += $name; $p.iconCode += $icon; $p.iconCodeExtend += $icon * 100
+            $p.narrative += $null; $p.precipChance += $x.Pop; $p.precipType += $(if ($x.Snow -gt 0) { 'snow' } else { 'rain' })
+            $p.qpf += U-Precip ($x.Rain / 2); $p.qpfSnow += U-Snow ($x.Snow / 2); $p.qualifierCode += $null; $p.qualifierPhrase += $null
+            $p.relativeHumidity += $null; $p.snowRange += ''; $p.temperature += U-Temp $(if ($part -eq 'D') { $x.Max } else { $x.Min })
+            $p.temperatureHeatIndex += U-Temp $x.Max; $p.temperatureWindChill += U-Temp $x.Min; $p.thunderCategory += $null; $p.thunderIndex += 0
+            $p.uvDescription += Get-UvText $x.Uv; $p.uvIndex += $(if ($null -ne $x.Uv) { [math]::Round($x.Uv) } else { $null })
+            $p.windDirection += $(if ($null -ne $x.WindDir) { [math]::Round($x.WindDir) } else { $null }); $p.windDirectionCardinal += Get-Cardinal $x.WindDir; $p.windPhrase += $null; $p.windSpeed += U-Speed $x.Wind
+            $p.wxPhraseLong += $Phrase[[int]$icon]; $p.wxPhraseShort += $Phrase[[int]$icon]
+        }
+        $n++
+    }
+    $d.daypart = @($p)
+    $d
+}
+
+function New-Current($c) {
+    $icon = [int]$c.Icon
+    [ordered]@{ cloudCeiling = $null; cloudCover = $(if ($null -ne $c.Cloud) { [math]::Round($c.Cloud) } else { $null }); cloudCoverPhrase = $Phrase[$icon]; dayOfWeek = $Culture.DateTimeFormat.GetDayName($c.Time.DayOfWeek); dayOrNight = $(if ($c.IsDay) { 'D' } else { 'N' }); expirationTimeUtc = 0
+        iconCode = $icon; iconCodeExtend = $icon * 100; obsQualifierCode = $null; obsQualifierSeverity = $null; precip1Hour = U-Precip $c.Precip1h; precip6Hour = $null; precip24Hour = U-Precip $c.Precip24h
+        pressureAltimeter = U-Press $c.Pressure; pressureChange = U-Press $c.PressureChange; pressureMeanSeaLevel = U-Press $c.Pressure
+        pressureTendencyCode = $c.Tendency; pressureTendencyTrend = @((T 'Steady' 'Gleichbleibend'), (T 'Rising' 'Steigend'), (T 'Falling' 'Fallend'))[$c.Tendency]
+        relativeHumidity = $(if ($null -ne $c.Humidity) { [math]::Round($c.Humidity) } else { $null }); snow1Hour = $null; snow6Hour = $null; snow24Hour = $null
+        sunriseTimeLocal = $c.Sunrise; sunriseTimeUtc = 0; sunsetTimeLocal = $c.Sunset; sunsetTimeUtc = 0
+        temperature = U-Temp $c.Temp; temperatureChange24Hour = $null; temperatureDewPoint = U-Temp $c.Dew; temperatureFeelsLike = U-Temp $c.Feels
+        temperatureHeatIndex = U-Temp $c.Temp; temperatureMax24Hour = U-Temp $c.Max24; temperatureMaxSince7Am = U-Temp $c.Max7; temperatureMin24Hour = U-Temp $c.Min24
+        temperatureWetBulbGlobe = $null; temperatureWindChill = U-Temp $c.Feels; uvDescription = Get-UvText $c.Uv; uvIndex = $(if ($null -ne $c.Uv) { [math]::Round($c.Uv) } else { $null })
+        validTimeLocal = Fmt-Time $c.Time; validTimeUtc = $c.Time.ToUnixTimeSeconds(); visibility = U-Dist $c.Visibility
+        windDirection = $(if ($null -ne $c.WindDir) { [math]::Round($c.WindDir) } else { $null }); windDirectionCardinal = Get-Cardinal $c.WindDir; windGust = U-Speed $c.Gust; windSpeed = U-Speed $c.Wind
+        wxPhraseLong = $Phrase[$icon]; wxPhraseMedium = $Phrase[$icon]; wxPhraseShort = $Phrase[$icon] }
+}
+
+function New-Hourly($hours) {
+    $h = [ordered]@{ cloudCover = @(); dayOfWeek = @(); dayOrNight = @(); expirationTimeUtc = @(); iconCode = @(); iconCodeExtend = @(); precipChance = @(); precipType = @(); pressureMeanSeaLevel = @(); qpf = @(); qpfSnow = @(); relativeHumidity = @(); temperature = @(); validTimeLocal = @(); validTimeUtc = @(); wxPhraseLong = @() }
+    foreach ($x in ($hours | Select-Object -First 12)) {
+        $h.cloudCover += $null; $h.dayOfWeek += $Culture.DateTimeFormat.GetDayName($x.Time.DayOfWeek); $h.dayOrNight += $(if ($x.IsDay) { 'D' } else { 'N' }); $h.expirationTimeUtc += 0
+        $h.iconCode += $x.Icon; $h.iconCodeExtend += $x.Icon * 100; $h.precipChance += $(if ($null -ne $x.Pop) { [int]$x.Pop } else { 0 }); $h.precipType += 'rain'
+        $h.pressureMeanSeaLevel += $null; $h.qpf += U-Precip $x.Rain; $h.qpfSnow += $null; $h.relativeHumidity += $null
+        $h.temperature += U-Temp $x.Temp; $h.validTimeLocal += Fmt-Time $x.Time; $h.validTimeUtc += $x.Time.ToUnixTimeSeconds(); $h.wxPhraseLong += $Phrase[[int]$x.Icon]
+    }
+    $h
+}
+
+function Get-Max($a) { $v = @($a | Where-Object { $null -ne $_ }); if ($v.Count) { ($v | Measure-Object -Maximum).Maximum } else { $null } }
+function Get-Min($a) { $v = @($a | Where-Object { $null -ne $_ }); if ($v.Count) { ($v | Measure-Object -Minimum).Minimum } else { $null } }
+function Get-Sum($a) { $v = @($a | Where-Object { $null -ne $_ }); if ($v.Count) { ($v | Measure-Object -Sum).Sum } else { 0 } }
+
+# ---------- Open-Meteo ----------
+function Get-OpenMeteo {
+    $hv = 'temperature_2m,relative_humidity_2m,dew_point_2m,apparent_temperature,precipitation_probability,precipitation,weather_code,pressure_msl,cloud_cover,visibility,wind_speed_10m,wind_direction_10m,wind_gusts_10m,uv_index,is_day'
+    $dv = 'weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,uv_index_max,rain_sum,showers_sum,snowfall_sum,precipitation_probability_max,wind_speed_10m_max,wind_direction_10m_dominant'
+    $url = "https://api.open-meteo.com/v1/forecast?latitude=$Lat&longitude=$Lon&hourly=$hv&daily=$dv&timezone=auto&past_days=1&forecast_days=15&models="
+    # Regionalmodelle (z. B. GeoSphere AROME) liefern außerhalb ihres Gebiets einen Fehler oder leere Werte: dann das beste Modell
+    $r = $null
+    try { $r = Get-Json ($url + $Model) } catch {}
+    if ($null -eq $r -or $null -eq (@($r.hourly.temperature_2m) | Where-Object { $null -ne $_ } | Select-Object -First 1)) { $r = Get-Json ($url + 'best_match') }
+    $off = [TimeSpan]::FromSeconds($r.utc_offset_seconds)
+    $offset = (Get-Date '2000-01-01').Add($off.Duration()).ToString('HH:mm'); $offset = $(if ($off.Ticks -lt 0) { '-' } else { '+' }) + $offset
+    $H = $r.hourly
+    $times = @($H.time | ForEach-Object { [DateTimeOffset]::new([datetime]::ParseExact($_, "yyyy-MM-dd'T'HH:mm", $Inv), $off) })
+    $nowLocal = [DateTimeOffset]::UtcNow.ToOffset($off)
+    $i = 0; while ($i -lt $times.Count - 1 -and $times[$i + 1] -le $nowLocal) { $i++ }
+    # aktuelle Stunde ist Messwert-Ersatz; fehlt ein Wert, die nächste mit Wert nehmen
+    function hv($name, $idx) { $a = $H.$name; for ($k = $idx; $k -lt [math]::Min($idx + 3, $a.Count); $k++) { if ($null -ne $a[$k]) { return $a[$k] } }; $null }
+    $today = $nowLocal.ToString('yyyy-MM-dd', $Inv)
+    $di = [array]::IndexOf(@($r.daily.time), $today)
+    $since7 = @(for ($k = 0; $k -le $i; $k++) { if ($times[$k].ToString('yyyy-MM-dd', $Inv) -eq $today -and $times[$k].Hour -ge 7) { $H.temperature_2m[$k] } })
+    $p3 = $(if ($i -ge 3) { $H.pressure_msl[$i - 3] } else { $null }); $pn = hv 'pressure_msl' $i
+    $pc = $(if ($null -ne $p3 -and $null -ne $pn) { $pn - $p3 } else { 0 })
+    $fmtSun = { param($s) if ($s) { Fmt-Time ([DateTimeOffset]::new([datetime]::ParseExact($s, "yyyy-MM-dd'T'HH:mm", $Inv), $off)) } else { '' } }
+    $isDay = [bool](hv 'is_day' $i)
+    $cur = [pscustomobject]@{
+        Time = $times[$i]; IsDay = $isDay; Icon = (Convert-Wmo (hv 'weather_code' $i) $isDay); Temp = hv 'temperature_2m' $i; Feels = hv 'apparent_temperature' $i; Dew = hv 'dew_point_2m' $i
+        Humidity = hv 'relative_humidity_2m' $i; Pressure = $pn; PressureChange = $pc; Tendency = $(if ($pc -gt 1) { 1 } elseif ($pc -lt -1) { 2 } else { 0 })
+        Wind = hv 'wind_speed_10m' $i; WindDir = hv 'wind_direction_10m' $i; Gust = hv 'wind_gusts_10m' $i; Uv = hv 'uv_index' $i; Cloud = hv 'cloud_cover' $i
+        Visibility = $(if ($null -ne (hv 'visibility' $i)) { (hv 'visibility' $i) / 1000 } else { $null }); Precip1h = hv 'precipitation' $i
+        Precip24h = Get-Sum @($H.precipitation[[math]::Max(0, $i - 23)..$i]); Max24 = Get-Max @($H.temperature_2m[[math]::Max(0, $i - 23)..$i]); Min24 = Get-Min @($H.temperature_2m[[math]::Max(0, $i - 23)..$i])
+        Max7 = $(if ($since7.Count) { Get-Max $since7 } else { hv 'temperature_2m' $i })
+        Sunrise = (& $fmtSun $r.daily.sunrise[$di]); Sunset = (& $fmtSun $r.daily.sunset[$di])
+    }
+    $D = $r.daily
+    $days = for ($k = [math]::Max(0, $di); $k -lt $D.time.Count; $k++) {
+        $date = [datetime]::ParseExact($D.time[$k], 'yyyy-MM-dd', $Inv)
+        # Nachtsymbol: Wetter der Stunde um Mitternacht nach diesem Tag
+        $ni = [array]::IndexOf(@($H.time), $date.AddDays(1).ToString("yyyy-MM-dd'T'00:00", $Inv))
+        [pscustomobject]@{ Date = $date; Max = $D.temperature_2m_max[$k]; Min = $D.temperature_2m_min[$k]; Rain = (Get-Sum @($D.rain_sum[$k], $D.showers_sum[$k])); Snow = $D.snowfall_sum[$k]
+            IconDay = (Convert-Wmo $D.weather_code[$k] $true); IconNight = $(if ($ni -ge 0) { Convert-Wmo $H.weather_code[$ni] $false } else { Convert-Wmo $D.weather_code[$k] $false })
+            Pop = $D.precipitation_probability_max[$k]; Wind = $D.wind_speed_10m_max[$k]; WindDir = $D.wind_direction_10m_dominant[$k]; Uv = $D.uv_index_max[$k]
+            Sunrise = (& $fmtSun $D.sunrise[$k]); Sunset = (& $fmtSun $D.sunset[$k]) }
+    }
+    $hours = for ($k = $i + 1; $k -lt [math]::Min($i + 13, $times.Count); $k++) {
+        $d = [bool]$H.is_day[$k]
+        [pscustomobject]@{ Time = $times[$k]; IsDay = $d; Icon = (Convert-Wmo $H.weather_code[$k] $d); Pop = $H.precipitation_probability[$k]; Temp = $H.temperature_2m[$k]; Rain = $H.precipitation[$k] }
+    }
+    [pscustomobject]@{ Current = $cur; Days = @($days); Hours = @($hours); Offset = $offset; TzAbbr = "$($r.timezone_abbreviation)" }
+}
+
+# ---------- MET Norway ----------
+# shortcut: ohne probability_of_precipitation (nur Nordeuropa) gilt 'Niederschlag erwartet' als 100 %, sonst 0 %.
+function Get-Pop($det) { if ($null -eq $det) { return $null }; if ($null -ne $det.probability_of_precipitation) { return [math]::Round($det.probability_of_precipitation) }; if ($det.precipitation_amount -gt 0) { 100 } else { 0 } }
+function Get-MetNo {
+    $r = Get-Json "https://api.met.no/weatherapi/locationforecast/2.0/complete?lat=$Lat&lon=$Lon"
+    # shortcut: MET liefert UTC ohne Zeitzone des Orts, darum gilt die Zeitzone dieses PCs; bei fernen Orten auf Open-Meteo wechseln.
+    $tz = [TimeZoneInfo]::Local
+    $ts = @($r.properties.timeseries)
+    $rows = foreach ($t in $ts) {
+        $time = [DateTimeOffset]::Parse($t.time, $Inv); $time = [TimeZoneInfo]::ConvertTime($time, $tz)
+        $det = $t.data.instant.details
+        $sym = if ($t.data.next_1_hours) { $t.data.next_1_hours.summary.symbol_code } elseif ($t.data.next_6_hours) { $t.data.next_6_hours.summary.symbol_code } else { $null }
+        [pscustomobject]@{ Time = $time; T = $det.air_temperature; Rh = $det.relative_humidity; P = $det.air_pressure_at_sea_level; W = $(if ($null -ne $det.wind_speed) { $det.wind_speed * 3.6 } else { $null })
+            Wd = $det.wind_from_direction; G = $(if ($null -ne $det.wind_speed_of_gust) { $det.wind_speed_of_gust * 3.6 } else { $null }); Dew = $det.dew_point_temperature; Uv = $det.ultraviolet_index_clear_sky
+            Cloud = $det.cloud_area_fraction; Fog = $det.fog_area_fraction; Sym = $sym
+            R1 = $t.data.next_1_hours.details.precipitation_amount; Pop1 = (Get-Pop $t.data.next_1_hours.details)
+            R6 = $t.data.next_6_hours.details.precipitation_amount; Pop6 = (Get-Pop $t.data.next_6_hours.details); Hourly = [bool]$t.data.next_1_hours }
+    }
+    $off = $rows[0].Time.Offset
+    $offset = $(if ($off.Ticks -lt 0) { '-' } else { '+' }) + (Get-Date '2000-01-01').Add($off.Duration()).ToString('HH:mm')
+    $c = $rows[0]
+    $p3 = $null; # MET liefert keine Vergangenheit: Drucktrend aus den nächsten 3 Stunden
+    if ($rows.Count -gt 3 -and $null -ne $rows[3].P -and $null -ne $c.P) { $p3 = $rows[3].P - $c.P }
+    $isDay = "$($c.Sym)" -notmatch '_night'
+    $todayRows = @($rows | Where-Object { $_.Time.Date -eq $c.Time.Date })
+    $cur = [pscustomobject]@{
+        Time = $c.Time; IsDay = $isDay; Icon = (Convert-MetSymbol $c.Sym); Temp = $c.T; Feels = (Get-FeelsLike $c.T $c.W $c.Rh); Dew = $c.Dew; Humidity = $c.Rh
+        Pressure = $c.P; PressureChange = $(if ($null -ne $p3) { $p3 } else { 0 }); Tendency = $(if ($p3 -gt 1) { 1 } elseif ($p3 -lt -1) { 2 } else { 0 })
+        Wind = $c.W; WindDir = $c.Wd; Gust = $c.G; Uv = $c.Uv; Cloud = $c.Cloud; Visibility = $(if ($c.Fog -gt 50) { 0.5 } else { $null }); Precip1h = $c.R1
+        Precip24h = $null; Max24 = (Get-Max $todayRows.T); Min24 = (Get-Min $todayRows.T); Max7 = $c.T; Sunrise = ''; Sunset = ''
+    }
+    $days = foreach ($g in ($rows | Group-Object { $_.Time.ToString('yyyy-MM-dd', $Inv) })) {
+        $g6 = @($g.Group); $date = $g6[0].Time.Date
+        $noon = $g6 | Sort-Object { [math]::Abs($_.Time.Hour - 13) } | Select-Object -First 1
+        $night = $g6 | Sort-Object { [math]::Abs((($_.Time.Hour + 12) % 24) - 12) } | Select-Object -First 1
+        $rain = Get-Sum @($g6 | ForEach-Object { if ($_.Hourly) { $_.R1 } elseif ($_.Time.Hour % 6 -eq 0) { $_.R6 } })
+        [pscustomobject]@{ Date = $date; Max = (Get-Max $g6.T); Min = (Get-Min $g6.T); Rain = $rain; Snow = 0
+            IconDay = (Convert-MetSymbol ($noon.Sym -replace '_night', '_day')); IconNight = (Convert-MetSymbol ($night.Sym -replace '_day', '_night'))
+            Pop = (Get-Max @($g6.Pop1 + $g6.Pop6)); Wind = (Get-Max $g6.W); WindDir = $noon.Wd; Uv = (Get-Max $g6.Uv); Sunrise = ''; Sunset = '' }
+    }
+    # erster Tag kann bei später Uhrzeit nur Nachtwerte haben: Sonnenzeiten kommen aus Get-Astro
+    $hours = foreach ($x in ($rows | Select-Object -Skip 1 -First 12)) {
+        [pscustomobject]@{ Time = $x.Time; IsDay = ("$($x.Sym)" -notmatch '_night'); Icon = (Convert-MetSymbol $x.Sym); Pop = $x.Pop1; Temp = $x.T; Rain = $x.R1 }
+    }
+    $astro = Get-Astro $c.Time.Date $offset
+    if ($astro -and $astro.sunrise) {
+        $cur.Sunrise = Fmt-Iso $astro.sunrise; $cur.Sunset = Fmt-Iso $astro.sunset
+        $sr = [DateTimeOffset]::Parse($astro.sunrise, $Inv).TimeOfDay; $ss = [DateTimeOffset]::Parse($astro.sunset, $Inv).TimeOfDay
+        foreach ($h in @($hours) + $cur) { $h.IsDay = $h.Time.TimeOfDay -ge $sr -and $h.Time.TimeOfDay -lt $ss }
+    }
+    [pscustomobject]@{ Current = $cur; Days = @($days | Select-Object -First 10); Hours = @($hours); Offset = $offset; TzAbbr = '' }
+}
+
+function Write-Atomic([string]$text) {
+    $tmp = "$Out.tmp"
+    [IO.File]::WriteAllText($tmp, $text, (New-Object Text.UTF8Encoding $false))
+    Move-Item -Force $tmp $Out
+}
+
+try {
+    if ($Provider -eq 'weathercom') {
+        if ($ApiKey -notmatch '^[0-9a-f]{32}$') { throw (T 'Weather.com needs your own API key (Weather settings).' 'Weather.com braucht einen eigenen API-Schlüssel (Wetter-Einstellungen).') }
+        $u = $(if ($Units -eq 'h') { 'h' } else { $Units })
+        $agg = "https://api.weather.com/v3/aggcommon/v3-wx-observations-current;v3-wx-forecast-hourly-12hour;v3-wx-forecast-daily-15day;v3alertsHeadlines;v3-location-point?format=json&geocode=$Lat,$Lon&units=$u&language=$($Culture.Name)&apiKey=$ApiKey"
+        $raw = (Invoke-WebRequest -Uri $agg -UserAgent $UA -UseBasicParsing -TimeoutSec 25).Content
+        if ($raw -notmatch 'v3-wx-observations-current') { throw "weather.com: $raw" }
+        $tzAbbr = ''
+        try { $tzAbbr = (Get-Json "https://api.weather.com/v3/dateTime?geocode=$Lat,$Lon&format=json&apiKey=$ApiKey").timeZoneAbbreviation } catch {}
+        Write-Atomic ($raw.TrimEnd().TrimEnd('}') + ",`"timeZoneAbbreviation`":`"$tzAbbr`"}")
+    } else {
+        $w = if ($Provider -eq 'metno') { Get-MetNo } else { Get-OpenMeteo }
+        $place = Get-Place
+        $obj = [ordered]@{
+            id = "$Lat,$Lon"; source = $Provider; model = $Model
+            'v3-wx-observations-current' = (New-Current $w.Current)
+            'v3-wx-forecast-hourly-12hour' = (New-Hourly $w.Hours)
+            'v3-wx-forecast-daily-15day' = (New-Daily $w.Days $w.Offset)
+            v3alertsHeadlines = (Get-Alerts $place.countryCode)
+            'v3-location-point' = (New-Location $place $w.TzAbbr)
+        }
+        Write-Atomic ($obj | ConvertTo-Json -Depth 8 -Compress)
+    }
+    Remove-Item (Join-Path $DataDir 'last-error.txt') -ErrorAction SilentlyContinue
+    exit 0
+} catch {
+    # alte Daten bleiben stehen, der Fehler landet daneben
+    [IO.File]::WriteAllText((Join-Path $DataDir 'last-error.txt'), "$(Get-Date -Format s) [$Provider/$Model] $($_.Exception.Message)", (New-Object Text.UTF8Encoding $false))
+    Write-Output "SonderWeather: $($_.Exception.Message)"
+    exit 1
+}

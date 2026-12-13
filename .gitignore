@@ -370,3 +370,6 @@ Skins/Sonder/@Resources/Presets/Preset/PERSONAL-Lunar.inc
 WebNowPlaying/
 RMSKIN Package files/
 Skins/Sonder/Sonder.code-workspace
+
+# Wetter- und Radardaten zur Laufzeit
+Skins/Sonder/@Resources/Weather/Data/
