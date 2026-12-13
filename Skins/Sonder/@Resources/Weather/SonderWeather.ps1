@@ -431,7 +431,7 @@ function Get-Nowcast {
     $label = if ($max -lt 0.3) { (T 'Light ' 'Leichter ') + $what } elseif ($max -ge 2) { (T 'Heavy ' 'Starker ') + $what } else { $Culture.TextInfo.ToTitleCase($what) }
     if ($wet[0]) {
         $j = [array]::IndexOf($wet, $false)
-        $text = if ($j -gt 0) { "$label " + (T 'until ' 'bis ') + (Fmt-Clock $slots[$j].T) } else { "$label " + (T 'continuing' 'hält an') }
+        $text = if ($j -gt 0) { "$label " + (T 'until ' 'bis ') + (Fmt-Clock $slots[$j].T) } else { $label }  # hält 2 h an: die Balken zeigen es
     } else {
         $text = "$label " + (T 'from ' 'ab ') + (Fmt-Clock $slots[[array]::IndexOf($wet, $true)].T)
     }

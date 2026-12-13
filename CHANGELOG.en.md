@@ -21,16 +21,31 @@
 - New look for the project page: a whole Sonder desktop as header, plus weather, 15-day list, settings and world map
 
 <details>
-<summary><picture><img align="absmiddle" src="https://cdn.jsdelivr.net/gh/Hiarni/Rainmeter-Sonder@main/docs/badges/fix-en-4.svg" alt="4 bug fixes – Show list"></picture></summary>
+<summary><picture><img align="absmiddle" src="https://cdn.jsdelivr.net/gh/Hiarni/Rainmeter-Sonder@main/docs/badges/fix-en-19.svg" alt="19 bug fixes – Show list"></picture></summary>
 
 <br>
 
 | Area | What is better now |
 |:--|:--|
-| <picture><img src="https://img.shields.io/badge/Weather-3B82F6?style=flat-square" alt="Weather"></picture> | In narrow skins (Time+, Weather) the source line is no longer cut off on the left, it wraps |
-| <picture><img src="https://img.shields.io/badge/Weather-3B82F6?style=flat-square" alt="Weather"></picture> | Long rain texts end with "…" instead of running out of the skin, the full text is in the tooltip |
-| <picture><img src="https://img.shields.io/badge/Settings-EC4899?style=flat-square" alt="Settings"></picture> | The German tabs fit into the bar again (shorter names instead of a cut-off label) |
-| <picture><img src="https://img.shields.io/badge/Settings-EC4899?style=flat-square" alt="Settings"></picture> | The weather service suggestion no longer covers the TIME+ and WEATHER variant buttons |
+| <picture><img src="https://img.shields.io/badge/Weather-3B82F6?style=flat-square" alt="Weather"></picture> | MET Norway: rain amounts from day three on were always 0, now they are right for every day |
+| <picture><img src="https://img.shields.io/badge/Weather-3B82F6?style=flat-square" alt="Weather"></picture> | MET Norway: chance of rain can no longer go above 100 % |
+| <picture><img src="https://img.shields.io/badge/Weather-3B82F6?style=flat-square" alt="Weather"></picture> | MET Norway: no more empty last day with "0°/0°" in the list |
+| <picture><img src="https://img.shields.io/badge/Weather-3B82F6?style=flat-square" alt="Weather"></picture> | Météo-France, ItaliaMeteo, MeteoSwiss and other regional models: days past their range are no longer empty, the general model fills them |
+| <picture><img src="https://img.shields.io/badge/Weather-3B82F6?style=flat-square" alt="Weather"></picture> | Coordinates with a comma (47,5) stopped the weather, now they are accepted |
+| <picture><img src="https://img.shields.io/badge/Weather-3B82F6?style=flat-square" alt="Weather"></picture> | Fetch errors (e.g. a missing Weather.com key) show with ⚠ in the source line instead of silently keeping old data |
+| <picture><img src="https://img.shields.io/badge/Weather-3B82F6?style=flat-square" alt="Weather"></picture> | The second rain bar of the 2-hour preview has the right spacing again |
+| <picture><img src="https://img.shields.io/badge/Weather-3B82F6?style=flat-square" alt="Weather"></picture> | Weather data is read after each fetch instead of every 5 seconds (less load) |
+| <picture><img src="https://img.shields.io/badge/Weather-3B82F6?style=flat-square" alt="Weather"></picture> | In narrow skins the rain and source lines fit on one line again |
+| <picture><img src="https://img.shields.io/badge/Weather-3B82F6?style=flat-square" alt="Weather"></picture> | Long rain texts end with "…" instead of sticking out of the skin, the full text is in the tooltip |
+| <picture><img src="https://img.shields.io/badge/Weather-3B82F6?style=flat-square" alt="Weather"></picture> | 24 h: temperatures no longer touch the icons, the button shows the real hour count (Weather.com: 12) |
+| <picture><img src="https://img.shields.io/badge/Settings-EC4899?style=flat-square" alt="Settings"></picture> | The weather alerts switch takes effect in the weather skin at once |
+| <picture><img src="https://img.shields.io/badge/Settings-EC4899?style=flat-square" alt="Settings"></picture> | The German tabs fit the bar again (Allgemein, Extras instead of a cut-off "Die…") |
+| <picture><img src="https://img.shields.io/badge/Settings-EC4899?style=flat-square" alt="Settings"></picture> | The weather service recommendation no longer covers the TIME+ and WEATHER variant buttons |
+| <picture><img src="https://img.shields.io/badge/Settings-EC4899?style=flat-square" alt="Settings"></picture> | Too long German labels shortened: Themes, System Advanced, World Map, Utilities, Habit Calendar, Visualizer presets |
+| <picture><img src="https://img.shields.io/badge/Settings-EC4899?style=flat-square" alt="Settings"></picture> | "Shadow | Glow" no longer overlaps, the recycle bin hint and "Include wallpaper" are translated |
+| <picture><img src="https://img.shields.io/badge/Settings-EC4899?style=flat-square" alt="Settings"></picture> | System Advanced: RAM and SpeedFan boxes no longer stick out below the window |
+| <picture><img src="https://img.shields.io/badge/Radar-14B8A6?style=flat-square" alt="Radar"></picture> | Local radar and world map radar also accept coordinates with a comma |
+| <picture><img src="https://img.shields.io/badge/Skins-64748B?style=flat-square" alt="Skins"></picture> | Date Global, Date Weekday+Time and the world map used font variables that never existed, now the Sonder font |
 
 </details>
 

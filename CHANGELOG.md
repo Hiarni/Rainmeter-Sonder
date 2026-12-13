@@ -21,16 +21,31 @@
 - Neuer Auftritt der Projektseite: ganzer Sonder-Desktop als Titelbild, dazu Wetter, 15-Tage-Liste, Einstellungen und Weltkarte
 
 <details>
-<summary><picture><img align="absmiddle" src="https://cdn.jsdelivr.net/gh/Hiarni/Rainmeter-Sonder@main/docs/badges/fix-de-4.svg" alt="4 Fehlerbehebungen – Liste anzeigen"></picture></summary>
+<summary><picture><img align="absmiddle" src="https://cdn.jsdelivr.net/gh/Hiarni/Rainmeter-Sonder@main/docs/badges/fix-de-19.svg" alt="19 Fehlerbehebungen – Liste anzeigen"></picture></summary>
 
 <br>
 
 | Bereich | Was jetzt besser ist |
 |:--|:--|
-| <picture><img src="https://img.shields.io/badge/Wetter-3B82F6?style=flat-square" alt="Wetter"></picture> | In schmalen Skins (Time+, Weather) wird die Quellzeile nicht mehr links abgeschnitten, sie bricht um |
+| <picture><img src="https://img.shields.io/badge/Wetter-3B82F6?style=flat-square" alt="Wetter"></picture> | MET Norway: Regenmengen ab dem dritten Tag waren immer 0, jetzt stimmen sie für alle Tage |
+| <picture><img src="https://img.shields.io/badge/Wetter-3B82F6?style=flat-square" alt="Wetter"></picture> | MET Norway: Regenwahrscheinlichkeit kann nicht mehr über 100 % liegen |
+| <picture><img src="https://img.shields.io/badge/Wetter-3B82F6?style=flat-square" alt="Wetter"></picture> | MET Norway: kein leerer letzter Tag mit „0°/0°“ mehr in der Liste |
+| <picture><img src="https://img.shields.io/badge/Wetter-3B82F6?style=flat-square" alt="Wetter"></picture> | Météo-France, ItaliaMeteo, MeteoSchweiz und andere Regionalmodelle: Tage nach deren Reichweite sind nicht mehr leer, das allgemeine Modell füllt sie |
+| <picture><img src="https://img.shields.io/badge/Wetter-3B82F6?style=flat-square" alt="Wetter"></picture> | Koordinaten mit Komma (47,5) legten das Wetter still, jetzt werden sie angenommen |
+| <picture><img src="https://img.shields.io/badge/Wetter-3B82F6?style=flat-square" alt="Wetter"></picture> | Fehler beim Abruf (z. B. fehlender Weather.com-Schlüssel) stehen mit ⚠ in der Quellzeile statt still alte Daten zu zeigen |
+| <picture><img src="https://img.shields.io/badge/Wetter-3B82F6?style=flat-square" alt="Wetter"></picture> | Der zweite Regenbalken der 2-Stunden-Vorschau sitzt wieder im richtigen Abstand |
+| <picture><img src="https://img.shields.io/badge/Wetter-3B82F6?style=flat-square" alt="Wetter"></picture> | Wetterdaten werden nur nach jedem Abruf eingelesen statt alle 5 Sekunden (weniger Last) |
+| <picture><img src="https://img.shields.io/badge/Wetter-3B82F6?style=flat-square" alt="Wetter"></picture> | In schmalen Skins passen Regen- und Quellzeile wieder in eine Zeile |
 | <picture><img src="https://img.shields.io/badge/Wetter-3B82F6?style=flat-square" alt="Wetter"></picture> | Lange Regen-Texte enden mit „…“ statt aus dem Skin zu ragen, der volle Text steht im Tooltip |
+| <picture><img src="https://img.shields.io/badge/Wetter-3B82F6?style=flat-square" alt="Wetter"></picture> | 24 Std.: Temperaturen berühren die Symbole nicht mehr, der Knopf nennt die echte Stundenzahl (Weather.com: 12) |
+| <picture><img src="https://img.shields.io/badge/Einstellungen-EC4899?style=flat-square" alt="Einstellungen"></picture> | Der Schalter für Wetterwarnungen wirkt sofort im Wetter-Skin |
 | <picture><img src="https://img.shields.io/badge/Einstellungen-EC4899?style=flat-square" alt="Einstellungen"></picture> | Die deutschen Reiter passen wieder in die Leiste (Allgemein, Extras statt abgeschnittenem „Die…“) |
 | <picture><img src="https://img.shields.io/badge/Einstellungen-EC4899?style=flat-square" alt="Einstellungen"></picture> | Die Empfehlung für den Wetterdienst verdeckt die Varianten-Knöpfe TIME+ und WEATHER nicht mehr |
+| <picture><img src="https://img.shields.io/badge/Einstellungen-EC4899?style=flat-square" alt="Einstellungen"></picture> | Zu lange deutsche Beschriftungen gekürzt: Designs, System erweitert, Weltkarte, Extras, Gewohnheits-Kalender, Visualizer-Vorlagen |
+| <picture><img src="https://img.shields.io/badge/Einstellungen-EC4899?style=flat-square" alt="Einstellungen"></picture> | „Schatten | Glühen“ überlappt nicht mehr, Papierkorb-Hinweis und „Mit Hintergrund“ sind übersetzt |
+| <picture><img src="https://img.shields.io/badge/Einstellungen-EC4899?style=flat-square" alt="Einstellungen"></picture> | System erweitert: RAM- und SpeedFan-Kasten ragen nicht mehr unten aus dem Fenster |
+| <picture><img src="https://img.shields.io/badge/Radar-14B8A6?style=flat-square" alt="Radar"></picture> | Radar vor Ort und Weltkarten-Radar nehmen auch Koordinaten mit Komma an |
+| <picture><img src="https://img.shields.io/badge/Skins-64748B?style=flat-square" alt="Skins"></picture> | Date Global, Date Weekday+Time und die Weltkarte nutzten nie definierte Schriftvariablen, jetzt die Sonder-Schrift |
 
 </details>
 
