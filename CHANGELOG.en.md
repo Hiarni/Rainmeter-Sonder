@@ -10,6 +10,24 @@
 
 </div>
 
+## 26.12.4
+
+- Weather and advanced system no longer write errors to the Rainmeter log: neither before the first weather update nor when LibreHardwareMonitor is not running
+
+<details>
+<summary><picture><img align="absmiddle" src="https://cdn.jsdelivr.net/gh/Hiarni/Rainmeter-Sonder@main/docs/badges/fix-en-4.svg" alt="4 bug fixes – Show list"></picture></summary>
+
+<br>
+
+| Area | What is better now |
+|:--|:--|
+| <picture><img src="https://img.shields.io/badge/Weather-3B82F6?style=flat-square" alt="Weather"></picture> | No more formula errors in the Rainmeter log while the day list and the 24 hours are not loaded yet (e.g. right after starting) |
+| <picture><img src="https://img.shields.io/badge/Weather-3B82F6?style=flat-square" alt="Weather"></picture> | No more “division by 0” in the rain bars of the 24 hours when no rain is expected |
+| <picture><img src="https://img.shields.io/badge/Weather-3B82F6?style=flat-square" alt="Weather"></picture> | Missing icons before the first update show the “unknown” icon instead of logging an error |
+| <picture><img src="https://img.shields.io/badge/System-10B981?style=flat-square" alt="System"></picture> | Advanced system and its settings only query LibreHardwareMonitor while it is running instead of filling the log with connection errors |
+
+</details>
+
 ## 26.12.3
 
 - Settings fit at 100 % font size too: info icons, input fields and hints stay inside their cards, cards and windows grow with their content

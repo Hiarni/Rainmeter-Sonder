@@ -10,6 +10,24 @@
 
 </div>
 
+## 26.12.4
+
+- Wetter und System erweitert schreiben keine Fehler mehr ins Rainmeter-Log: weder vor dem ersten Wetterabruf noch wenn LibreHardwareMonitor nicht läuft
+
+<details>
+<summary><picture><img align="absmiddle" src="https://cdn.jsdelivr.net/gh/Hiarni/Rainmeter-Sonder@main/docs/badges/fix-de-4.svg" alt="4 Fehlerbehebungen – Liste anzeigen"></picture></summary>
+
+<br>
+
+| Bereich | Was jetzt besser ist |
+|:--|:--|
+| <picture><img src="https://img.shields.io/badge/Wetter-3B82F6?style=flat-square" alt="Wetter"></picture> | Keine Formelfehler mehr im Rainmeter-Log, solange die Tagesliste und die 24 Stunden noch nicht geladen sind (z. B. direkt nach dem Start) |
+| <picture><img src="https://img.shields.io/badge/Wetter-3B82F6?style=flat-square" alt="Wetter"></picture> | Keine „Division durch 0“ mehr bei den Regenbalken der 24 Stunden, wenn kein Regen erwartet wird |
+| <picture><img src="https://img.shields.io/badge/Wetter-3B82F6?style=flat-square" alt="Wetter"></picture> | Fehlende Symbole vor dem ersten Abruf zeigen das Symbol „unbekannt“ statt eine Fehlermeldung zu erzeugen |
+| <picture><img src="https://img.shields.io/badge/System-10B981?style=flat-square" alt="System"></picture> | System erweitert und seine Einstellungen fragen LibreHardwareMonitor nur noch ab, wenn es läuft, statt das Log mit Verbindungsfehlern zu füllen |
+
+</details>
+
 ## 26.12.3
 
 - Einstellungen passen auch bei 100 % Schriftgröße: Info-Symbole, Eingabefelder und Hinweise bleiben in ihren Kacheln, Kacheln und Fenster wachsen mit dem Inhalt
