@@ -54,7 +54,7 @@ In den Wetter-Einstellungen lässt sich jedes Teil abschalten und die Ausrichtun
 
 In den Varianten **EXTD**, **EXTD2** und **EXTD3** klappt **+ 10 Tage** unter der Reihe eine Liste bis Tag 15 auf, mit Temperatur-Balken wie in Handy-Wetter-Apps. Sonder merkt sich, ob sie offen ist. MET Norway liefert etwa 9 Tage.
 
-Daneben öffnet **24 Std.** die nächsten 24 Stunden als Temperaturkurve mit Niederschlags-Balken und Symbolen alle 3 Stunden (Weather.com liefert 12 Stunden).
+Daneben öffnet **24 Std.** die nächsten 24 Stunden als Temperaturkurve mit Niederschlags-Balken und Symbolen alle 3 Stunden (Weather.com liefert 12 Stunden). Fährst du mit der Maus darüber, springt ein Band von Stunde zu Stunde mit, und ein Kasten daneben zeigt sofort Wetter, Temperatur und gefühlte Temperatur, Niederschlag mit Wahrscheinlichkeit, Wind und Böen, Luftfeuchte, Bewölkung und UV dieser Stunde.
 
 Fährst du mit der Maus über das aktuelle Wetter oder einen Tag, zeigt ein Tooltip die Einzelheiten: gefühlte Temperatur, Wind und Böen, Luftfeuchte, Taupunkt, Luftdruck, Sicht, UV, Sonnenzeiten, je Tag auch Nachtwetter, Niederschlag mit Wahrscheinlichkeit und Schnee.
 

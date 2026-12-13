@@ -10,6 +10,24 @@
 
 </div>
 
+## 26.12.5
+
+- 24 hours: move the mouse over it and a band follows you from hour to hour, while a box next to it instantly shows every value of that hour (weather, temperature and feels-like, precipitation with chance, wind and gusts, humidity, cloud cover, UV)
+- Day list and 24 hours are bigger: larger text, icons and rows, a taller temperature curve and rain bars
+
+<details>
+<summary><picture><img align="absmiddle" src="https://cdn.jsdelivr.net/gh/Hiarni/Rainmeter-Sonder@main/docs/badges/fix-en-3.svg" alt="3 bug fixes – Show list"></picture></summary>
+
+<br>
+
+| Area | What is better now |
+|:--|:--|
+| <picture><img src="https://img.shields.io/badge/Weather-3B82F6?style=flat-square" alt="Weather"></picture> | EXTD and EXTD2: “Today” shows its date again instead of “%2 %3” |
+| <picture><img src="https://img.shields.io/badge/Weather-3B82F6?style=flat-square" alt="Weather"></picture> | Rain preview: bars and text are level, the source line has room below |
+| <picture><img src="https://img.shields.io/badge/Weather-3B82F6?style=flat-square" alt="Weather"></picture> | Day list: the weather icon keeps its distance to the text with English day names too |
+
+</details>
+
 ## 26.12.4
 
 - Weather and advanced system no longer write errors to the Rainmeter log: neither before the first weather update nor when LibreHardwareMonitor is not running

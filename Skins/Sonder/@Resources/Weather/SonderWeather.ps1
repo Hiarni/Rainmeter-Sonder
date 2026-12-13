@@ -330,7 +330,8 @@ function Get-OpenMeteo {
     }
     $hours = for ($k = $i + 1; $k -lt [math]::Min($i + 25, $times.Count); $k++) {
         $d = [bool]$H.is_day[$k]
-        [pscustomobject]@{ Time = $times[$k]; IsDay = $d; Icon = (Convert-Wmo $H.weather_code[$k] $d); Pop = $H.precipitation_probability[$k]; Temp = $H.temperature_2m[$k]; Rain = $H.precipitation[$k] }
+        [pscustomobject]@{ Time = $times[$k]; IsDay = $d; Icon = (Convert-Wmo $H.weather_code[$k] $d); Pop = $H.precipitation_probability[$k]; Temp = $H.temperature_2m[$k]; Rain = $H.precipitation[$k]
+            Feels = $H.apparent_temperature[$k]; Wind = $H.wind_speed_10m[$k]; WindDir = $H.wind_direction_10m[$k]; Gust = $H.wind_gusts_10m[$k]; Humidity = $H.relative_humidity_2m[$k]; Uv = $H.uv_index[$k]; Cloud = $H.cloud_cover[$k] }
     }
     [pscustomobject]@{ Current = $cur; Days = @($days); Hours = @($hours); Offset = $offset; TzAbbr = "$($r.timezone_abbreviation)" }
 }
@@ -381,7 +382,8 @@ function Get-MetNo {
     }
     # erster Tag kann bei später Uhrzeit nur Nachtwerte haben: Sonnenzeiten kommen aus Get-Astro
     $hours = foreach ($x in ($rows | Select-Object -Skip 1 -First 24)) {
-        [pscustomobject]@{ Time = $x.Time; IsDay = ("$($x.Sym)" -notmatch '_night'); Icon = (Convert-MetSymbol $x.Sym); Pop = $x.Pop1; Temp = $x.T; Rain = $x.R1 }
+        [pscustomobject]@{ Time = $x.Time; IsDay = ("$($x.Sym)" -notmatch '_night'); Icon = (Convert-MetSymbol $x.Sym); Pop = $x.Pop1; Temp = $x.T; Rain = $x.R1
+            Feels = (Get-FeelsLike $x.T $x.W $x.Rh); Wind = $x.W; WindDir = $x.Wd; Gust = $x.G; Humidity = $x.Rh; Uv = $x.Uv; Cloud = $x.Cloud }
     }
     $astro = Get-Astro $c.Time.Date $offset
     if ($astro -and $astro.sunrise) {
@@ -518,6 +520,29 @@ function Write-Hours($hours) {
     if ($hs.Count) { $min = ($t | Measure-Object -Minimum).Minimum; $max = [math]::Max($min + 1, ($t | Measure-Object -Maximum).Maximum); $rmax = [math]::Max(1, ($hs | ForEach-Object { [double]$_.Rain } | Measure-Object -Maximum).Maximum).ToString($Inv) }
     $head = "count=$($hs.Count)`nrange=$min|$max|$rmax`nbtn=" + (T "$($hs.Count) h" "$($hs.Count) Std.") + "`n"
     Write-Atomic ($head + ($lines -join "`n") + "`nend=1`n") (Join-Path $DataDir 'hours.txt')
+    Write-HourTips $hs
+}
+
+# Infos je Stunde zum Überfahren der 24-Stunden-Ansicht (Data\hourtips.txt), Datensätze durch "@@" getrennt wie tips.txt
+function Write-HourTips($hs) {
+    $uSp = $(if ($Units -eq 'm') { 'km/h' } else { 'mph' }); $uPr = $(if ($Units -eq 'e') { 'in' } else { 'mm' })
+    function N($v) { if ($null -eq $v -or "$v" -eq '') { $null } else { ([double]$v).ToString('0.##', $Culture) } }
+    $recs = @(for ($k = 0; $k -lt 24; $k++) {
+        $x = $hs[$k]; if ($null -eq $x) { "h$k="; continue }
+        $L = @($x.Time.ToString($(if ($De) { 'dddd, HH:mm' } else { 'dddd, HH:mm' }), $Culture) + $(if ($De) { ' Uhr' } else { '' }))
+        $L += $(if ($x.Phrase) { $x.Phrase } else { $Phrase[[int]$x.Icon] })
+        $tl = (T 'Temperature {0}°' 'Temperatur {0}°') -f (U-Temp $x.Temp); if ($null -ne $x.Feels) { $tl += (T ' · feels like {0}°' ' · gefühlt {0}°') -f (U-Temp $x.Feels) }; $L += $tl
+        # kurz, sonst wird der Infokasten so breit wie die ganze Liste
+        $pr = $(if ($null -ne $x.Rain) { (T 'Precipitation {0} {1}' 'Niederschlag {0} {1}') -f (N (U-Precip $x.Rain)), $uPr } else { T 'Precipitation' 'Niederschlag' }); if ($null -ne $x.Pop) { $pr += ' ({0} %)' -f [int]$x.Pop }; $L += $pr
+        $w = '–'
+        if ($null -ne $x.Wind) {
+            $w = (T 'Wind {0} {1}' 'Wind {0} {1}') -f (U-Speed $x.Wind), $uSp; if ($null -ne $x.WindDir) { $w += (T ' from {0}' ' aus {0}') -f (Get-Cardinal $x.WindDir) }
+            if ($x.Gust -gt $x.Wind) { $w += (T ' · gusts {0} {1}' ' · Böen {0} {1}') -f (U-Speed $x.Gust), $uSp } }; $L += $w
+        $ex = @(); if ($null -ne $x.Humidity) { $ex += (T 'Humidity {0} %' 'Luftfeuchte {0} %') -f [math]::Round($x.Humidity) }; if ($null -ne $x.Cloud) { $ex += (T 'cloud cover {0} %' 'Bewölkung {0} %') -f [math]::Round($x.Cloud) }; if ($x.Uv -ge 1) { $ex += (T 'UV {0}' 'UV {0}') -f [math]::Round($x.Uv) }; $L += ($ex -join ' · ')
+        # immer genau 6 Zeilen: der Skin setzt jede Zeile als eigenes Feld
+        "h$k=" + (@($L | ForEach-Object { if ("$_".Trim()) { $_ } else { '–' } }) -join "`n")
+    })
+    Write-Atomic (($recs -join "`n@@`n") + "`n@@`nend=1`n") (Join-Path $DataDir 'hourtips.txt')
 }
 
 # UV-Höchstwert heute und Pollen (Europa, CAMS über Open-Meteo); leer, wenn nichts zu melden ist
@@ -578,7 +603,13 @@ try {
         Write-Days $wc.'v3-wx-forecast-daily-15day'
         Write-Tips $wc.'v3-wx-observations-current' $wc.'v3-wx-forecast-daily-15day'
         $hc = $wc.'v3-wx-forecast-hourly-12hour'
-        Write-Hours @(for ($j = 0; $j -lt @($hc.temperature).Count; $j++) { [pscustomobject]@{ Time = [datetime]::ParseExact($hc.validTimeLocal[$j].Substring(0, 19), "yyyy-MM-dd'T'HH:mm:ss", $Inv); Temp = $(if ($Units -eq 'e') { ($hc.temperature[$j] - 32) * 5 / 9 } else { $hc.temperature[$j] }); Rain = $hc.qpf[$j]; Pop = $hc.precipChance[$j]; Icon = $hc.iconCode[$j] } })
+        # weather.com liefert Nutzereinheiten: für Write-Hours zurück in °C, km/h und mm
+        function C($v) { if ($null -eq $v) { $null } elseif ($Units -eq 'e') { ($v - 32) * 5 / 9 } else { $v } }
+        function K($v) { if ($null -eq $v) { $null } elseif ($Units -eq 'm') { $v } else { $v * 1.609344 } }
+        function M($v) { if ($null -eq $v) { $null } elseif ($Units -eq 'e') { $v * 25.4 } else { $v } }
+        Write-Hours @(for ($j = 0; $j -lt @($hc.temperature).Count; $j++) { [pscustomobject]@{ Time = [datetime]::ParseExact($hc.validTimeLocal[$j].Substring(0, 19), "yyyy-MM-dd'T'HH:mm:ss", $Inv)
+            Temp = (C $hc.temperature[$j]); Rain = (M $hc.qpf[$j]); Pop = $hc.precipChance[$j]; Icon = $hc.iconCode[$j]; Phrase = $hc.wxPhraseLong[$j]
+            Feels = (C $hc.temperatureFeelsLike[$j]); Wind = (K $hc.windSpeed[$j]); WindDir = $hc.windDirection[$j]; Gust = (K $hc.windGust[$j]); Humidity = $hc.relativeHumidity[$j]; Uv = $hc.uvIndex[$j]; Cloud = $hc.cloudCover[$j] } })
     } else {
         $w = if ($Provider -eq 'metno') { Get-MetNo } else { Get-OpenMeteo }
         $place = Get-Place

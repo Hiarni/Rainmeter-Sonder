@@ -10,6 +10,24 @@
 
 </div>
 
+## 26.12.5
+
+- 24 Stunden: Fährst du mit der Maus darüber, springt ein Band von Stunde zu Stunde mit, daneben zeigt ein Kasten sofort alle Werte dieser Stunde (Wetter, Temperatur und gefühlt, Niederschlag mit Wahrscheinlichkeit, Wind und Böen, Luftfeuchte, Bewölkung, UV)
+- Tagesliste und 24 Stunden sind größer: größere Schrift, Symbole und Zeilen, höhere Temperaturkurve und Regenbalken
+
+<details>
+<summary><picture><img align="absmiddle" src="https://cdn.jsdelivr.net/gh/Hiarni/Rainmeter-Sonder@main/docs/badges/fix-de-3.svg" alt="3 Fehlerbehebungen – Liste anzeigen"></picture></summary>
+
+<br>
+
+| Bereich | Was jetzt besser ist |
+|:--|:--|
+| <picture><img src="https://img.shields.io/badge/Wetter-3B82F6?style=flat-square" alt="Wetter"></picture> | EXTD und EXTD2: unter „Heute“ steht wieder das Datum statt „%2 %3“ |
+| <picture><img src="https://img.shields.io/badge/Wetter-3B82F6?style=flat-square" alt="Wetter"></picture> | Regen-Vorschau: Balken und Text stehen auf einer Höhe, die Quellzeile hat Abstand darunter |
+| <picture><img src="https://img.shields.io/badge/Wetter-3B82F6?style=flat-square" alt="Wetter"></picture> | Tagesliste: das Wettersymbol hat auch bei englischen Tagesnamen Abstand zum Text |
+
+</details>
+
 ## 26.12.4
 
 - Wetter und System erweitert schreiben keine Fehler mehr ins Rainmeter-Log: weder vor dem ersten Wetterabruf noch wenn LibreHardwareMonitor nicht läuft
