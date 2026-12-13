@@ -21,33 +21,44 @@ Choose your weather service · national services suggested per country · colour
 <table>
 <tr>
 <td width="50%"><img src="docs/screenshots/wetter.png" alt="Weather with warning band, rain preview and source"></td>
-<td width="50%"><img src="docs/screenshots/wetter-liste.png" alt="Forecast opened up to 15 days"></td>
+<td width="50%"><img src="docs/screenshots/wetter-liste.png" alt="24 hours and forecast up to 15 days opened"></td>
 </tr>
 <tr>
-<td width="50%"><img src="docs/screenshots/wetter-einstellungen.png" alt="Weather settings with the service list"></td>
+<td width="50%"><img src="docs/screenshots/radar-vor-ort.png" alt="Rain radar around your location"></td>
 <td width="50%"><img src="docs/screenshots/weltkarte-radar.png" alt="World map with rain radar and day/night shadow"></td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/screenshots/wetter-einstellungen.png" alt="Weather settings with the service list (German UI)"></td>
+<td width="50%"><img src="docs/screenshots/einstellungen-allgemein.png" alt="General settings (German UI)"></td>
 </tr>
 </table>
 
 ## How it works
 
 1. Install [Rainmeter](https://www.rainmeter.net) (4.5 or newer).
-2. Download **`Sonder-v….rmskin`** from the [releases](../../releases/latest) and double-click it. On a first install, let it load the **Sonder Layout**.
+2. Download **`Sonder-v….rmskin`** from the [releases](../../releases/latest) and double-click it. On a first install, let it load the **Sonder Layout**. The arrangement from the title image is the layout **Sonder - Wald** (Rainmeter → Manage → Layouts, or Theme Presets in the settings).
    When updating, your settings in `Variables.inc` are kept.
 3. Click the current temperature to open the weather settings. Enter a location or turn on **Auto-Detect Location**.
 4. Next to "Language/Units" you see **Data: …**. Click it to pick a weather service; below it Sonder shows the service suggested for your country (click to use it).
 
-## Warning, rain and 15 days
+## Warning, rain, 24 hours and 15 days
 
 Below the forecast there is an info line:
 
 - **Warning band** in the colour of the warning level (yellow, orange, red, purple). Click it to open the weather service's warning page.
 - **Rain in the next 2 hours**, e.g. "Light rain from 14:45", with a small bar per quarter hour. Only shown when something is coming.
+- **UV and pollen**: UV index from 3 and pollen from moderate levels (alder, birch, grass, mugwort, ragweed, olive; Europe). Otherwise the line stays hidden.
 - **Data source and time**, small below.
 
 In the weather settings you can turn each part off and choose the alignment (left, centre, right).
 
 In the **EXTD**, **EXTD2** and **EXTD3** variants, **+ 10 days** below the row opens a list up to day 15 with temperature bars, like phone weather apps. Sonder remembers whether it is open. MET Norway gives about 9 days.
+
+Next to it, **24 h** opens the next 24 hours as a temperature curve with precipitation bars and icons every 3 hours (Weather.com gives 12 hours).
+
+## Local radar
+
+The **Radar** skin animates the rain radar of the last 2 hours around your location (RainViewer on a darkened OpenStreetMap map). Scroll to zoom, double-click opens the live map in the browser. Turn it on or off in the weather settings under **Local radar...**.
 
 ## Weather services
 
@@ -80,6 +91,7 @@ Official severe weather warnings are available for Austria (GeoSphere), Germany 
 
 - **Time and date**: 12/24 h, horizontal or vertical, handwritten and large variants, world time.
 - **Calendar** and **habit calendar** with streak counter.
+- **Local radar** for your area.
 - **World map** with rain radar (RainViewer), day/night shadow, ISS position and crew, rocket launches and world clock.
 - **System** (CPU, RAM, GPU, temperatures via HWiNFO or CoreTemp), **network**, **recycle bin**, **visualizer**.
 
@@ -99,12 +111,12 @@ The original shipped commercial fonts without redistribution rights. They are re
 The old service (open-notify) was shut down. ISS position and crew still work.
 
 **Does Sonder send data to third parties?**
-The original's Google Analytics calls are removed. Weather, location search, radar and ISS only query the respective services with coordinates or the search term.
+The original's Google Analytics calls are removed. Weather, UV and pollen, location search, radar, map tiles and ISS only query the respective services with coordinates or the search term.
 
 ## License and legal
 
 - Sonder is by [mpurses](https://github.com/mpurses/Sonder) and contains parts by xxenium (AstroWeather), lilshizzy (Elegance), Kaelri (Enigma), raiguard (Modern Gadgets) and XukaKun. License per the skins: [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/), see [LICENSE.md](LICENSE.md).
-- Weather data: [Open-Meteo](https://open-meteo.com) (CC BY 4.0) with the models of the services listed, [MET Norway](https://api.met.no) (CC BY 4.0), warnings from GeoSphere Austria, DWD via [Bright Sky](https://brightsky.dev) and NWS. Radar: [RainViewer](https://www.rainviewer.com). Location search: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors (Nominatim). IP location: [GeoJS](https://www.geojs.io).
+- Weather data: [Open-Meteo](https://open-meteo.com) (CC BY 4.0) with the models of the services listed, [MET Norway](https://api.met.no) (CC BY 4.0), warnings from GeoSphere Austria, DWD via [Bright Sky](https://brightsky.dev) and NWS. UV and pollen: Open-Meteo Air Quality (CAMS, Copernicus). Radar: [RainViewer](https://www.rainviewer.com), map for the local radar © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors (ODbL). Location search: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors (Nominatim). IP location: [GeoJS](https://www.geojs.io).
 - Fonts: free fonts under the SIL Open Font License, GUST Font License and Apache 2.0, each listed in [`FONTS.md`](Skins/Sonder/@Resources/Fonts/FONTS.md).
 - Provided without warranty. Always follow official sources for severe weather warnings.
 - Weather.com is a trademark of The Weather Company; Rainmeter-Sonder is not affiliated with any of the services named.

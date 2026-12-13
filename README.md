@@ -21,33 +21,44 @@ Wetterdienst frei wählbar · nationale Wetterdienste je Land empfohlen · farbi
 <table>
 <tr>
 <td width="50%"><img src="docs/screenshots/wetter.png" alt="Wetter mit Warnband, Regen-Vorschau und Quelle"></td>
-<td width="50%"><img src="docs/screenshots/wetter-liste.png" alt="Aufgeklappte Vorhersage bis 15 Tage"></td>
+<td width="50%"><img src="docs/screenshots/wetter-liste.png" alt="24 Stunden und Vorhersage bis 15 Tage aufgeklappt"></td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/screenshots/radar-vor-ort.png" alt="Regenradar rund um den eigenen Ort"></td>
+<td width="50%"><img src="docs/screenshots/weltkarte-radar.png" alt="Weltkarte mit Regenradar und Tag-Nacht-Schatten"></td>
 </tr>
 <tr>
 <td width="50%"><img src="docs/screenshots/wetter-einstellungen.png" alt="Wetter-Einstellungen mit Dienst-Auswahl"></td>
-<td width="50%"><img src="docs/screenshots/weltkarte-radar.png" alt="Weltkarte mit Regenradar und Tag-Nacht-Schatten"></td>
+<td width="50%"><img src="docs/screenshots/einstellungen-allgemein.png" alt="Einstellungen Allgemein auf Deutsch"></td>
 </tr>
 </table>
 
 ## So gehts
 
 1. [Rainmeter](https://www.rainmeter.net) (4.5 oder neuer) installieren.
-2. Aus den [Releases](../../releases/latest) **`Sonder-v….rmskin`** laden und doppelklicken. Bei der ersten Installation das Layout **Sonder Layout** laden lassen.
+2. Aus den [Releases](../../releases/latest) **`Sonder-v….rmskin`** laden und doppelklicken. Bei der ersten Installation das Layout **Sonder Layout** laden lassen. Die Anordnung vom Titelbild gibt es als Layout **Sonder - Wald** (Rainmeter → Verwalten → Layouts, oder in den Einstellungen unter Theme Presets).
    Bei einem Update bleiben deine Einstellungen in `Variables.inc` erhalten.
-3. Auf die aktuelle Temperatur klicken: die Wetter-Einstellungen öffnen sich. Ort eintragen oder **Auto-Detect Location** einschalten.
-4. Neben „Language/Units“ steht **Daten: …**. Ein Klick öffnet die Liste der Wetterdienste; darunter steht, welcher Dienst für dein Land empfohlen ist (Klick übernimmt ihn).
+3. Auf die aktuelle Temperatur klicken: die Wetter-Einstellungen öffnen sich. Ort eintragen oder **Standort automatisch erkennen** einschalten.
+4. Neben „Sprache/Einheiten“ steht **Daten: …**. Ein Klick öffnet die Liste der Wetterdienste; darunter steht, welcher Dienst für dein Land empfohlen ist (Klick übernimmt ihn).
 
-## Warnung, Regen und 15 Tage
+## Warnung, Regen, 24 Stunden und 15 Tage
 
 Unter der Vorhersage steht eine Infozeile:
 
 - **Warnband** in der Farbe der Warnstufe (Gelb, Orange, Rot, Violett). Ein Klick öffnet die Warnseite des Wetterdienstes.
 - **Regen in den nächsten 2 Stunden**, etwa „Leichter Regen ab 14:45“, mit einem kleinen Balken je Viertelstunde. Erscheint nur, wenn etwas kommt.
+- **UV und Pollen**: UV-Index ab 3 und Pollen ab mäßiger Belastung (Erle, Birke, Gräser, Beifuß, Ambrosia, Olive; Europa). Sonst bleibt die Zeile weg.
 - **Datenquelle und Stand**, klein darunter.
 
 In den Wetter-Einstellungen lässt sich jedes Teil abschalten und die Ausrichtung (links, mittig, rechts) wählen.
 
 In den Varianten **EXTD**, **EXTD2** und **EXTD3** klappt **+ 10 Tage** unter der Reihe eine Liste bis Tag 15 auf, mit Temperatur-Balken wie in Handy-Wetter-Apps. Sonder merkt sich, ob sie offen ist. MET Norway liefert etwa 9 Tage.
+
+Daneben öffnet **24 Std.** die nächsten 24 Stunden als Temperaturkurve mit Niederschlags-Balken und Symbolen alle 3 Stunden (Weather.com liefert 12 Stunden).
+
+## Radar vor Ort
+
+Der Skin **Radar** zeigt das Regenradar der letzten 2 Stunden rund um deinen Ort als Animation (RainViewer auf einer abgedunkelten OpenStreetMap-Karte). Mausrad zoomt, Doppelklick öffnet die Live-Karte im Browser. Ein- und ausschalten in den Wetter-Einstellungen unter **Radar vor Ort …**.
 
 ## Wetterdienste
 
@@ -80,6 +91,7 @@ Das Wetter holt `@Resources\Weather\SonderWeather.ps1` (PowerShell, alle 10 Minu
 
 - **Uhrzeit und Datum**: 12/24 h, waagrecht oder senkrecht, Handschrift- und Groß-Varianten, Weltzeit.
 - **Kalender** und **Gewohnheits-Kalender** mit Serienzähler.
+- **Radar vor Ort** für deine Umgebung.
 - **Weltkarte** mit Regenradar (RainViewer), Tag-Nacht-Schatten, ISS-Position und Besatzung, Raketenstarts und Weltuhr.
 - **System** (CPU, RAM, GPU, Temperaturen über HWiNFO oder CoreTemp), **Netzwerk**, **Papierkorb**, **Visualizer**.
 
@@ -99,12 +111,12 @@ Das Original enthielt kommerzielle Schriften ohne Weitergaberecht. Sie sind durc
 Der frühere Dienst (open-notify) ist abgeschaltet. Position und Besatzung der ISS funktionieren weiter.
 
 **Sendet Sonder Daten an Dritte?**
-Die Google-Analytics-Aufrufe des Originals sind entfernt. Für Wetter, Ortssuche, Radar und ISS werden nur die jeweiligen Dienste mit Koordinaten oder Suchbegriff abgefragt.
+Die Google-Analytics-Aufrufe des Originals sind entfernt. Für Wetter, UV und Pollen, Ortssuche, Radar, Kartenkacheln und ISS werden nur die jeweiligen Dienste mit Koordinaten oder Suchbegriff abgefragt.
 
 ## Lizenz und Rechtliches
 
 - Sonder stammt von [mpurses](https://github.com/mpurses/Sonder) und enthält Teile von xxenium (AstroWeather), lilshizzy (Elegance), Kaelri (Enigma), raiguard (Modern Gadgets) und XukaKun. Lizenz laut Skins: [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/deed.de), siehe [LICENSE.md](LICENSE.md).
-- Wetterdaten: [Open-Meteo](https://open-meteo.com) (CC BY 4.0) mit den Modellen der genannten Wetterdienste, [MET Norway](https://api.met.no) (CC BY 4.0), Warnungen von GeoSphere Austria, DWD über [Bright Sky](https://brightsky.dev) und NWS. Radar: [RainViewer](https://www.rainviewer.com). Ortssuche: © [OpenStreetMap](https://www.openstreetmap.org/copyright)-Mitwirkende (Nominatim). IP-Ortung: [GeoJS](https://www.geojs.io).
+- Wetterdaten: [Open-Meteo](https://open-meteo.com) (CC BY 4.0) mit den Modellen der genannten Wetterdienste, [MET Norway](https://api.met.no) (CC BY 4.0), Warnungen von GeoSphere Austria, DWD über [Bright Sky](https://brightsky.dev) und NWS. UV und Pollen: Open-Meteo Air Quality (CAMS, Copernicus). Radar: [RainViewer](https://www.rainviewer.com), Karte für Radar vor Ort © [OpenStreetMap](https://www.openstreetmap.org/copyright)-Mitwirkende (ODbL). Ortssuche: © [OpenStreetMap](https://www.openstreetmap.org/copyright)-Mitwirkende (Nominatim). IP-Ortung: [GeoJS](https://www.geojs.io).
 - Schriften: freie Schriften unter SIL Open Font License, GUST Font License und Apache 2.0, je Schrift aufgeführt in [`FONTS.md`](Skins/Sonder/@Resources/Fonts/FONTS.md).
 - Bereitgestellt ohne Gewähr. Für Unwetterwarnungen immer die offiziellen Stellen beachten.
 - Weather.com ist eine Marke von The Weather Company; Rainmeter-Sonder steht in keiner Verbindung zu den genannten Diensten.

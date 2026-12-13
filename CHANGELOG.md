@@ -12,6 +12,11 @@
 
 ## 26.12.1
 
+- Einstellungen komplett auf Deutsch: über 500 bisher fest englische Beschriftungen kommen jetzt aus der Sprachdatei (andere Sprachen zeigen Englisch)
+- Neuer Skin **Radar vor Ort**: Regenradar der letzten 2 Stunden rund um deinen Ort, Mausrad zoomt, Doppelklick öffnet die Live-Karte
+- **24 Std.** unter der Vorhersage: Temperaturkurve mit Niederschlags-Balken und Symbolen für die nächsten 24 Stunden
+- UV-Index und Pollenflug in der Infozeile, nur wenn es zählt (UV ab 3, Pollen ab mäßig, Europa), abschaltbar
+- Neues Layout **Sonder - Wald** mit der Anordnung vom Titelbild, auch in den Theme Presets
 - Schmale Skins und die Einstellungen sind aufgeräumt: nichts wird mehr abgeschnitten oder überdeckt
 - Neuer Auftritt der Projektseite: ganzer Sonder-Desktop als Titelbild, dazu Wetter, 15-Tage-Liste, Einstellungen und Weltkarte
 

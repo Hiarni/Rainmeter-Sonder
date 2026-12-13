@@ -313,7 +313,7 @@ function Get-OpenMeteo {
             Pop = $D.precipitation_probability_max[$k]; Wind = $D.wind_speed_10m_max[$k]; WindDir = $D.wind_direction_10m_dominant[$k]; Uv = $D.uv_index_max[$k]
             Sunrise = (& $fmtSun $D.sunrise[$k]); Sunset = (& $fmtSun $D.sunset[$k]) }
     }
-    $hours = for ($k = $i + 1; $k -lt [math]::Min($i + 13, $times.Count); $k++) {
+    $hours = for ($k = $i + 1; $k -lt [math]::Min($i + 25, $times.Count); $k++) {
         $d = [bool]$H.is_day[$k]
         [pscustomobject]@{ Time = $times[$k]; IsDay = $d; Icon = (Convert-Wmo $H.weather_code[$k] $d); Pop = $H.precipitation_probability[$k]; Temp = $H.temperature_2m[$k]; Rain = $H.precipitation[$k] }
     }
@@ -361,7 +361,7 @@ function Get-MetNo {
             Pop = (Get-Max @($g6.Pop1 + $g6.Pop6)); Wind = (Get-Max $g6.W); WindDir = $noon.Wd; Uv = (Get-Max $g6.Uv); Sunrise = ''; Sunset = '' }
     }
     # erster Tag kann bei später Uhrzeit nur Nachtwerte haben: Sonnenzeiten kommen aus Get-Astro
-    $hours = foreach ($x in ($rows | Select-Object -Skip 1 -First 12)) {
+    $hours = foreach ($x in ($rows | Select-Object -Skip 1 -First 24)) {
         [pscustomobject]@{ Time = $x.Time; IsDay = ("$($x.Sym)" -notmatch '_night'); Icon = (Convert-MetSymbol $x.Sym); Pop = $x.Pop1; Temp = $x.T; Rain = $x.R1 }
     }
     $astro = Get-Astro $c.Time.Date $offset
@@ -439,6 +439,44 @@ function Write-Days($d) {
     Write-Atomic ($head + ($lines -join "`n") + "`nend=1`n") (Join-Path $DataDir 'days.txt')
 }
 
+# 24 Stunden für die Stundenansicht unter dem Wetter (Data\hours.txt): Uhrzeit|Temperatur|Niederschlag|Wahrscheinlichkeit|Icon
+function Write-Hours($hours) {
+    $hs = @($hours | Where-Object { $null -ne $_.Temp } | Select-Object -First 24)
+    $lines = foreach ($x in $hs) { 'h={0}|{1}|{2}|{3}|{4}' -f $x.Time.ToString('HH', $Inv), (U-Temp $x.Temp), [math]::Round([double]$x.Rain, 1).ToString($Inv), [int]$x.Pop, [int]$x.Icon }
+    # Auffüllen mit der letzten Stunde (ohne Beschriftung), damit die Kurve keinen Sprung macht
+    $lines = @($lines); $pad = $(if ($lines.Count) { $lines[-1] -replace '^h=[^|]*', 'h=' } else { 'h=|0|0|0|44' }); while ($lines.Count -lt 24) { $lines += $pad }
+    $t = @($hs | ForEach-Object { U-Temp $_.Temp }); $min = 0; $max = 1; $rmax = 1
+    if ($hs.Count) { $min = ($t | Measure-Object -Minimum).Minimum; $max = [math]::Max($min + 1, ($t | Measure-Object -Maximum).Maximum); $rmax = [math]::Max(1, ($hs | ForEach-Object { [double]$_.Rain } | Measure-Object -Maximum).Maximum).ToString($Inv) }
+    $head = "count=$($hs.Count)`nrange=$min|$max|$rmax`nbtn=" + (T '24 h' '24 Std.') + "`n"
+    Write-Atomic ($head + ($lines -join "`n") + "`nend=1`n") (Join-Path $DataDir 'hours.txt')
+}
+
+# UV-Höchstwert heute und Pollen (Europa, CAMS über Open-Meteo); leer, wenn nichts zu melden ist
+function Get-AirExtra {
+    try {
+        $a = Get-Json "https://air-quality-api.open-meteo.com/v1/air-quality?latitude=$Lat&longitude=$Lon&current=alder_pollen,birch_pollen,grass_pollen,mugwort_pollen,olive_pollen,ragweed_pollen&hourly=uv_index&forecast_days=1&timezone=auto"
+    } catch { return '' }
+    $parts = @()
+    $uv = (@($a.hourly.uv_index) | Where-Object { $null -ne $_ } | Measure-Object -Maximum).Maximum
+    # nur melden, was zählt: UV ab 3 (mäßig), Pollen ab mäßig
+    if ($null -ne $uv -and [math]::Round($uv) -ge 3) {
+        $uv = [math]::Round($uv)
+        $lvl = if ($uv -le 2) { T 'low' 'niedrig' } elseif ($uv -le 5) { T 'moderate' 'mäßig' } elseif ($uv -le 7) { T 'high' 'hoch' } elseif ($uv -le 10) { T 'very high' 'sehr hoch' } else { T 'extreme' 'extrem' }
+        $parts += (T 'UV max {0} ({1})' 'UV max {0} ({1})') -f $uv, $lvl
+    }
+    # shortcut: grobe Schwellen in Körnern/m³ (Bäume 30/100, Kräuter und Gräser 20/50), bei Bedarf je Art verfeinern
+    $types = [ordered]@{ alder_pollen = @((T 'alder' 'Erle'), 30, 100); birch_pollen = @((T 'birch' 'Birke'), 30, 100); olive_pollen = @((T 'olive' 'Olive'), 30, 100)
+                         grass_pollen = @((T 'grass' 'Gräser'), 20, 50); mugwort_pollen = @((T 'mugwort' 'Beifuß'), 20, 50); ragweed_pollen = @((T 'ragweed' 'Ambrosia'), 10, 30) }
+    $hits = @()
+    foreach ($k in $types.Keys) {
+        $v = $a.current.$k; if ($null -eq $v) { continue }
+        $d = $types[$k]
+        if ($v -ge $d[2]) { $hits += "$($d[0]) " + (T 'high' 'hoch') } elseif ($v -ge $d[1]) { $hits += "$($d[0]) " + (T 'moderate' 'mäßig') }
+    }
+    if ($hits.Count) { $parts += 'Pollen: ' + ($hits -join ', ') }
+    $parts -join '  ·  '
+}
+
 function Write-Info([string]$cc) {
     $warn = @(@($script:AlertList) | Where-Object { $_ } | Sort-Object { -[int]$_[1] })
     $lvl = 0; $wtext = ''; $wurl = ''
@@ -452,7 +490,7 @@ function Write-Info([string]$cc) {
     }
     $nc = Get-Nowcast
     $stand = (T 'as of ' 'Stand ') + (Get-Date).ToString($Culture.DateTimeFormat.ShortTimePattern, $Culture)
-    Write-Atomic ("source=$(Get-SourceName)`nstand=$stand`nwarnlevel=$lvl`nwarntext=$($wtext -replace '\s+', ' ')`nwarnurl=$wurl`nrain=$($nc[0])`nbars=$($nc[1])`nend=1`n") (Join-Path $DataDir 'info.txt')
+    Write-Atomic ("source=$(Get-SourceName)`nstand=$stand`nwarnlevel=$lvl`nwarntext=$($wtext -replace '\s+', ' ')`nwarnurl=$wurl`nrain=$($nc[0])`nbars=$($nc[1])`nextra=$(Get-AirExtra)`nend=1`n") (Join-Path $DataDir 'info.txt')
 }
 
 try {
@@ -466,7 +504,10 @@ try {
         try { $tzAbbr = (Get-Json "https://api.weather.com/v3/dateTime?geocode=$Lat,$Lon&format=json&apiKey=$ApiKey").timeZoneAbbreviation } catch {}
         Write-Atomic ($raw.TrimEnd().TrimEnd('}') + ",`"timeZoneAbbreviation`":`"$tzAbbr`"}")
         $place = Get-Place; [void](Get-Alerts $place.countryCode); Write-Info $place.countryCode
-        Write-Days ($raw | ConvertFrom-Json).'v3-wx-forecast-daily-15day'
+        $wc = $raw | ConvertFrom-Json
+        Write-Days $wc.'v3-wx-forecast-daily-15day'
+        $hc = $wc.'v3-wx-forecast-hourly-12hour'
+        Write-Hours @(for ($j = 0; $j -lt @($hc.temperature).Count; $j++) { [pscustomobject]@{ Time = [datetime]::ParseExact($hc.validTimeLocal[$j].Substring(0, 19), "yyyy-MM-dd'T'HH:mm:ss", $Inv); Temp = $(if ($Units -eq 'e') { ($hc.temperature[$j] - 32) * 5 / 9 } else { $hc.temperature[$j] }); Rain = $hc.qpf[$j]; Pop = $hc.precipChance[$j]; Icon = $hc.iconCode[$j] } })
     } else {
         $w = if ($Provider -eq 'metno') { Get-MetNo } else { Get-OpenMeteo }
         $place = Get-Place
@@ -481,6 +522,7 @@ try {
         Write-Atomic ($obj | ConvertTo-Json -Depth 8 -Compress)
         Write-Info $place.countryCode
         Write-Days $obj['v3-wx-forecast-daily-15day']
+        Write-Hours $w.Hours
     }
     Remove-Item (Join-Path $DataDir 'last-error.txt') -ErrorAction SilentlyContinue
     exit 0

@@ -12,6 +12,11 @@
 
 ## 26.12.1
 
+- Settings fully translatable: more than 500 formerly hard-coded English labels now come from the language file (complete in German and English)
+- New **Local radar** skin: rain radar of the last 2 hours around your location, scroll to zoom, double-click opens the live map
+- **24 h** below the forecast: temperature curve with precipitation bars and icons for the next 24 hours
+- UV index and pollen in the info line, only when it matters (UV from 3, pollen from moderate, Europe), can be turned off
+- New layout **Sonder - Wald** with the arrangement from the title image, also in Theme Presets
 - Narrow skins and the settings are tidied up: nothing is cut off or covered any more
 - New look for the project page: a whole Sonder desktop as header, plus weather, 15-day list, settings and world map
 
