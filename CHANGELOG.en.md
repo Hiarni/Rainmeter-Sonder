@@ -20,7 +20,7 @@
 - The update notice shows the release notes of this repo in your language; donate and DeviantArt links replaced by a link to the project on GitHub
 
 <details>
-<summary><picture><img align="absmiddle" src="https://cdn.jsdelivr.net/gh/Hiarni/Rainmeter-Sonder@main/docs/badges/fix-en-18.svg" alt="18 bug fixes – Show list"></picture></summary>
+<summary><picture><img align="absmiddle" src="https://cdn.jsdelivr.net/gh/Hiarni/Rainmeter-Sonder@main/docs/badges/fix-en-25.svg" alt="25 bug fixes – Show list"></picture></summary>
 
 <br>
 
@@ -42,8 +42,15 @@
 | <picture><img src="https://img.shields.io/badge/Settings-EC4899?style=flat-square" alt="Settings"></picture> | World map, habit calendar, languages and designs: window titles spaced from the top edge, the designs subtitle no longer overlaps the title |
 | <picture><img src="https://img.shields.io/badge/Settings-EC4899?style=flat-square" alt="Settings"></picture> | Highlighted numbers (visualizer, extras, main settings, world map) now grow with the settings font size |
 | <picture><img src="https://img.shields.io/badge/Weather-3B82F6?style=flat-square" alt="Weather"></picture> | Live: the text below the divider has room to the line, the day names are level |
-| <picture><img src="https://img.shields.io/badge/Weather-3B82F6?style=flat-square" alt="Weather"></picture> | The “+ 10 days”/“less” and “24 h” buttons no longer overlap at large skin sizes |
-| <picture><img src="https://img.shields.io/badge/Skins-64748B?style=flat-square" alt="Skins"></picture> | System: disk rows have more spacing, without a temperature no lone “°C” is shown |
+| <picture><img src="https://img.shields.io/badge/Weather-3B82F6?style=flat-square" alt="Weather"></picture> | The “+ 10 days”/“less” and “24 h” buttons are centred as a pair, their text sits centred in the button, and they no longer overlap at large skin sizes |
+| <picture><img src="https://img.shields.io/badge/Weather-3B82F6?style=flat-square" alt="Weather"></picture> | There is spacing between the 24-hour view, the day list, the buttons and the warning band |
+| <picture><img src="https://img.shields.io/badge/Skins-64748B?style=flat-square" alt="Skins"></picture> | System: spacing between the individual drives and their rows, without a temperature no lone “°C” is shown |
+| <picture><img src="https://img.shields.io/badge/Skins-64748B?style=flat-square" alt="Skins"></picture> | System: CPU and GPU names are shortened (“8-Core Processor”, “NVIDIA”) and wrap when needed instead of being cut off with “…”; without LibreHardwareMonitor dashes replace empty units |
+| <picture><img src="https://img.shields.io/badge/Skins-64748B?style=flat-square" alt="Skins"></picture> | System: the “LibreHardwareMonitor missing” notice fits the skin and is translated |
+| <picture><img src="https://img.shields.io/badge/Skins-64748B?style=flat-square" alt="Skins"></picture> | Network: SSID, LAN and WAN addresses are no longer cut off, rows have spacing and a larger font |
+| <picture><img src="https://img.shields.io/badge/Settings-EC4899?style=flat-square" alt="Settings"></picture> | Designs: day/night design, “Remove this skin from the layout” and the layout names no longer overlap or get cut off |
+| <picture><img src="https://img.shields.io/badge/Settings-EC4899?style=flat-square" alt="Settings"></picture> | Extras and world map: the first row of every card is spaced from the top edge, headings move along, the arrows at the bottom stay inside the window |
+| <picture><img src="https://img.shields.io/badge/Settings-EC4899?style=flat-square" alt="Settings"></picture> | Advanced system: the missing-LibreHardwareMonitor notice cleanly replaces the heading instead of covering it |
 
 </details>
 

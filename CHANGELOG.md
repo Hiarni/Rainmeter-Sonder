@@ -20,7 +20,7 @@
 - Update-Hinweis zeigt die Neuerungen aus dem Release dieses Repos in deiner Sprache; Spenden- und DeviantArt-Links ersetzt durch den Link zum Projekt auf GitHub
 
 <details>
-<summary><picture><img align="absmiddle" src="https://cdn.jsdelivr.net/gh/Hiarni/Rainmeter-Sonder@main/docs/badges/fix-de-18.svg" alt="18 Fehlerbehebungen – Liste anzeigen"></picture></summary>
+<summary><picture><img align="absmiddle" src="https://cdn.jsdelivr.net/gh/Hiarni/Rainmeter-Sonder@main/docs/badges/fix-de-25.svg" alt="25 Fehlerbehebungen – Liste anzeigen"></picture></summary>
 
 <br>
 
@@ -42,8 +42,15 @@
 | <picture><img src="https://img.shields.io/badge/Einstellungen-EC4899?style=flat-square" alt="Einstellungen"></picture> | Weltkarte, Gewohnheits-Kalender, Sprachen und Designs: Fenstertitel mit Abstand zum oberen Rand, Untertitel der Designs überlappt den Titel nicht mehr |
 | <picture><img src="https://img.shields.io/badge/Einstellungen-EC4899?style=flat-square" alt="Einstellungen"></picture> | Hervorgehobene Zahlen (Visualizer, Extras, Allgemein, Weltkarte) wachsen jetzt mit der Schriftgröße der Einstellungen |
 | <picture><img src="https://img.shields.io/badge/Wetter-3B82F6?style=flat-square" alt="Wetter"></picture> | Live: der Text unter der Trennlinie hat Abstand zur Linie, die Tagesnamen stehen auf einer Höhe |
-| <picture><img src="https://img.shields.io/badge/Wetter-3B82F6?style=flat-square" alt="Wetter"></picture> | Die Knöpfe „+ 10 Tage“/„weniger“ und „24 Std.“ überlappen sich bei großer Skin-Größe nicht mehr |
-| <picture><img src="https://img.shields.io/badge/Skins-64748B?style=flat-square" alt="Skins"></picture> | System: Laufwerkszeilen mit mehr Abstand, ohne Temperatur steht kein einzelnes „°C“ mehr |
+| <picture><img src="https://img.shields.io/badge/Wetter-3B82F6?style=flat-square" alt="Wetter"></picture> | Die Knöpfe „+ 10 Tage“/„weniger“ und „24 Std.“ stehen als Paar mittig, der Text sitzt mittig im Knopf, sie überlappen sich bei großer Skin-Größe nicht mehr |
+| <picture><img src="https://img.shields.io/badge/Wetter-3B82F6?style=flat-square" alt="Wetter"></picture> | Zwischen 24-Stunden-Ansicht, Tagesliste, Knöpfen und Warnband ist Abstand |
+| <picture><img src="https://img.shields.io/badge/Skins-64748B?style=flat-square" alt="Skins"></picture> | System: Abstand zwischen den einzelnen Laufwerken und zwischen ihren Zeilen, ohne Temperatur steht kein einzelnes „°C“ mehr |
+| <picture><img src="https://img.shields.io/badge/Skins-64748B?style=flat-square" alt="Skins"></picture> | System: CPU- und GPU-Name werden gekürzt („8-Core Processor“, „NVIDIA“) und brechen bei Bedarf um statt mit „…“ abgeschnitten zu werden; ohne LibreHardwareMonitor stehen Striche statt leerer Einheiten |
+| <picture><img src="https://img.shields.io/badge/Skins-64748B?style=flat-square" alt="Skins"></picture> | System: Die Meldung „LibreHardwareMonitor fehlt“ passt in den Skin und ist übersetzt |
+| <picture><img src="https://img.shields.io/badge/Skins-64748B?style=flat-square" alt="Skins"></picture> | Netzwerk: SSID, LAN- und WAN-Adresse werden nicht mehr abgeschnitten, Zeilen mit Abstand und größerer Schrift |
+| <picture><img src="https://img.shields.io/badge/Einstellungen-EC4899?style=flat-square" alt="Einstellungen"></picture> | Designs: Tag-/Nacht-Design, „Diesen Skin aus dem Layout entfernen“ und die Layoutnamen überlappen sich nicht mehr und werden nicht abgeschnitten |
+| <picture><img src="https://img.shields.io/badge/Einstellungen-EC4899?style=flat-square" alt="Einstellungen"></picture> | Extras und Weltkarte: erste Zeile jeder Kachel mit Abstand zum oberen Rand, Überschriften rutschen mit, die Pfeile unten bleiben im Fenster |
+| <picture><img src="https://img.shields.io/badge/Einstellungen-EC4899?style=flat-square" alt="Einstellungen"></picture> | System erweitert: der Hinweis bei fehlendem LibreHardwareMonitor ersetzt die Überschrift sauber statt sie zu überdecken |
 
 </details>
 
