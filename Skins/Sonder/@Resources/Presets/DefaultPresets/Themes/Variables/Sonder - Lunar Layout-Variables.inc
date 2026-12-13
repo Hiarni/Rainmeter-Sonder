@@ -6,51 +6,43 @@ RandomNumGenerated=1
 RandomNumID=437597227
 LanguageOverride=Local
 ;Main - Used on almost every skin and settings (597 places)
-LocalFontFaceMain=ITC Avant Garde Pro Bk
+SonderFontMain=TeX Gyre Adventor
 ;Thin - Used on Time, Date, Date-Handwriting and some settings (39 places)
-LocalFontFaceThin=ITC Avant Garde Pro XLt
+SonderFontThin=Jost ExtraLight
 ;Compact - Used on some settings (11 places)
 LocalFontFaceCompact=Segoe UI
-; OTHER LOCAL FONTS:
-;Allura
-;Aquatico
-;Arca Majora 3 Bold
-;BankGothic Lt BT
-;Blacksword
-;Boheme Floral
-;Camellion
-;Comfortaa
-;Cooper Black
-;Fragile Script
-;Futura Lt
-;Glacial Indifference
-;Gobold Bold
-;Hiroshima
-;Kashima Brush Demo
-;Korean Calligraphy
-;la Compagnie des Ombres
-;LEmmylou Signature Normal
-;Montserrat
-;Montserrat Light
-;Montserrat Light
-;Montserrat Regular
-;Montserrat SemiBold
-;Moving Skate
-;News Gothic Condensed
-;Open Sans Light
-;Papyrus
-;Porter
-;Quicksand
-;Raleway ExtraLight
-;Roboto Light
-;Roboto Thin
-;SF Pro Display
-;Shanghai
-;Sterilict
-;Trebuchet MS
-;Tuesday Night
-;Voluta Script Pro
-;Yellowtail
+; OTHER LOCAL FONTS (all free, see @Resources\Fonts\FONTS.md):
+;Allura
+;Comfortaa
+;Fredericka the Great
+;Glacial Indifference
+;Great Vibes
+;Jost ExtraLight
+;Jost Light
+;Kaushan Script
+;Michroma
+;Montserrat
+;Montserrat ExtraLight
+;Montserrat Light
+;Mrs Saint Delafield
+;Nunito
+;Nunito Sans
+;Open Sans Light
+;Parisienne
+;Permanent Marker
+;Pinyon Script
+;Quicksand
+;Raleway ExtraLight
+;Roboto
+;Roboto Light
+;Roboto Thin
+;Sacramento
+;Satisfy
+;Syncopate
+;TeX Gyre Adventor
+;Tomorrow Light
+;Uncial Antiqua
+;Yellowtail
 
 ;***************************** All-Background Color on hover *****************************
 GlobalSkinBackgroundColorTint=0,0,0
@@ -70,7 +62,7 @@ ColorPickerChosenColor=255,255,255,100
 HourFormat=%#I
 Hours=%I
 TimeScale=1
-TimeFont=BankGothic Lt BT
+SonderTimeFont=Michroma
 TimeFontSize=110
 TimeHMSpacing=0
 TimeHMSpacingVert=-60
@@ -117,7 +109,7 @@ TransformMinutePattern=^\d{1,2}(\d{2})$
 
 ;**************************************** Date ****************************************
 DateScale=1
-DateFont=BankGothic Lt BT
+SonderDateFont=Michroma
 DateColor1=255,255,255,200
 DateColor2=255,255,255,175
 DateColor3=90,106,124
@@ -146,7 +138,7 @@ Sunday=S
 
 
 ;*********************************** Date-Handwriting ********************************
-Date_MonthFontFace_Handwriting=BankGothic Lt BT
+SonderMonthFontHandwriting=Michroma
 Date_MonthFontSize_Handwriting=38
 Date_MonthFont_YAdj2=80
 

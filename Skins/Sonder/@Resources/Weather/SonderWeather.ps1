@@ -28,7 +28,11 @@ $De = $Culture.TwoLetterISOLanguageName -eq 'de'
 $DataDir = Split-Path $Out
 New-Item -ItemType Directory -Force $DataDir | Out-Null
 
-function Get-Json([string]$Url) { Invoke-RestMethod -Uri $Url -UserAgent $UA -TimeoutSec 25 }
+# immer als UTF-8 lesen: PowerShell 5.1 nimmt ohne charset-Angabe Latin-1 (Umlaute von Bright Sky kamen kaputt an)
+function Get-Json([string]$Url) {
+    $r = Invoke-WebRequest -Uri $Url -UserAgent $UA -TimeoutSec 25 -UseBasicParsing
+    [Text.Encoding]::UTF8.GetString($r.RawContentStream.ToArray()) | ConvertFrom-Json
+}
 function T([string]$TextEn, [string]$TextDe) { if ($De) { $TextDe } else { $TextEn } }
 
 # ---------- Texte je weather.com-Symbolnummer (keine Kommas: die Regex der Skins trennen daran) ----------
@@ -155,25 +159,29 @@ function Get-Alerts([string]$cc) {
                 foreach ($w in $r.properties.warnings) {
                     $wp = $w.properties; $lvl = [int]$wp.warnstufeid
                     $types = if ($De) { @{1 = 'Sturm'; 2 = 'Regen'; 3 = 'Schnee'; 4 = 'Glatteis'; 5 = 'Gewitter'; 6 = 'Hitze'; 7 = 'Kälte' } } else { @{1 = 'Wind'; 2 = 'Rain'; 3 = 'Snow'; 4 = 'Black ice'; 5 = 'Thunderstorm'; 6 = 'Heat'; 7 = 'Cold' } }
-                    $list += , @($types[[int]$wp.warntypid], $lvl, $wp.text)
+                    $end = $null; try { $end = [datetime]::ParseExact($wp.end, 'dd.MM.yyyy HH:mm', $Inv) } catch {}
+                    $list += , @($types[[int]$wp.warntypid], $lvl, $wp.text, $end)
                 }
             }
             'DE' {
                 $r = Get-Json "https://api.brightsky.dev/alerts?lat=$Lat&lon=$Lon"
                 foreach ($a in $r.alerts) {
                     $lvl = @{ minor = 1; moderate = 2; severe = 3; extreme = 4 }[$a.severity]
-                    $list += , @($(if ($De) { $a.event_de } else { $a.event_en }), $lvl, $(if ($De) { $a.headline_de } else { $a.headline_en }))
+                    $ev = $Culture.TextInfo.ToTitleCase($(if ($De) { $a.event_de } else { $a.event_en }).ToLower())
+                    $list += , @($ev, $lvl, $(if ($De) { $a.headline_de } else { $a.headline_en }), $(if ($a.expires) { [DateTimeOffset]::Parse($a.expires, $Inv).LocalDateTime }))
                 }
             }
             'US' {
                 $r = Get-Json "https://api.weather.gov/alerts/active?point=$Lat,$Lon"
                 foreach ($f in $r.features) {
                     $lvl = @{ Minor = 1; Moderate = 2; Severe = 3; Extreme = 4 }[$f.properties.severity]
-                    $list += , @($f.properties.event, $lvl, $f.properties.headline)
+                    $e = $(if ($f.properties.ends) { $f.properties.ends } else { $f.properties.expires })
+                    $list += , @($f.properties.event, $lvl, $f.properties.headline, $(if ($e) { [DateTimeOffset]::Parse($e, $Inv).LocalDateTime }))
                 }
             }
         }
     } catch {}
+    $script:AlertList = $list
     if (-not $list.Count) { return $null }
     # weather.com zählt umgekehrt: 1 = Extreme ... 4 = Minor
     $sev = @{ 1 = 'Minor'; 2 = 'Moderate'; 3 = 'Severe'; 4 = 'Extreme' }
@@ -266,9 +274,9 @@ function Get-OpenMeteo {
     $dv = 'weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,uv_index_max,rain_sum,showers_sum,snowfall_sum,precipitation_probability_max,wind_speed_10m_max,wind_direction_10m_dominant'
     $url = "https://api.open-meteo.com/v1/forecast?latitude=$Lat&longitude=$Lon&hourly=$hv&daily=$dv&timezone=auto&past_days=1&forecast_days=15&models="
     # Regionalmodelle (z. B. GeoSphere AROME) liefern außerhalb ihres Gebiets einen Fehler oder leere Werte: dann das beste Modell
-    $r = $null
+    $r = $null; $script:UsedModel = $Model
     try { $r = Get-Json ($url + $Model) } catch {}
-    if ($null -eq $r -or $null -eq (@($r.hourly.temperature_2m) | Where-Object { $null -ne $_ } | Select-Object -First 1)) { $r = Get-Json ($url + 'best_match') }
+    if ($null -eq $r -or $null -eq (@($r.hourly.temperature_2m) | Where-Object { $null -ne $_ } | Select-Object -First 1)) { $r = Get-Json ($url + 'best_match'); $script:UsedModel = 'best_match' }
     $off = [TimeSpan]::FromSeconds($r.utc_offset_seconds)
     $offset = (Get-Date '2000-01-01').Add($off.Duration()).ToString('HH:mm'); $offset = $(if ($off.Ticks -lt 0) { '-' } else { '+' }) + $offset
     $H = $r.hourly
@@ -363,10 +371,67 @@ function Get-MetNo {
     [pscustomobject]@{ Current = $cur; Days = @($days | Select-Object -First 10); Hours = @($hours); Offset = $offset; TzAbbr = '' }
 }
 
-function Write-Atomic([string]$text) {
-    $tmp = "$Out.tmp"
+function Write-Atomic([string]$text, [string]$path = $Out) {
+    $tmp = "$path.tmp"
     [IO.File]::WriteAllText($tmp, $text, (New-Object Text.UTF8Encoding $false))
-    Move-Item -Force $tmp $Out
+    Move-Item -Force $tmp $path
+}
+
+# ---------- Infozeile unter dem Wetter (Data\info.txt): Warnband, Regen in den nächsten 2 Stunden, Quelle ----------
+$SourceNames = @{ best_match = 'Open-Meteo'; geosphere_seamless = 'GeoSphere Austria'; icon_seamless = 'Deutscher Wetterdienst'
+    meteoswiss_icon_seamless = 'MeteoSchweiz'; meteofrance_seamless = 'Météo-France'; italia_meteo_arpae_icon_2i = 'ItaliaMeteo'
+    knmi_seamless = 'KNMI'; dmi_seamless = 'DMI'; metno_seamless = 'MET Nordic'; ukmo_seamless = 'Met Office'; gfs_seamless = 'NOAA'
+    gem_seamless = 'Environment Canada'; jma_seamless = 'JMA'; bom_access_global = 'BOM'; ecmwf_ifs025 = 'ECMWF' }
+function Get-SourceName {
+    if ($Provider -eq 'weathercom') { return 'Weather.com' }
+    if ($Provider -eq 'metno') { return 'MET Norway' }
+    $n = $SourceNames[$script:UsedModel]; if (-not $n) { $n = $script:UsedModel }
+    if ($script:UsedModel -eq 'best_match') { $n } else { "$n · Open-Meteo" }
+}
+function Fmt-Clock([datetime]$t) {
+    $hm = $t.ToString($Culture.DateTimeFormat.ShortTimePattern, $Culture)
+    $days = ($t.Date - (Get-Date).Date).Days
+    if ($days -le 0) { $hm } elseif ($days -eq 1) { (T 'tomorrow ' 'morgen ') + $hm } else { $t.ToString('ddd ', $Culture) + $hm }
+}
+# Niederschlag der nächsten 2 Stunden in 15-Minuten-Schritten (Open-Meteo, egal welcher Dienst gewählt ist)
+function Get-Nowcast {
+    $none = @('', '0,0,0,0,0,0,0,0')
+    try { $r = Get-Json "https://api.open-meteo.com/v1/forecast?latitude=$Lat&longitude=$Lon&minutely_15=precipitation,snowfall&forecast_minutely_15=12&timezone=auto" } catch { return $none }
+    $off = [TimeSpan]::FromSeconds($r.utc_offset_seconds); $now = [DateTimeOffset]::UtcNow.ToOffset($off); $m = $r.minutely_15
+    $slots = @(for ($k = 0; $k -lt @($m.time).Count; $k++) {
+        $t = [DateTimeOffset]::new([datetime]::ParseExact($m.time[$k], "yyyy-MM-dd'T'HH:mm", $Inv), $off)
+        if ($t.AddMinutes(15) -gt $now) { [pscustomobject]@{ T = $t.LocalDateTime; P = [double]$m.precipitation[$k]; S = [double]$m.snowfall[$k] } }
+    }) | Select-Object -First 8
+    $wet = @($slots | ForEach-Object { $_.P -ge 0.1 })
+    if ($wet -notcontains $true) { return $none }
+    $max = ($slots | Measure-Object P -Maximum).Maximum
+    $snow = ($slots | Measure-Object S -Sum).Sum -gt 0
+    $what = if ($snow) { T 'snow' 'Schnee' } else { T 'rain' 'Regen' }
+    $label = if ($max -lt 0.3) { (T 'Light ' 'Leichter ') + $what } elseif ($max -ge 2) { (T 'Heavy ' 'Starker ') + $what } else { $Culture.TextInfo.ToTitleCase($what) }
+    if ($wet[0]) {
+        $j = [array]::IndexOf($wet, $false)
+        $text = if ($j -gt 0) { "$label " + (T 'until ' 'bis ') + (Fmt-Clock $slots[$j].T) } else { "$label " + (T 'for the next 2 hours' 'in den nächsten 2 Stunden') }
+    } else {
+        $text = "$label " + (T 'from ' 'ab ') + (Fmt-Clock $slots[[array]::IndexOf($wet, $true)].T)
+    }
+    $bars = @($slots | ForEach-Object { if ($_.P -ge 0.1) { [math]::Max(12, [math]::Min(100, [int][math]::Round([math]::Sqrt($_.P / 3) * 100))) } else { 0 } })
+    while ($bars.Count -lt 8) { $bars += 0 }
+    @($text, ($bars -join ','))
+}
+function Write-Info([string]$cc) {
+    $warn = @(@($script:AlertList) | Where-Object { $_ } | Sort-Object { -[int]$_[1] })
+    $lvl = 0; $wtext = ''; $wurl = ''
+    if ($warn.Count) {
+        $top = $warn[0]; $lvl = [math]::Max(1, [math]::Min(4, [int]$top[1]))
+        $color = @('', (T 'Yellow' 'Gelb'), 'Orange', (T 'Red' 'Rot'), (T 'Purple' 'Violett'))[$lvl]
+        $wtext = "$color · $($top[0])"
+        if ($top[3]) { $wtext += ' ' + (T 'until ' 'bis ') + (Fmt-Clock $top[3]) }
+        if ($warn.Count -gt 1) { $wtext += " (+$($warn.Count - 1))" }
+        $wurl = @{ AT = 'https://warnungen.geosphere.at/'; DE = 'https://www.dwd.de/DE/wetter/warnungen_gemeinden/warnWetter_node.html'; US = "https://forecast.weather.gov/MapClick.php?lat=$Lat&lon=$Lon" }[$cc]
+    }
+    $nc = Get-Nowcast
+    $stand = (T 'as of ' 'Stand ') + (Get-Date).ToString($Culture.DateTimeFormat.ShortTimePattern, $Culture)
+    Write-Atomic ("source=$(Get-SourceName)`nstand=$stand`nwarnlevel=$lvl`nwarntext=$($wtext -replace '\s+', ' ')`nwarnurl=$wurl`nrain=$($nc[0])`nbars=$($nc[1])`nend=1`n") (Join-Path $DataDir 'info.txt')
 }
 
 try {
@@ -379,6 +444,7 @@ try {
         $tzAbbr = ''
         try { $tzAbbr = (Get-Json "https://api.weather.com/v3/dateTime?geocode=$Lat,$Lon&format=json&apiKey=$ApiKey").timeZoneAbbreviation } catch {}
         Write-Atomic ($raw.TrimEnd().TrimEnd('}') + ",`"timeZoneAbbreviation`":`"$tzAbbr`"}")
+        $place = Get-Place; [void](Get-Alerts $place.countryCode); Write-Info $place.countryCode
     } else {
         $w = if ($Provider -eq 'metno') { Get-MetNo } else { Get-OpenMeteo }
         $place = Get-Place
@@ -391,6 +457,7 @@ try {
             'v3-location-point' = (New-Location $place $w.TzAbbr)
         }
         Write-Atomic ($obj | ConvertTo-Json -Depth 8 -Compress)
+        Write-Info $place.countryCode
     }
     Remove-Item (Join-Path $DataDir 'last-error.txt') -ErrorAction SilentlyContinue
     exit 0

@@ -6,50 +6,42 @@ RandomNumGenerated=1
 RandomNumID=437597227
 LanguageOverride=Local
 ; Main - Used on almost every skin and settings (~600 places)
-LocalFontFaceMain=ITC Avant Garde Pro Bk
-; Thin - Used on Date-Handwriting and some settings (~40 places). And Time & Date (see 'TimeFont', 'DateFont').
-LocalFontFaceThin=ITC Avant Garde Pro XLt
+SonderFontMain=TeX Gyre Adventor
+; Thin - Used on Date-Handwriting and some settings (~40 places). And Time & Date (see 'SonderTimeFont', 'SonderDateFont').
+SonderFontThin=Jost ExtraLight
 ; Compact - Used on some settings (~10 places)
 LocalFontFaceCompact=Segoe UI
-; OTHER LOCAL FONTS:
+; OTHER LOCAL FONTS (all free, see @Resources\Fonts\FONTS.md):
 ;Allura
-;Aquatico
-;Arca Majora 3 Bold
-;BankGothic Lt BT
-;Blacksword
-;Boheme Floral
-;Camellion
 ;Comfortaa
-;Cooper Black
-;Fragile Script
-;Futura Lt
-;Glacial Indifference
-;Gobold Bold
-;Hiroshima
-;Kashima Brush Demo
-;Korean Calligraphy
-;la Compagnie des Ombres
-;LEmmylou Signature Normal
+;Fredericka the Great
+;Glacial Indifference
+;Great Vibes
+;Jost ExtraLight
+;Jost Light
+;Kaushan Script
+;Michroma
 ;Montserrat
-;Montserrat Light
-;Montserrat Light
-;Montserrat Regular
-;Montserrat SemiBold
-;Moving Skate
-;News Gothic Condensed
-;Open Sans Light
-;Papyrus
-;Porter
+;Montserrat ExtraLight
+;Montserrat Light
+;Mrs Saint Delafield
+;Nunito
+;Nunito Sans
+;Open Sans Light
+;Parisienne
+;Permanent Marker
+;Pinyon Script
 ;Quicksand
-;Raleway ExtraLight
-;Roboto Light
-;Roboto Thin
-;SF Pro Display
-;Shanghai
-;Sterilict
-;Trebuchet MS
-;Tuesday Night
-;Voluta Script Pro
+;Raleway ExtraLight
+;Roboto
+;Roboto Light
+;Roboto Thin
+;Sacramento
+;Satisfy
+;Syncopate
+;TeX Gyre Adventor
+;Tomorrow Light
+;Uncial Antiqua
 ;Yellowtail
 
 ;***************************** All-Background Color on hover *****************************
@@ -70,7 +62,7 @@ ColorPickerChosenColor=212,212,212
 HourFormat=%#I
 Hours=%I
 TimeScale=1
-TimeFont=ITC Avant Garde Pro XLt
+SonderTimeFont=Jost ExtraLight
 TimeFontSize=150
 TimeHMSpacing=0
 TimeHMSpacingVert=0
@@ -117,7 +109,7 @@ TransformMinutePattern=^\d{1,2}(\d{2})$
 
 ;**************************************** Date ****************************************
 DateScale=1
-DateFont=ITC Avant Garde Pro XLt
+SonderDateFont=Jost ExtraLight
 DateColor1=255,255,255,200
 DateColor2=255,255,255,175
 DateColor3=105,155,115
@@ -146,7 +138,7 @@ Sunday=S
 
 
 ;*********************************** Date-Handwriting ********************************
-Date_MonthFontFace_Handwriting=Emmylou Signature Normal
+SonderMonthFontHandwriting=Mrs Saint Delafield
 Date_MonthFontSize_Handwriting=100
 Date_MonthFont_YAdj2=-10
 
