@@ -2,6 +2,8 @@
 
 <img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1e9-1f1ea.svg" width="18" alt="DE"> <b>Deutsch</b> &nbsp;·&nbsp; <img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ec-1f1e7.svg" width="18" alt="GB"> <a href="README.en.md">English</a>
 
+<img src="docs/icon.png" width="112" alt="Sonder">
+
 # Sonder für Rainmeter
 
 **Schlichte Desktop-Skins für Uhrzeit, Wetter, Kalender, System und Weltkarte, auf aktuellen Stand gebracht.**
@@ -14,7 +16,18 @@ Wetterdienst frei wählbar · nationale Wetterdienste je Land empfohlen · farbi
 
 </div>
 
-![Wetter-Skin mit 5-Tage-Vorhersage, Sonnen- und Mondbahn](docs/screenshots/wetter.png)
+<img src="docs/screenshots/desktop.png" width="100%" alt="Sonder-Desktop mit Uhr, Kalender und Wetter">
+
+<table>
+<tr>
+<td width="50%"><img src="docs/screenshots/wetter.png" alt="Wetter mit Warnband, Regen-Vorschau und Quelle"></td>
+<td width="50%"><img src="docs/screenshots/wetter-liste.png" alt="Aufgeklappte Vorhersage bis 15 Tage"></td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/screenshots/wetter-einstellungen.png" alt="Wetter-Einstellungen mit Dienst-Auswahl"></td>
+<td width="50%"><img src="docs/screenshots/weltkarte-radar.png" alt="Weltkarte mit Regenradar und Tag-Nacht-Schatten"></td>
+</tr>
+</table>
 
 ## So gehts
 
@@ -24,11 +37,7 @@ Wetterdienst frei wählbar · nationale Wetterdienste je Land empfohlen · farbi
 3. Auf die aktuelle Temperatur klicken: die Wetter-Einstellungen öffnen sich. Ort eintragen oder **Auto-Detect Location** einschalten.
 4. Neben „Language/Units“ steht **Daten: …**. Ein Klick öffnet die Liste der Wetterdienste; darunter steht, welcher Dienst für dein Land empfohlen ist (Klick übernimmt ihn).
 
-![Wetter-Einstellungen mit geöffneter Dienst-Auswahl](docs/screenshots/wetter-einstellungen.png)
-
 ## Warnung, Regen und 15 Tage
-
-<img src="docs/screenshots/wetter-liste.png" width="340" align="right" alt="Wetter mit aufgeklappter 15-Tage-Liste, Warnband, Regen-Vorschau und Quelle">
 
 Unter der Vorhersage steht eine Infozeile:
 
@@ -39,8 +48,6 @@ Unter der Vorhersage steht eine Infozeile:
 In den Wetter-Einstellungen lässt sich jedes Teil abschalten und die Ausrichtung (links, mittig, rechts) wählen.
 
 In den Varianten **EXTD**, **EXTD2** und **EXTD3** klappt **+ 10 Tage** unter der Reihe eine Liste bis Tag 15 auf, mit Temperatur-Balken wie in Handy-Wetter-Apps. Sonder merkt sich, ob sie offen ist. MET Norway liefert etwa 9 Tage.
-
-<br clear="right">
 
 ## Wetterdienste
 
@@ -75,8 +82,6 @@ Das Wetter holt `@Resources\Weather\SonderWeather.ps1` (PowerShell, alle 10 Minu
 - **Kalender** und **Gewohnheits-Kalender** mit Serienzähler.
 - **Weltkarte** mit Regenradar (RainViewer), Tag-Nacht-Schatten, ISS-Position und Besatzung, Raketenstarts und Weltuhr.
 - **System** (CPU, RAM, GPU, Temperaturen über HWiNFO oder CoreTemp), **Netzwerk**, **Papierkorb**, **Visualizer**.
-
-![Weltkarte mit Regenradar und Tag-Nacht-Schatten](docs/screenshots/weltkarte-radar.png)
 
 ## Häufige Fragen
 

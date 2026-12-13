@@ -10,6 +10,25 @@
 
 </div>
 
+## 26.12.1
+
+- Schmale Skins und die Einstellungen sind aufgeräumt: nichts wird mehr abgeschnitten oder überdeckt
+- Neuer Auftritt der Projektseite: ganzer Sonder-Desktop als Titelbild, dazu Wetter, 15-Tage-Liste, Einstellungen und Weltkarte
+
+<details>
+<summary><picture><img align="absmiddle" src="https://cdn.jsdelivr.net/gh/Hiarni/Rainmeter-Sonder@main/docs/badges/fix-de-4.svg" alt="4 Fehlerbehebungen – Liste anzeigen"></picture></summary>
+
+<br>
+
+| Bereich | Was jetzt besser ist |
+|:--|:--|
+| <picture><img src="https://img.shields.io/badge/Wetter-3B82F6?style=flat-square" alt="Wetter"></picture> | In schmalen Skins (Time+, Weather) wird die Quellzeile nicht mehr links abgeschnitten, sie bricht um |
+| <picture><img src="https://img.shields.io/badge/Wetter-3B82F6?style=flat-square" alt="Wetter"></picture> | Lange Regen-Texte enden mit „…“ statt aus dem Skin zu ragen, der volle Text steht im Tooltip |
+| <picture><img src="https://img.shields.io/badge/Einstellungen-EC4899?style=flat-square" alt="Einstellungen"></picture> | Die deutschen Reiter passen wieder in die Leiste (Allgemein, Extras statt abgeschnittenem „Die…“) |
+| <picture><img src="https://img.shields.io/badge/Einstellungen-EC4899?style=flat-square" alt="Einstellungen"></picture> | Die Empfehlung für den Wetterdienst verdeckt die Varianten-Knöpfe TIME+ und WEATHER nicht mehr |
+
+</details>
+
 ## 26.12.0
 
 - Wetterdienst frei wählbar: Open-Meteo automatisch, 14 nationale Wetterdienste (GeoSphere, DWD, MeteoSchweiz, Météo-France …), MET Norway oder Weather.com mit eigenem Schlüssel

@@ -10,6 +10,25 @@
 
 </div>
 
+## 26.12.1
+
+- Narrow skins and the settings are tidied up: nothing is cut off or covered any more
+- New look for the project page: a whole Sonder desktop as header, plus weather, 15-day list, settings and world map
+
+<details>
+<summary><picture><img align="absmiddle" src="https://cdn.jsdelivr.net/gh/Hiarni/Rainmeter-Sonder@main/docs/badges/fix-en-4.svg" alt="4 bug fixes – Show list"></picture></summary>
+
+<br>
+
+| Area | What is better now |
+|:--|:--|
+| <picture><img src="https://img.shields.io/badge/Weather-3B82F6?style=flat-square" alt="Weather"></picture> | In narrow skins (Time+, Weather) the source line is no longer cut off on the left, it wraps |
+| <picture><img src="https://img.shields.io/badge/Weather-3B82F6?style=flat-square" alt="Weather"></picture> | Long rain texts end with "…" instead of running out of the skin, the full text is in the tooltip |
+| <picture><img src="https://img.shields.io/badge/Settings-EC4899?style=flat-square" alt="Settings"></picture> | The German tabs fit into the bar again (shorter names instead of a cut-off label) |
+| <picture><img src="https://img.shields.io/badge/Settings-EC4899?style=flat-square" alt="Settings"></picture> | The weather service suggestion no longer covers the TIME+ and WEATHER variant buttons |
+
+</details>
+
 ## 26.12.0
 
 - Choose your weather service: Open-Meteo automatic, 14 national weather services (GeoSphere, DWD, MeteoSchweiz, Météo-France …), MET Norway or Weather.com with your own key

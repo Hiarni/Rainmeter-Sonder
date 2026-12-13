@@ -2,6 +2,8 @@
 
 <img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1e9-1f1ea.svg" width="18" alt="DE"> <a href="README.md">Deutsch</a> &nbsp;·&nbsp; <img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ec-1f1e7.svg" width="18" alt="GB"> <b>English</b>
 
+<img src="docs/icon.png" width="112" alt="Sonder">
+
 # Sonder for Rainmeter
 
 **Clean desktop skins for time, weather, calendar, system and world map, brought up to date.**
@@ -14,7 +16,18 @@ Choose your weather service · national services suggested per country · colour
 
 </div>
 
-![Weather skin with 5-day forecast, sun and moon path](docs/screenshots/wetter.png)
+<img src="docs/screenshots/desktop.png" width="100%" alt="Sonder desktop with clock, calendar and weather">
+
+<table>
+<tr>
+<td width="50%"><img src="docs/screenshots/wetter.png" alt="Weather with warning band, rain preview and source"></td>
+<td width="50%"><img src="docs/screenshots/wetter-liste.png" alt="Forecast opened up to 15 days"></td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/screenshots/wetter-einstellungen.png" alt="Weather settings with the service list"></td>
+<td width="50%"><img src="docs/screenshots/weltkarte-radar.png" alt="World map with rain radar and day/night shadow"></td>
+</tr>
+</table>
 
 ## How it works
 
@@ -24,11 +37,7 @@ Choose your weather service · national services suggested per country · colour
 3. Click the current temperature to open the weather settings. Enter a location or turn on **Auto-Detect Location**.
 4. Next to "Language/Units" you see **Data: …**. Click it to pick a weather service; below it Sonder shows the service suggested for your country (click to use it).
 
-![Weather settings with the service list open](docs/screenshots/wetter-einstellungen.png)
-
 ## Warning, rain and 15 days
-
-<img src="docs/screenshots/wetter-liste.png" width="340" align="right" alt="Weather with the 15-day list open, warning band, rain preview and source">
 
 Below the forecast there is an info line:
 
@@ -39,8 +48,6 @@ Below the forecast there is an info line:
 In the weather settings you can turn each part off and choose the alignment (left, centre, right).
 
 In the **EXTD**, **EXTD2** and **EXTD3** variants, **+ 10 days** below the row opens a list up to day 15 with temperature bars, like phone weather apps. Sonder remembers whether it is open. MET Norway gives about 9 days.
-
-<br clear="right">
 
 ## Weather services
 
@@ -75,8 +82,6 @@ Official severe weather warnings are available for Austria (GeoSphere), Germany 
 - **Calendar** and **habit calendar** with streak counter.
 - **World map** with rain radar (RainViewer), day/night shadow, ISS position and crew, rocket launches and world clock.
 - **System** (CPU, RAM, GPU, temperatures via HWiNFO or CoreTemp), **network**, **recycle bin**, **visualizer**.
-
-![World map with rain radar and day/night shadow](docs/screenshots/weltkarte-radar.png)
 
 ## FAQ
 
