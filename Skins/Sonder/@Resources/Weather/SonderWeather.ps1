@@ -20,12 +20,17 @@ $Inv = [Globalization.CultureInfo]::InvariantCulture
 if ($Provider -like '#*' -or -not $Provider) { $Provider = 'openmeteo' }
 if ($Model -like '#*' -or -not $Model) { $Model = 'best_match' }
 if ($Units -notin 'm', 'e', 'h') { $Units = 'm' }
-$LatD = [double]::Parse($Lat, $Inv); $LonD = [double]::Parse($Lon, $Inv)
-if ([math]::Abs($LatD) -gt 90 -or [math]::Abs($LonD) -gt 180) { throw "Ungültige Koordinaten: $Lat,$Lon" }
+$DataDir = Split-Path $Out
+# Komma als Dezimaltrenner (deutsche Eingabe) zulassen; ungültige Koordinaten landen in last-error.txt statt still abzubrechen
+$LatD = 0.0; $LonD = 0.0
+if (-not [double]::TryParse("$Lat".Trim().Replace(',', '.'), [Globalization.NumberStyles]::Float, $Inv, [ref]$LatD) -or -not [double]::TryParse("$Lon".Trim().Replace(',', '.'), [Globalization.NumberStyles]::Float, $Inv, [ref]$LonD) -or [math]::Abs($LatD) -gt 90 -or [math]::Abs($LonD) -gt 180) {
+    New-Item -ItemType Directory -Force $DataDir | Out-Null
+    [IO.File]::WriteAllText((Join-Path $DataDir 'last-error.txt'), "$(Get-Date -Format s) Ungültige Koordinaten / invalid coordinates: $Lat,$Lon", (New-Object Text.UTF8Encoding $false))
+    exit 1
+}
 $Lat = $LatD.ToString('0.####', $Inv); $Lon = $LonD.ToString('0.####', $Inv)
 try { $Culture = [Globalization.CultureInfo]::GetCultureInfo($Lang) } catch { $Culture = [Globalization.CultureInfo]::GetCultureInfo('en-US') }
 $De = $Culture.TwoLetterISOLanguageName -eq 'de'
-$DataDir = Split-Path $Out
 New-Item -ItemType Directory -Force $DataDir | Out-Null
 
 # immer als UTF-8 lesen: PowerShell 5.1 nimmt ohne charset-Angabe Latin-1 (Umlaute von Bright Sky kamen kaputt an)
@@ -279,6 +284,16 @@ function Get-OpenMeteo {
     $r = $null; $script:UsedModel = $Model
     try { $r = Get-Json ($url + $Model) } catch {}
     if ($null -eq $r -or $null -eq (@($r.hourly.temperature_2m) | Where-Object { $null -ne $_ } | Select-Object -First 1)) { $r = Get-Json ($url + 'best_match'); $script:UsedModel = 'best_match' }
+    # Regionalmodelle rechnen nur 2-10 Tage: Lücken danach mit dem besten Modell füllen (gleiche Zeitachse)
+    elseif ($Model -ne 'best_match' -and (@($r.daily.temperature_2m_max) -contains $null -or @($r.hourly.temperature_2m) -contains $null)) {
+        try {
+            $b = Get-Json ($url + 'best_match')
+            foreach ($sec in 'hourly', 'daily') { foreach ($p in $r.$sec.PSObject.Properties.Name) {
+                $a = $r.$sec.$p; $f = $b.$sec.$p
+                if ($p -eq 'time' -or $a -isnot [array] -or $f -isnot [array] -or $a.Count -ne $f.Count) { continue }
+                for ($k = 0; $k -lt $a.Count; $k++) { if ($null -eq $a[$k]) { $a[$k] = $f[$k] } } } }
+        } catch {}
+    }
     $off = [TimeSpan]::FromSeconds($r.utc_offset_seconds)
     $offset = (Get-Date '2000-01-01').Add($off.Duration()).ToString('HH:mm'); $offset = $(if ($off.Ticks -lt 0) { '-' } else { '+' }) + $offset
     $H = $r.hourly
@@ -351,14 +366,18 @@ function Get-MetNo {
         Wind = $c.W; WindDir = $c.Wd; Gust = $c.G; Uv = $c.Uv; Cloud = $c.Cloud; Visibility = $(if ($c.Fog -gt 50) { 0.5 } else { $null }); Precip1h = $c.R1
         Precip24h = $null; Max24 = (Get-Max $todayRows.T); Min24 = (Get-Min $todayRows.T); Max7 = $c.T; Sunrise = ''; Sunset = ''
     }
-    $days = foreach ($g in ($rows | Group-Object { $_.Time.ToString('yyyy-MM-dd', $Inv) })) {
+    $groups = @($rows | Group-Object { $_.Time.ToString('yyyy-MM-dd', $Inv) })
+    $days = foreach ($g in $groups) {
         $g6 = @($g.Group); $date = $g6[0].Time.Date
+        # letzter Tag hat oft nur die Zeile nach Mitternacht: kein echter Tag
+        if ($g -eq $groups[-1] -and $groups.Count -gt 1 -and -not ($g6 | Where-Object { $_.Time.Hour -ge 12 })) { continue }
         $noon = $g6 | Sort-Object { [math]::Abs($_.Time.Hour - 13) } | Select-Object -First 1
         $night = $g6 | Sort-Object { [math]::Abs((($_.Time.Hour + 12) % 24) - 12) } | Select-Object -First 1
-        $rain = Get-Sum @($g6 | ForEach-Object { if ($_.Hourly) { $_.R1 } elseif ($_.Time.Hour % 6 -eq 0) { $_.R6 } })
+        # Zeilen nach der stündlichen Phase liegen 6 h auseinander (00/06/12/18 UTC, nicht Ortszeit): je Zeile die 6-h-Menge
+        $rain = Get-Sum @($g6 | ForEach-Object { if ($_.Hourly) { $_.R1 } else { $_.R6 } })
         [pscustomobject]@{ Date = $date; Max = (Get-Max $g6.T); Min = (Get-Min $g6.T); Rain = $rain; Snow = 0
             IconDay = (Convert-MetSymbol ($noon.Sym -replace '_night', '_day')); IconNight = (Convert-MetSymbol ($night.Sym -replace '_day', '_night'))
-            Pop = (Get-Max @($g6.Pop1 + $g6.Pop6)); Wind = (Get-Max $g6.W); WindDir = $noon.Wd; Uv = (Get-Max $g6.Uv); Sunrise = ''; Sunset = '' }
+            Pop = (Get-Max (@($g6.Pop1) + @($g6.Pop6))); Wind = (Get-Max $g6.W); WindDir = $noon.Wd; Uv = (Get-Max $g6.Uv); Sunrise = ''; Sunset = '' }
     }
     # erster Tag kann bei später Uhrzeit nur Nachtwerte haben: Sonnenzeiten kommen aus Get-Astro
     $hours = foreach ($x in ($rows | Select-Object -Skip 1 -First 24)) {
@@ -380,10 +399,10 @@ function Write-Atomic([string]$text, [string]$path = $Out) {
 }
 
 # ---------- Infozeile unter dem Wetter (Data\info.txt): Warnband, Regen in den nächsten 2 Stunden, Quelle ----------
-$SourceNames = @{ best_match = 'Open-Meteo'; geosphere_seamless = 'GeoSphere Austria'; icon_seamless = 'Deutscher Wetterdienst'
+$SourceNames = @{ best_match = 'Open-Meteo'; geosphere_seamless = 'GeoSphere'; icon_seamless = 'DWD'
     meteoswiss_icon_seamless = 'MeteoSchweiz'; meteofrance_seamless = 'Météo-France'; italia_meteo_arpae_icon_2i = 'ItaliaMeteo'
     knmi_seamless = 'KNMI'; dmi_seamless = 'DMI'; metno_seamless = 'MET Nordic'; ukmo_seamless = 'Met Office'; gfs_seamless = 'NOAA'
-    gem_seamless = 'Environment Canada'; jma_seamless = 'JMA'; bom_access_global = 'BOM'; ecmwf_ifs025 = 'ECMWF' }
+    gem_seamless = 'ECCC'; jma_seamless = 'JMA'; bom_access_global = 'BOM'; ecmwf_ifs025 = 'ECMWF' }
 function Get-SourceName {
     if ($Provider -eq 'weathercom') { return 'Weather.com' }
     if ($Provider -eq 'metno') { return 'MET Norway' }
@@ -412,7 +431,7 @@ function Get-Nowcast {
     $label = if ($max -lt 0.3) { (T 'Light ' 'Leichter ') + $what } elseif ($max -ge 2) { (T 'Heavy ' 'Starker ') + $what } else { $Culture.TextInfo.ToTitleCase($what) }
     if ($wet[0]) {
         $j = [array]::IndexOf($wet, $false)
-        $text = if ($j -gt 0) { "$label " + (T 'until ' 'bis ') + (Fmt-Clock $slots[$j].T) } else { "$label " + (T 'for the next 2 hours' 'in den nächsten 2 Stunden') }
+        $text = if ($j -gt 0) { "$label " + (T 'until ' 'bis ') + (Fmt-Clock $slots[$j].T) } else { "$label " + (T 'continuing' 'hält an') }
     } else {
         $text = "$label " + (T 'from ' 'ab ') + (Fmt-Clock $slots[[array]::IndexOf($wet, $true)].T)
     }
@@ -447,7 +466,7 @@ function Write-Hours($hours) {
     $lines = @($lines); $pad = $(if ($lines.Count) { $lines[-1] -replace '^h=[^|]*', 'h=' } else { 'h=|0|0|0|44' }); while ($lines.Count -lt 24) { $lines += $pad }
     $t = @($hs | ForEach-Object { U-Temp $_.Temp }); $min = 0; $max = 1; $rmax = 1
     if ($hs.Count) { $min = ($t | Measure-Object -Minimum).Minimum; $max = [math]::Max($min + 1, ($t | Measure-Object -Maximum).Maximum); $rmax = [math]::Max(1, ($hs | ForEach-Object { [double]$_.Rain } | Measure-Object -Maximum).Maximum).ToString($Inv) }
-    $head = "count=$($hs.Count)`nrange=$min|$max|$rmax`nbtn=" + (T '24 h' '24 Std.') + "`n"
+    $head = "count=$($hs.Count)`nrange=$min|$max|$rmax`nbtn=" + (T "$($hs.Count) h" "$($hs.Count) Std.") + "`n"
     Write-Atomic ($head + ($lines -join "`n") + "`nend=1`n") (Join-Path $DataDir 'hours.txt')
 }
 
@@ -489,7 +508,8 @@ function Write-Info([string]$cc) {
         $wurl = @{ AT = 'https://warnungen.geosphere.at/'; DE = 'https://www.dwd.de/DE/wetter/warnungen_gemeinden/warnWetter_node.html'; US = "https://forecast.weather.gov/MapClick.php?lat=$Lat&lon=$Lon" }[$cc]
     }
     $nc = Get-Nowcast
-    $stand = (T 'as of ' 'Stand ') + (Get-Date).ToString($Culture.DateTimeFormat.ShortTimePattern, $Culture)
+    # kurz, damit die Zeile auch in schmalen Skins einzeilig bleibt; Tooltip sagt, was es ist
+    $stand = (Get-Date).ToString($Culture.DateTimeFormat.ShortTimePattern, $Culture)
     Write-Atomic ("source=$(Get-SourceName)`nstand=$stand`nwarnlevel=$lvl`nwarntext=$($wtext -replace '\s+', ' ')`nwarnurl=$wurl`nrain=$($nc[0])`nbars=$($nc[1])`nextra=$(Get-AirExtra)`nend=1`n") (Join-Path $DataDir 'info.txt')
 }
 
@@ -502,7 +522,7 @@ try {
         if ($raw -notmatch 'v3-wx-observations-current') { throw "weather.com: $raw" }
         $tzAbbr = ''
         try { $tzAbbr = (Get-Json "https://api.weather.com/v3/dateTime?geocode=$Lat,$Lon&format=json&apiKey=$ApiKey").timeZoneAbbreviation } catch {}
-        Write-Atomic ($raw.TrimEnd().TrimEnd('}') + ",`"timeZoneAbbreviation`":`"$tzAbbr`"}")
+        $j = $raw.TrimEnd(); Write-Atomic ($j.Substring(0, $j.Length - 1) + ",`"timeZoneAbbreviation`":`"$tzAbbr`"}")
         $place = Get-Place; [void](Get-Alerts $place.countryCode); Write-Info $place.countryCode
         $wc = $raw | ConvertFrom-Json
         Write-Days $wc.'v3-wx-forecast-daily-15day'
@@ -529,6 +549,10 @@ try {
 } catch {
     # alte Daten bleiben stehen, der Fehler landet daneben
     [IO.File]::WriteAllText((Join-Path $DataDir 'last-error.txt'), "$(Get-Date -Format s) [$Provider/$Model] $($_.Exception.Message)", (New-Object Text.UTF8Encoding $false))
+    # in der Quellzeile sichtbar machen (Infozeile liest stand=)
+    $ip = Join-Path $DataDir 'info.txt'
+    if (Test-Path $ip) { try { $m = ($_.Exception.Message -replace '\s+', ' '); if ($m.Length -gt 70) { $m = $m.Substring(0, 70) + '…' }
+        [IO.File]::WriteAllText($ip, ([IO.File]::ReadAllText($ip) -replace '(?m)^stand=.*$', "stand=⚠ $m"), (New-Object Text.UTF8Encoding $false)) } catch {} }
     Write-Output "SonderWeather: $($_.Exception.Message)"
     exit 1
 }

@@ -11,8 +11,9 @@ $UA = 'Rainmeter-Sonder (github.com/Hiarni/Rainmeter-Sonder)'
 # RainViewer-Gratiszugang reicht bis Zoom 7
 $Zoom = [math]::Max(3, [math]::Min(7, $Zoom)); if ($Color -notmatch '^\d+$') { $Color = '2' }
 $W = [math]::Max(200, [math]::Min(1200, $W)); $H = [math]::Max(150, [math]::Min(900, $H))
-$la = [double]::Parse($Lat, $Inv); $lo = [double]::Parse($Lon, $Inv)
-if ([math]::Abs($la) -gt 85 -or [math]::Abs($lo) -gt 180) { Write-Output "LocalRadar: ungültige Koordinaten $Lat,$Lon"; exit 1 }
+$la = 0.0; $lo = 0.0
+$ok = [double]::TryParse("$Lat".Trim().Replace(',', '.'), [Globalization.NumberStyles]::Float, $Inv, [ref]$la) -and [double]::TryParse("$Lon".Trim().Replace(',', '.'), [Globalization.NumberStyles]::Float, $Inv, [ref]$lo)
+if (-not $ok -or [math]::Abs($la) -gt 85 -or [math]::Abs($lo) -gt 180) { Write-Output "LocalRadar: ungültige Koordinaten $Lat,$Lon"; exit 1 }
 $cache = Join-Path $OutDir 'cache'; New-Item -ItemType Directory -Force $cache | Out-Null
 $wc = New-Object Net.WebClient; $wc.Headers['User-Agent'] = $UA
 
@@ -68,7 +69,7 @@ try {
         $file = Join-Path $cache "$($f.time)_$($Color)_$key.png"
         if (-not (Test-Path $file)) {
             $radar = Get-Tiles { param($z, $x, $y) "$($maps.host)$($f.path)/256/$z/$x/$y/$Color/1_1.png" }
-            $out = [Drawing.Image]::FromFile($baseFile); $out = New-Object Drawing.Bitmap $out
+            $bf = [Drawing.Image]::FromFile($baseFile); $out = New-Object Drawing.Bitmap $bf; $bf.Dispose()
             $g = [Drawing.Graphics]::FromImage($out); $g.SmoothingMode = 'AntiAlias'; $g.TextRenderingHint = 'AntiAliasGridFit'
             $ia = New-Object Drawing.Imaging.ImageAttributes
             $cm = New-Object Drawing.Imaging.ColorMatrix; $cm.Matrix33 = 0.85; $ia.SetColorMatrix($cm)
