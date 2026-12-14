@@ -10,6 +10,23 @@
 
 </div>
 
+## 26.12.7
+
+- Fix for 26.12.6: the new weather info boxes now also work after installing from the package
+
+<details>
+<summary><picture><img align="absmiddle" src="https://cdn.jsdelivr.net/gh/Hiarni/Rainmeter-Sonder@main/docs/badges/fix-en-3.svg" alt="3 bug fixes – Show list"></picture></summary>
+
+<br>
+
+| Area | What is better now |
+|:--|:--|
+| <picture><img src="https://img.shields.io/badge/Weather-3B82F6?style=flat-square" alt="Weather"></picture> | The 26.12.6 package was missing the info box (WeatherHover.inc): no info boxes and errors in the Rainmeter log every second |
+| <picture><img src="https://img.shields.io/badge/Weather-3B82F6?style=flat-square" alt="Weather"></picture> | No more “MouseX is unknown” errors: the box reliably disappears after leaving, without needing the mouse position |
+| <picture><img src="https://img.shields.io/badge/Weather-3B82F6?style=flat-square" alt="Weather"></picture> | Warning: no more “\n\n” after the heading |
+
+</details>
+
 ## 26.12.6
 
 - All weather info boxes share one style: current weather, 5-day row, day list, 24 hours, warning, rain preview, source and moon show a dark box with coloured labels (temperature, precipitation, wind, UV, sun) and an accent line, in the warning colour for warnings, instead of the Windows tooltip

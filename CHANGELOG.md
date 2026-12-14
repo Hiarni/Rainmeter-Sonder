@@ -10,6 +10,23 @@
 
 </div>
 
+## 26.12.7
+
+- Korrektur für 26.12.6: die neuen Infofenster der Wetter-Skins funktionieren jetzt auch nach der Installation aus dem Paket
+
+<details>
+<summary><picture><img align="absmiddle" src="https://cdn.jsdelivr.net/gh/Hiarni/Rainmeter-Sonder@main/docs/badges/fix-de-3.svg" alt="3 Fehlerbehebungen – Liste anzeigen"></picture></summary>
+
+<br>
+
+| Bereich | Was jetzt besser ist |
+|:--|:--|
+| <picture><img src="https://img.shields.io/badge/Wetter-3B82F6?style=flat-square" alt="Wetter"></picture> | Im Paket 26.12.6 fehlte der Infokasten (WeatherHover.inc): keine Infofenster und jede Sekunde Fehler im Rainmeter-Log |
+| <picture><img src="https://img.shields.io/badge/Wetter-3B82F6?style=flat-square" alt="Wetter"></picture> | Kein Fehler „MouseX is unknown“ mehr: der Kasten verschwindet nach dem Verlassen zuverlässig, ohne die Mausposition zu brauchen |
+| <picture><img src="https://img.shields.io/badge/Wetter-3B82F6?style=flat-square" alt="Wetter"></picture> | Warnung: hinter der Überschrift steht kein „\n\n“ mehr |
+
+</details>
+
 ## 26.12.6
 
 - Alle Infofenster beim Wetter im selben Stil: aktuelles Wetter, 5-Tage-Reihe, Tagesliste, 24 Stunden, Warnung, Regen-Vorschau, Quelle und Mond zeigen statt des Windows-Tooltips einen dunklen Kasten mit farbigen Bezeichnungen (Temperatur, Niederschlag, Wind, UV, Sonne) und einer Akzentlinie, bei Warnungen in der Warnfarbe
