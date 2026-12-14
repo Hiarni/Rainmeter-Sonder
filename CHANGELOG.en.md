@@ -10,6 +10,21 @@
 
 </div>
 
+## 26.12.9
+
+- The divider in the info box is in place right away
+
+<details>
+<summary><picture><img align="absmiddle" src="https://cdn.jsdelivr.net/gh/Hiarni/Rainmeter-Sonder@main/docs/badges/fix-en-1.svg" alt="1 bug fix – Show list"></picture></summary>
+
+<br>
+
+| Area | What is better now |
+|:--|:--|
+| <picture><img src="https://img.shields.io/badge/Weather-3B82F6?style=flat-square" alt="Weather"></picture> | The divider in the info box jumped up into place after appearing, now it is right from the start |
+
+</details>
+
 ## 26.12.8
 
 - Text size of the weather info boxes is adjustable (weather settings, 80–150 %), the box grows in width and height with it

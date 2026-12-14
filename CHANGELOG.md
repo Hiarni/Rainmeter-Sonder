@@ -10,6 +10,21 @@
 
 </div>
 
+## 26.12.9
+
+- Trennlinie im Infofenster steht sofort an ihrem Platz
+
+<details>
+<summary><picture><img align="absmiddle" src="https://cdn.jsdelivr.net/gh/Hiarni/Rainmeter-Sonder@main/docs/badges/fix-de-1.svg" alt="1 Fehlerbehebung – Liste anzeigen"></picture></summary>
+
+<br>
+
+| Bereich | Was jetzt besser ist |
+|:--|:--|
+| <picture><img src="https://img.shields.io/badge/Wetter-3B82F6?style=flat-square" alt="Wetter"></picture> | Die Trennlinie im Infofenster sprang nach dem Einblenden von unten an ihren Platz, jetzt steht sie sofort richtig |
+
+</details>
+
 ## 26.12.8
 
 - Schriftgröße der Infofenster beim Wetter einstellbar (Wetter-Einstellungen, 80–150 %), der Kasten wächst in Breite und Höhe mit
