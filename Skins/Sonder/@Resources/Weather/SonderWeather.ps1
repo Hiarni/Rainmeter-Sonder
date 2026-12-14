@@ -23,11 +23,9 @@ if ($Units -notin 'm', 'e', 'h') { $Units = 'm' }
 $DataDir = Split-Path $Out
 # Komma als Dezimaltrenner (deutsche Eingabe) zulassen; ungültige Koordinaten landen in last-error.txt statt still abzubrechen
 $LatD = 0.0; $LonD = 0.0
-if (-not [double]::TryParse("$Lat".Trim().Replace(',', '.'), [Globalization.NumberStyles]::Float, $Inv, [ref]$LatD) -or -not [double]::TryParse("$Lon".Trim().Replace(',', '.'), [Globalization.NumberStyles]::Float, $Inv, [ref]$LonD) -or [math]::Abs($LatD) -gt 90 -or [math]::Abs($LonD) -gt 180) {
-    New-Item -ItemType Directory -Force $DataDir | Out-Null
-    [IO.File]::WriteAllText((Join-Path $DataDir 'last-error.txt'), "$(Get-Date -Format s) Ungültige Koordinaten / invalid coordinates: $Lat,$Lon", (New-Object Text.UTF8Encoding $false))
-    exit 1
-}
+# Prüfung erst im try-Block unten: so landet der Fehler auch als Hinweis in der Quellzeile
+$CoordsOk = [double]::TryParse("$Lat".Trim().Replace(',', '.'), [Globalization.NumberStyles]::Float, $Inv, [ref]$LatD) -and [double]::TryParse("$Lon".Trim().Replace(',', '.'), [Globalization.NumberStyles]::Float, $Inv, [ref]$LonD) -and [math]::Abs($LatD) -le 90 -and [math]::Abs($LonD) -le 180
+$RawCoords = "$Lat,$Lon"
 $Lat = $LatD.ToString('0.####', $Inv); $Lon = $LonD.ToString('0.####', $Inv)
 try { $Culture = [Globalization.CultureInfo]::GetCultureInfo($Lang) } catch { $Culture = [Globalization.CultureInfo]::GetCultureInfo('en-US') }
 $De = $Culture.TwoLetterISOLanguageName -eq 'de'
@@ -592,6 +590,7 @@ function Write-Info([string]$cc) {
 }
 
 try {
+    if (-not $CoordsOk) { throw ((T 'Invalid coordinates: {0}' 'Ungültige Koordinaten: {0}') -f $RawCoords) }
     if ($Provider -eq 'weathercom') {
         if ($ApiKey -notmatch '^[0-9a-f]{32}$') { throw (T 'Weather.com needs your own API key (Weather settings).' 'Weather.com braucht einen eigenen API-Schlüssel (Wetter-Einstellungen).') }
         $u = $(if ($Units -eq 'h') { 'h' } else { $Units })

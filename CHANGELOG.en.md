@@ -10,6 +10,25 @@
 
 </div>
 
+## 26.12.11
+
+- Color picker eyedropper fixed, habit streak across New Year, sturdier update check
+
+<details>
+<summary><picture><img align="absmiddle" src="https://cdn.jsdelivr.net/gh/Hiarni/Rainmeter-Sonder@main/docs/badges/fix-en-5.svg" alt="5 bug fixes – Show list"></picture></summary>
+
+<br>
+
+| Area | What is better now |
+|:--|:--|
+| <picture><img src="https://img.shields.io/badge/Settings-EC4899?style=flat-square" alt="Settings"></picture> | The eyedropper in the color picker works again: the helper program nircmd was missing from the package |
+| <picture><img src="https://img.shields.io/badge/Weather-3B82F6?style=flat-square" alt="Weather"></picture> | Invalid coordinates now show a notice in the source line instead of silently keeping the old weather |
+| <picture><img src="https://img.shields.io/badge/Calendar-10B981?style=flat-square" alt="Calendar"></picture> | The habit streak continues over New Year instead of restarting at 1 on January 1 |
+| <picture><img src="https://img.shields.io/badge/Settings-EC4899?style=flat-square" alt="Settings"></picture> | The update check no longer stops when GitHub returns an empty list, an error message or a release without a package |
+| <picture><img src="https://img.shields.io/badge/Skins-64748B?style=flat-square" alt="Skins"></picture> | Cleaned up: about 13 MB of unused images, old plugin versions, dead scripts and duplicate sections removed |
+
+</details>
+
 ## 26.12.10
 
 - Temperatures, fans and clock run entirely via LibreHardwareMonitor, CoreTemp and SpeedFan removed

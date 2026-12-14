@@ -10,6 +10,25 @@
 
 </div>
 
+## 26.12.11
+
+- Pipette im Farbwähler repariert, Habit-Serie über Neujahr, robustere Update-Prüfung
+
+<details>
+<summary><picture><img align="absmiddle" src="https://cdn.jsdelivr.net/gh/Hiarni/Rainmeter-Sonder@main/docs/badges/fix-de-5.svg" alt="5 Fehlerbehebungen – Liste anzeigen"></picture></summary>
+
+<br>
+
+| Bereich | Was jetzt besser ist |
+|:--|:--|
+| <picture><img src="https://img.shields.io/badge/Einstellungen-EC4899?style=flat-square" alt="Einstellungen"></picture> | Die Pipette im Farbwähler funktioniert wieder: das Hilfsprogramm nircmd fehlte im Paket |
+| <picture><img src="https://img.shields.io/badge/Wetter-3B82F6?style=flat-square" alt="Wetter"></picture> | Ungültige Koordinaten zeigen jetzt einen Hinweis in der Quellzeile, statt still das alte Wetter stehen zu lassen |
+| <picture><img src="https://img.shields.io/badge/Kalender-10B981?style=flat-square" alt="Kalender"></picture> | Die Habit-Serie läuft über Neujahr weiter, statt am 1. Jänner bei 1 neu zu beginnen |
+| <picture><img src="https://img.shields.io/badge/Einstellungen-EC4899?style=flat-square" alt="Einstellungen"></picture> | Die Update-Prüfung bricht nicht mehr ab, wenn GitHub eine leere Liste, eine Fehlermeldung oder ein Release ohne Paket liefert |
+| <picture><img src="https://img.shields.io/badge/Skins-64748B?style=flat-square" alt="Skins"></picture> | Aufgeräumt: rund 13 MB ungenutzte Bilder, alte Plugin-Versionen, tote Skripte und doppelte Abschnitte entfernt |
+
+</details>
+
 ## 26.12.10
 
 - Temperaturen, Lüfter und Takt durchgängig über LibreHardwareMonitor, CoreTemp und SpeedFan entfernt
