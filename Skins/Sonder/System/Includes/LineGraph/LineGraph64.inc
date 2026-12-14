@@ -4,7 +4,7 @@ Meter=Line
 MeterStyle=StyleLineGraph
 X=r
 Y=r
-LineCount=72
+LineCount=69
 MeasureName=MeasureCpuUsageCore64
 MeasureName2=MeasureCpuUsageCore63
 MeasureName3=MeasureCpuUsageCore62
@@ -71,15 +71,10 @@ MeasureName63=MeasureCpuUsageCore2
 MeasureName64=MeasureCpuUsageCore1
 MeasureName65=MeasureCpuUsage
 MeasureName66=MeasureCpuFanPercentCalc
-MeasureName67=MeasureCpuFanPercentCalcSpeedFan
-MeasureName68=MeasurePageUsage
-MeasureName69=MeasureRamUsage
-MeasureName70=MeasureCpuTempHwinfoPackage
-MeasureName71=MeasureCpuTempCoreTempCore1
-MeasureName72=MeasureCpuTempSpeedFanCore1
-Scale70=(100 / max([#[#maxCpuTempMode]MaxCpuTemp],1))
-Scale71=(100 / max([#[#maxCpuTempMode]MaxCpuTemp],1))
-Scale72=(100 / max([#[#maxCpuTempMode]MaxCpuTemp],1))
+MeasureName67=MeasurePageUsage
+MeasureName68=MeasureRamUsage
+MeasureName69=MeasureCpuTempLhmPackage
+Scale69=(100 / max([#[#maxCpuTempMode]MaxCpuTemp],1))
 LineColor=#colorCore64#,(255 * (#cpuCores# >= 64) * (#showAvgCpu# = 0) * (#graphAllCoresMode# = 1))
 LineColor2=#colorCore63#,(255 * (#cpuCores# >= 63) * (#showAvgCpu# = 0) * (#graphAllCoresMode# = 1))
 LineColor3=#colorCore62#,(255 * (#cpuCores# >= 62) * (#showAvgCpu# = 0) * (#graphAllCoresMode# = 1))
@@ -146,9 +141,6 @@ LineColor63=#colorCore2#,(255 * (#cpuCores# >= 2) * (#showAvgCpu# = 0))
 LineColor64=#colorCore1#,(255 * (#cpuCores# >= 1) * (#showAvgCpu# = 0))
 LineColor65=#colorAvgCpu#,(#showAvgCpu# * 255)
 LineColor66=#colorCpuFan#,(#showCpuFanGraph# * 255 * (#extProgram# = 1))
-LineColor67=#colorCpuFan#,(#showCpuFanGraph# * 255 * (#extProgram# = 4))
-LineColor68=#colorPage#,(#showPageFile# * 255)
-LineColor69=#colorRam#
-LineColor70=#colorCpuTemp#,(#showCpuTempGraph# * 255 * (#extProgram# = 1))
-LineColor71=#colorCpuTemp#,(#showCpuTempGraph# * 255 * ((#extProgram# = 2) || (#extProgram# = 6)))
-LineColor72=#colorCpuTemp#,(#showCpuTempGraph# * 255 * (#extProgram# = 4))
+LineColor67=#colorPage#,(#showPageFile# * 255)
+LineColor68=#colorRam#
+LineColor69=#colorCpuTemp#,(#showCpuTempGraph# * 255 * (#extProgram# = 1))

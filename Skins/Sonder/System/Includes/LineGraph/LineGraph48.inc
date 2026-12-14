@@ -4,7 +4,7 @@ Meter=Line
 MeterStyle=StyleLineGraph
 X=r
 Y=r
-LineCount=56
+LineCount=53
 MeasureName=MeasureCpuUsageCore48
 MeasureName2=MeasureCpuUsageCore47
 MeasureName3=MeasureCpuUsageCore46
@@ -54,16 +54,11 @@ MeasureName46=MeasureCpuUsageCore3
 MeasureName47=MeasureCpuUsageCore2
 MeasureName48=MeasureCpuUsageCore1
 MeasureName49=MeasureCpuUsage
-MeasureName59=MeasureCpuFanPercentCalc
-MeasureName51=MeasureCpuFanPercentCalcSpeedFan
-MeasureName52=MeasurePageUsage
-MeasureName53=MeasureRamUsage
-MeasureName54=MeasureCpuTempHwinfoPackage
-MeasureName55=MeasureCpuTempCoreTempCore1
-MeasureName56=MeasureCpuTempSpeedFanCore1
-Scale54=(100 / max([#[#maxCpuTempMode]MaxCpuTemp],1))
-Scale55=(100 / max([#[#maxCpuTempMode]MaxCpuTemp],1))
-Scale56=(100 / max([#[#maxCpuTempMode]MaxCpuTemp],1))
+MeasureName50=MeasureCpuFanPercentCalc
+MeasureName51=MeasurePageUsage
+MeasureName52=MeasureRamUsage
+MeasureName53=MeasureCpuTempLhmPackage
+Scale53=(100 / max([#[#maxCpuTempMode]MaxCpuTemp],1))
 LineColor=#colorCore48#,(255 * (#cpuCores# >= 48) * (#showAvgCpu# = 0) * (#graphAllCoresMode# = 1))
 LineColor2=#colorCore47#,(255 * (#cpuCores# >= 47) * (#showAvgCpu# = 0) * (#graphAllCoresMode# = 1))
 LineColor3=#colorCore46#,(255 * (#cpuCores# >= 46) * (#showAvgCpu# = 0) * (#graphAllCoresMode# = 1))
@@ -114,9 +109,6 @@ LineColor47=#colorCore2#,(255 * (#cpuCores# >= 2) * (#showAvgCpu# = 0))
 LineColor48=#colorCore1#,(255 * (#cpuCores# >= 1) * (#showAvgCpu# = 0))
 LineColor49=#colorAvgCpu#,(#showAvgCpu# * 255)
 LineColor50=#colorCpuFan#,(#showCpuFanGraph# * 255 * (#extProgram# = 1))
-LineColor51=#colorCpuFan#,(#showCpuFanGraph# * 255 * (#extProgram# = 4))
-LineColor52=#colorPage#,(#showPageFile# * 255)
-LineColor53=#colorRam#
-LineColor54=#colorCpuTemp#,(#showCpuTempGraph# * 255 * (#extProgram# = 1))
-LineColor55=#colorCpuTemp#,(#showCpuTempGraph# * 255 * ((#extProgram# = 2) || (#extProgram# = 6)))
-LineColor56=#colorCpuTemp#,(#showCpuTempGraph# * 255 * (#extProgram# = 4))
+LineColor51=#colorPage#,(#showPageFile# * 255)
+LineColor52=#colorRam#
+LineColor53=#colorCpuTemp#,(#showCpuTempGraph# * 255 * (#extProgram# = 1))

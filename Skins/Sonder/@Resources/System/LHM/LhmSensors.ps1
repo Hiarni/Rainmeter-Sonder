@@ -72,7 +72,7 @@ for ($g = 0; $g -lt 4; $g++) {
     $v[$p + 'MemoryClock'] = Get-Rx (Find-Sensor $h @('Clock') @('^GPU Memory$'))
     $mem = Find-Sensor $h @('SmallData', 'Data') @('^GPU Memory Used$', '^D3D Dedicated Memory Used$')
     $v[$p + 'MemoryAlloc'] = Get-Rx $mem
-    # HWiNFO lieferte MB: SmallData ist schon MB, Data ist GB
+    # Sonder rechnet in MB: SmallData ist schon MB, Data ist GB
     $v[$p + 'MemoryAllocMB'] = $(if ($mem -and $mem.Type -eq 'Data') { 1024 } else { 1 })
     $v[$p + 'MemoryUsage'] = Get-Rx (Find-Sensor $h @('Load') @('^GPU Memory$', '^D3D Dedicated Memory$'))
     $v[$p + 'FanSpeed'] = Get-Rx (Find-Sensor $h @('Fan') @('.'))

@@ -4,7 +4,7 @@ Meter=Line
 MeterStyle=StyleLineGraph
 X=r
 Y=r
-LineCount=40
+LineCount=37
 MeasureName=MeasureCpuUsageCore32
 MeasureName2=MeasureCpuUsageCore31
 MeasureName3=MeasureCpuUsageCore30
@@ -39,15 +39,10 @@ MeasureName31=MeasureCpuUsageCore2
 MeasureName32=MeasureCpuUsageCore1
 MeasureName33=MeasureCpuUsage
 MeasureName34=MeasureCpuFanPercentCalc
-MeasureName35=MeasureCpuFanPercentCalcSpeedFan
-MeasureName36=MeasurePageUsage
-MeasureName37=MeasureRamUsage
-MeasureName38=MeasureCpuTempHwinfoPackage
-MeasureName39=MeasureCpuTempCoreTempCore1
-MeasureName40=MeasureCpuTempSpeedFanCore1
-Scale38=(100 / max([#[#maxCpuTempMode]MaxCpuTemp],1))
-Scale39=(100 / max([#[#maxCpuTempMode]MaxCpuTemp],1))
-Scale40=(100 / max([#[#maxCpuTempMode]MaxCpuTemp],1))
+MeasureName35=MeasurePageUsage
+MeasureName36=MeasureRamUsage
+MeasureName37=MeasureCpuTempLhmPackage
+Scale37=(100 / max([#[#maxCpuTempMode]MaxCpuTemp],1))
 LineColor=#colorCore32#,(255 * (#cpuCores# >= 32) * (#showAvgCpu# = 0) * (#graphAllCoresMode# = 1))
 LineColor2=#colorCore31#,(255 * (#cpuCores# >= 31) * (#showAvgCpu# = 0) * (#graphAllCoresMode# = 1))
 LineColor3=#colorCore30#,(255 * (#cpuCores# >= 30) * (#showAvgCpu# = 0) * (#graphAllCoresMode# = 1))
@@ -82,9 +77,6 @@ LineColor31=#colorCore2#,(255 * (#cpuCores# >= 2) * (#showAvgCpu# = 0))
 LineColor32=#colorCore1#,(255 * (#cpuCores# >= 1) * (#showAvgCpu# = 0))
 LineColor33=#colorAvgCpu#,(#showAvgCpu# * 255)
 LineColor34=#colorCpuFan#,(#showCpuFanGraph# * 255 * (#extProgram# = 1))
-LineColor35=#colorCpuFan#,(#showCpuFanGraph# * 255 * (#extProgram# = 4))
-LineColor36=#colorPage#,(#showPageFile# * 255)
-LineColor37=#colorRam#
-LineColor38=#colorCpuTemp#,(#showCpuTempGraph# * 255 * (#extProgram# = 1))
-LineColor39=#colorCpuTemp#,(#showCpuTempGraph# * 255 * ((#extProgram# = 2) || (#extProgram# = 6)))
-LineColor40=#colorCpuTemp#,(#showCpuTempGraph# * 255 * (#extProgram# = 4))
+LineColor35=#colorPage#,(#showPageFile# * 255)
+LineColor36=#colorRam#
+LineColor37=#colorCpuTemp#,(#showCpuTempGraph# * 255 * (#extProgram# = 1))

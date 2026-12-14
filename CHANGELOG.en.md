@@ -10,6 +10,27 @@
 
 </div>
 
+## 26.12.10
+
+- Temperatures, fans and clock run entirely via LibreHardwareMonitor, CoreTemp and SpeedFan removed
+
+<details>
+<summary><picture><img align="absmiddle" src="https://cdn.jsdelivr.net/gh/Hiarni/Rainmeter-Sonder@main/docs/badges/fix-en-7.svg" alt="7 bug fixes – Show list"></picture></summary>
+
+<br>
+
+| Area | What is better now |
+|:--|:--|
+| <picture><img src="https://img.shields.io/badge/System-F59E0B?style=flat-square" alt="System"></picture> | The simple System skin now shows the CPU temperature via LibreHardwareMonitor (was CoreTemp) |
+| <picture><img src="https://img.shields.io/badge/System-F59E0B?style=flat-square" alt="System"></picture> | Temperature, fan, clock and GPU values without “.0” (52 °C instead of 52.0°C, 4600 MHz instead of 4600.0 MHz) |
+| <picture><img src="https://img.shields.io/badge/System-F59E0B?style=flat-square" alt="System"></picture> | If a sensor is missing in LibreHardwareMonitor, System Advanced no longer writes “Not enough substrings” to the log every second |
+| <picture><img src="https://img.shields.io/badge/System-F59E0B?style=flat-square" alt="System"></picture> | Line graph: the temperature uses the right scale, with 48 and 64 cores the fan line was missing |
+| <picture><img src="https://img.shields.io/badge/Settings-EC4899?style=flat-square" alt="Settings"></picture> | Leftovers of CoreTemp, SpeedFan and HWiNFO removed (settings, texts, measures), everything runs via LibreHardwareMonitor |
+| <picture><img src="https://img.shields.io/badge/Settings-EC4899?style=flat-square" alt="Settings"></picture> | General: “requires LibreHardwareMonitor” sits on its own line below “Temp.” and is no longer cut off |
+| <picture><img src="https://img.shields.io/badge/Settings-EC4899?style=flat-square" alt="Settings"></picture> | System Advanced: the LibreHardwareMonitor steps sit fully inside their box, evenly spaced |
+
+</details>
+
 ## 26.12.9
 
 - The divider in the info box is in place right away

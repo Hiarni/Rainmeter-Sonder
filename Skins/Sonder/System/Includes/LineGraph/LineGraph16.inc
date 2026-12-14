@@ -4,7 +4,7 @@ Meter=Line
 MeterStyle=StyleLineGraph
 X=r
 Y=r
-LineCount=24
+LineCount=21
 MeasureName=MeasureCpuUsageCore16
 MeasureName2=MeasureCpuUsageCore15
 MeasureName3=MeasureCpuUsageCore14
@@ -23,15 +23,10 @@ MeasureName15=MeasureCpuUsageCore2
 MeasureName16=MeasureCpuUsageCore1
 MeasureName17=MeasureCpuUsage
 MeasureName18=MeasureCpuFanPercentCalc
-MeasureName19=MeasureCpuFanPercentCalcSpeedFan
-MeasureName20=MeasurePageUsage
-MeasureName21=MeasureRamUsage
-MeasureName22=MeasureCpuTempHwinfoPackage
-MeasureName23=MeasureCpuTempCoreTempCore1
-MeasureName24=MeasureCpuTempSpeedFanCore1
-Scale22=(100 / max([#[#maxCpuTempMode]MaxCpuTemp],1))
-Scale23=(100 / max([#[#maxCpuTempMode]MaxCpuTemp],1))
-Scale24=(100 / max([#[#maxCpuTempMode]MaxCpuTemp],1))
+MeasureName19=MeasurePageUsage
+MeasureName20=MeasureRamUsage
+MeasureName21=MeasureCpuTempLhmPackage
+Scale21=(100 / max([#[#maxCpuTempMode]MaxCpuTemp],1))
 LineColor=#colorCore16#,(255 * (#cpuCores# >= 16) * (#showAvgCpu# = 0))
 LineColor2=#colorCore15#,(255 * (#cpuCores# >= 15) * (#showAvgCpu# = 0))
 LineColor3=#colorCore14#,(255 * (#cpuCores# >= 14) * (#showAvgCpu# = 0))
@@ -50,9 +45,6 @@ LineColor15=#colorCore2#,(255 * (#cpuCores# >= 2) * (#showAvgCpu# = 0))
 LineColor16=#colorCore1#,(255 * (#cpuCores# >= 1) * (#showAvgCpu# = 0))
 LineColor17=#colorAvgCpu#,(#showAvgCpu# * 255)
 LineColor18=#colorCpuFan#,(#showCpuFanGraph# * 255 * (#extProgram# = 1))
-LineColor19=#colorCpuFan#,(#showCpuFanGraph# * 255 * (#extProgram# = 4))
-LineColor20=#colorPage#,(#showPageFile# * 255)
-LineColor21=#colorRam#
-LineColor22=#colorCpuTemp#,(#showCpuTempGraph# * 255 * (#extProgram# = 1))
-LineColor23=#colorCpuTemp#,(#showCpuTempGraph# * 255 * ((#extProgram# = 2) || (#extProgram# = 6)))
-LineColor24=#colorCpuTemp#,(#showCpuTempGraph# * 255 * (#extProgram# = 4))
+LineColor19=#colorPage#,(#showPageFile# * 255)
+LineColor20=#colorRam#
+LineColor21=#colorCpuTemp#,(#showCpuTempGraph# * 255 * (#extProgram# = 1))

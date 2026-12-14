@@ -10,6 +10,27 @@
 
 </div>
 
+## 26.12.10
+
+- Temperaturen, Lüfter und Takt durchgängig über LibreHardwareMonitor, CoreTemp und SpeedFan entfernt
+
+<details>
+<summary><picture><img align="absmiddle" src="https://cdn.jsdelivr.net/gh/Hiarni/Rainmeter-Sonder@main/docs/badges/fix-de-7.svg" alt="7 Fehlerbehebungen – Liste anzeigen"></picture></summary>
+
+<br>
+
+| Bereich | Was jetzt besser ist |
+|:--|:--|
+| <picture><img src="https://img.shields.io/badge/System-F59E0B?style=flat-square" alt="System"></picture> | Der einfache System-Skin zeigt die CPU-Temperatur jetzt über LibreHardwareMonitor (vorher CoreTemp) |
+| <picture><img src="https://img.shields.io/badge/System-F59E0B?style=flat-square" alt="System"></picture> | Temperatur, Lüfter, Takt und GPU-Werte ohne „.0“ (52 °C statt 52.0°C, 4600 MHz statt 4600.0 MHz) |
+| <picture><img src="https://img.shields.io/badge/System-F59E0B?style=flat-square" alt="System"></picture> | Fehlt ein Sensor in LibreHardwareMonitor, schreibt System erweitert nicht mehr jede Sekunde „Not enough substrings“ ins Log |
+| <picture><img src="https://img.shields.io/badge/System-F59E0B?style=flat-square" alt="System"></picture> | Liniengrafik: Die Temperatur nutzt die richtige Skala, bei 48 und 64 Kernen fehlte die Lüfterlinie |
+| <picture><img src="https://img.shields.io/badge/Einstellungen-EC4899?style=flat-square" alt="Einstellungen"></picture> | Reste von CoreTemp, SpeedFan und HWiNFO entfernt (Einstellungen, Texte, Messungen), alles läuft über LibreHardwareMonitor |
+| <picture><img src="https://img.shields.io/badge/Einstellungen-EC4899?style=flat-square" alt="Einstellungen"></picture> | Allgemein: „braucht LibreHardwareMonitor“ steht in eigener Zeile unter „Temp.“ und wird nicht mehr abgeschnitten |
+| <picture><img src="https://img.shields.io/badge/Einstellungen-EC4899?style=flat-square" alt="Einstellungen"></picture> | System erweitert: Die Anleitung für LibreHardwareMonitor liegt ganz im Kasten, mit gleichen Abständen |
+
+</details>
+
 ## 26.12.9
 
 - Trennlinie im Infofenster steht sofort an ihrem Platz
