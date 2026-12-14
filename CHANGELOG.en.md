@@ -10,6 +10,24 @@
 
 </div>
 
+## 26.12.8
+
+- Text size of the weather info boxes is adjustable (weather settings, 80–150 %), the box grows in width and height with it
+
+<details>
+<summary><picture><img align="absmiddle" src="https://cdn.jsdelivr.net/gh/Hiarni/Rainmeter-Sonder@main/docs/badges/fix-en-4.svg" alt="4 bug fixes – Show list"></picture></summary>
+
+<br>
+
+| Area | What is better now |
+|:--|:--|
+| <picture><img src="https://img.shields.io/badge/Weather-3B82F6?style=flat-square" alt="Weather"></picture> | Info boxes are crisp: the small Sonder font lost i dots, T bars and the stroke of the 7 (now Montserrat) |
+| <picture><img src="https://img.shields.io/badge/Weather-3B82F6?style=flat-square" alt="Weather"></picture> | Info boxes have more room at the top, the divider sits midway between heading and text |
+| <picture><img src="https://img.shields.io/badge/Weather-3B82F6?style=flat-square" alt="Weather"></picture> | No more breaks in the middle of values: sun, snow and night are on their own lines |
+| <picture><img src="https://img.shields.io/badge/Settings-8B5CF6?style=flat-square" alt="Settings"></picture> | Weather settings: new row “Text size of info boxes” with − and + |
+
+</details>
+
 ## 26.12.7
 
 - Fix for 26.12.6: the new weather info boxes now also work after installing from the package

@@ -10,6 +10,24 @@
 
 </div>
 
+## 26.12.8
+
+- Schriftgröße der Infofenster beim Wetter einstellbar (Wetter-Einstellungen, 80–150 %), der Kasten wächst in Breite und Höhe mit
+
+<details>
+<summary><picture><img align="absmiddle" src="https://cdn.jsdelivr.net/gh/Hiarni/Rainmeter-Sonder@main/docs/badges/fix-de-4.svg" alt="4 Fehlerbehebungen – Liste anzeigen"></picture></summary>
+
+<br>
+
+| Bereich | Was jetzt besser ist |
+|:--|:--|
+| <picture><img src="https://img.shields.io/badge/Wetter-3B82F6?style=flat-square" alt="Wetter"></picture> | Infofenster gestochen scharf: in der kleinen Sonder-Schrift fehlten i-Punkte, T-Balken und der Strich der 7 (jetzt Montserrat) |
+| <picture><img src="https://img.shields.io/badge/Wetter-3B82F6?style=flat-square" alt="Wetter"></picture> | Infofenster mit mehr Luft zum oberen Rand, die Trennlinie steht mittig zwischen Überschrift und Text |
+| <picture><img src="https://img.shields.io/badge/Wetter-3B82F6?style=flat-square" alt="Wetter"></picture> | Keine Umbrüche mitten in Angaben mehr: Sonne, Schnee und Nacht stehen in eigenen Zeilen |
+| <picture><img src="https://img.shields.io/badge/Einstellungen-8B5CF6?style=flat-square" alt="Einstellungen"></picture> | Wetter-Einstellungen: neue Zeile „Schriftgröße der Infofenster“ mit − und + |
+
+</details>
+
 ## 26.12.7
 
 - Korrektur für 26.12.6: die neuen Infofenster der Wetter-Skins funktionieren jetzt auch nach der Installation aus dem Paket

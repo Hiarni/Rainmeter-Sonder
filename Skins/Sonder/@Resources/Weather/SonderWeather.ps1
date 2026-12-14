@@ -485,7 +485,7 @@ function Write-Tips($c, $d) {
     $cv = @(); if ($null -ne $c.cloudCover) { $cv += (T 'Cloud cover {0} %' 'Bewölkung {0} %') -f $c.cloudCover }; if ($null -ne $c.visibility) { $cv += (T 'visibility {0} {1}' 'Sicht {0} {1}') -f (N $c.visibility), $uDi }; $L += ($cv -join ' · ')
     if ($null -ne $c.uvIndex) { $L += (T 'UV index {0} ({1})' 'UV-Index {0} ({1})') -f $c.uvIndex, $c.uvDescription }
     $sr = Hm $d.sunriseTimeLocal[0]; $ss = Hm $d.sunsetTimeLocal[0]
-    if ($sr -and $ss) { $L += (T 'Sunrise {0} · sunset {1}' 'Sonnenaufgang {0} · Untergang {1}') -f $sr, $ss }
+    if ($sr -and $ss) { $L += (T 'Sun {0} – {1}' 'Sonne {0} – {1}') -f $sr, $ss }
     # Quelle steht schon in der Infozeile
     $L += (T 'Updated {0}' 'Stand {0}') -f (Get-Date).ToString($Culture.DateTimeFormat.ShortTimePattern, $Culture)
     $recs = @('now=' + (Join-Lines $L))
@@ -495,12 +495,13 @@ function Write-Tips($c, $d) {
         $date = [datetime]::ParseExact(([string]$d.validTimeLocal[$i]).Substring(0, 10), 'yyyy-MM-dd', $Inv)
         $Day = @($date.ToString($(if ($De) { 'dddd, d. MMMM' } else { 'dddd, MMMM d' }), $Culture))
         $pd = $pt.wxPhraseLong[2 * $i]; $pn = $pt.wxPhraseLong[2 * $i + 1]
-        if ($pd -and $pn -and $pd -ne $pn) { $Day += '{0} · {1}: {2}' -f $pd, (T 'night' 'nachts'), $pn } elseif ($pd -or $pn) { $Day += $(if ($pd) { $pd } else { $pn }) }
+        if ($pd -and $pn -and $pd -ne $pn) { $Day += $pd; $Day += '{0}: {1}' -f (T 'Night' 'Nachts'), $pn } elseif ($pd -or $pn) { $Day += $(if ($pd) { $pd } else { $pn }) }
         $Day += (T 'High {0}° · low {1}°' 'Höchst {0}° · Tiefst {1}°') -f (N $d.calendarDayTemperatureMax[$i]), (N $d.calendarDayTemperatureMin[$i])
         $pop = Get-Max @($pt.precipChance[2 * $i], $pt.precipChance[2 * $i + 1])
         $pr = @(); if ($null -ne $d.qpf[$i]) { $pr += (T 'Precipitation {0} {1}' 'Niederschlag {0} {1}') -f (N $d.qpf[$i]), $uPr }; if ($null -ne $pop) { if ($pr) { $pr[0] += ' ({0} %)' -f $pop } else { $pr += (T 'Precipitation chance {0} %' 'Niederschlag {0} %') -f $pop } }
-        if ($d.qpfSnow[$i] -gt 0) { $pr += (T 'snow {0} {1}' 'Schnee {0} {1}') -f (N $d.qpfSnow[$i]), $uSn }
         $Day += ($pr -join ' · ')
+        # Schnee eigene Zeile: sonst bricht der Infokasten mitten in der Angabe um
+        if ($d.qpfSnow[$i] -gt 0) { $Day += (T 'Snow {0} {1}' 'Schnee {0} {1}') -f (N $d.qpfSnow[$i]), $uSn }
         $ws = Get-Max @($pt.windSpeed[2 * $i], $pt.windSpeed[2 * $i + 1]); $wd = $pt.windDirectionCardinal[2 * $i]
         if ($null -ne $ws) { $Day += $(if ($wd) { (T 'Wind up to {0} {1} from {2}' 'Wind bis {0} {1} aus {2}') -f (N $ws), $uSp, $wd } else { (T 'Wind up to {0} {1}' 'Wind bis {0} {1}') -f (N $ws), $uSp }) }
         $uv = Get-Max @($pt.uvIndex[2 * $i], $pt.uvIndex[2 * $i + 1]); if ($null -ne $uv) { $Day += (T 'UV max {0}' 'UV max {0}') -f $uv }
