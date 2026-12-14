@@ -10,6 +10,21 @@
 
 </div>
 
+## 26.12.12
+
+- Weather update interval can be set (5, 10, 15 or 30 min, default 10): fetching runs on the clock plus one minute, so the services’ new data is already there
+
+<details>
+<summary><picture><img align="absmiddle" src="https://cdn.jsdelivr.net/gh/Hiarni/Rainmeter-Sonder@main/docs/badges/fix-en-1.svg" alt="1 bug fix – Show list"></picture></summary>
+
+<br>
+
+| Area | What is better now |
+|:--|:--|
+| <picture><img src="https://img.shields.io/badge/Weather-3B82F6?style=flat-square" alt="Weather"></picture> | The note “updates every 10 minutes” was wrong (it was 11 minutes); the real interval is now shown in the weather settings |
+
+</details>
+
 ## 26.12.11
 
 - Info boxes: transparency and background color can now be set (weather settings), next to the text size

@@ -10,6 +10,21 @@
 
 </div>
 
+## 26.12.12
+
+- Wetter-Aktualisierung einstellbar (5, 10, 15 oder 30 Min., Standard 10): der Abruf läuft zur vollen Uhrzeit plus eine Minute, so sind die neuen Daten der Dienste schon da
+
+<details>
+<summary><picture><img align="absmiddle" src="https://cdn.jsdelivr.net/gh/Hiarni/Rainmeter-Sonder@main/docs/badges/fix-de-1.svg" alt="1 Fehlerbehebung – Liste anzeigen"></picture></summary>
+
+<br>
+
+| Bereich | Was jetzt besser ist |
+|:--|:--|
+| <picture><img src="https://img.shields.io/badge/Wetter-3B82F6?style=flat-square" alt="Wetter"></picture> | Der Hinweis „automatisch alle 10 Min.“ stimmte nicht (es waren 11 Minuten); die tatsächliche Zeit steht jetzt in den Wetter-Einstellungen |
+
+</details>
+
 ## 26.12.11
 
 - Infofenster: Transparenz und Hintergrundfarbe jetzt einstellbar (Wetter-Einstellungen), passend zur Schriftgröße
