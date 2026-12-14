@@ -12,6 +12,7 @@
 
 ## 26.12.11
 
+- Infofenster: Transparenz und Hintergrundfarbe jetzt einstellbar (Wetter-Einstellungen), passend zur Schriftgröße
 - Pipette im Farbwähler repariert, Habit-Serie über Neujahr, robustere Update-Prüfung
 
 <details>

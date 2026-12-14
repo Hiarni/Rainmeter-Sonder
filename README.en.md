@@ -54,7 +54,7 @@ In the weather settings you can turn each part off and choose the alignment (lef
 
 In the **EXTD**, **EXTD2** and **EXTD3** variants, **+ 10 days** below the row opens a list up to day 15 with temperature bars, like phone weather apps. Sonder remembers whether it is open. MET Norway gives about 9 days.
 
-Next to it, **24 h** opens the next 24 hours as a temperature curve with precipitation bars and icons every 3 hours (Weather.com gives 12 hours). Move the mouse over it and a band follows you from hour to hour, while a box next to it instantly shows the weather, temperature and feels-like, precipitation with chance, wind and gusts, humidity, cloud cover and UV for that hour. The current weather, the days, the warning and the rain preview show the same box when you move the mouse over them. Set its text size in the weather settings (80–150 %).
+Next to it, **24 h** opens the next 24 hours as a temperature curve with precipitation bars and icons every 3 hours (Weather.com gives 12 hours). Move the mouse over it and a band follows you from hour to hour, while a box next to it instantly shows the weather, temperature and feels-like, precipitation with chance, wind and gusts, humidity, cloud cover and UV for that hour. The current weather, the days, the warning and the rain preview show the same box when you move the mouse over them. Set its text size (80–150 %), transparency (0–80 %) and background color in the weather settings.
 
 Hover over the current weather or a day and a tooltip shows the details: feels-like temperature, wind and gusts, humidity, dew point, pressure, visibility, UV, sun times, and per day also the night weather, precipitation with chance and snow.
 

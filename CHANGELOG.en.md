@@ -12,6 +12,7 @@
 
 ## 26.12.11
 
+- Info boxes: transparency and background color can now be set (weather settings), next to the text size
 - Color picker eyedropper fixed, habit streak across New Year, sturdier update check
 
 <details>
