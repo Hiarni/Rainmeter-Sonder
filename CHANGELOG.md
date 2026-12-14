@@ -10,6 +10,26 @@
 
 </div>
 
+## 26.12.6
+
+- Alle Infofenster beim Wetter im selben Stil: aktuelles Wetter, 5-Tage-Reihe, Tagesliste, 24 Stunden, Warnung, Regen-Vorschau, Quelle und Mond zeigen statt des Windows-Tooltips einen dunklen Kasten mit farbigen Bezeichnungen (Temperatur, Niederschlag, Wind, UV, Sonne) und einer Akzentlinie, bei Warnungen in der Warnfarbe
+- Der Kasten erscheint sofort und folgt der Maus ohne Verzögerung
+
+<details>
+<summary><picture><img align="absmiddle" src="https://cdn.jsdelivr.net/gh/Hiarni/Rainmeter-Sonder@main/docs/badges/fix-de-5.svg" alt="5 Fehlerbehebungen – Liste anzeigen"></picture></summary>
+
+<br>
+
+| Bereich | Was jetzt besser ist |
+|:--|:--|
+| <picture><img src="https://img.shields.io/badge/Wetter-3B82F6?style=flat-square" alt="Wetter"></picture> | Beim Neuladen springt der Skin nicht mehr an den Bildschirmrand (das Fenster war kurz über 7000 px breit, „Auf dem Bildschirm halten“ hat es verschoben) |
+| <picture><img src="https://img.shields.io/badge/Wetter-3B82F6?style=flat-square" alt="Wetter"></picture> | 24 Stunden: der Infokasten zieht rechts nicht mehr verzögert nach |
+| <picture><img src="https://img.shields.io/badge/Wetter-3B82F6?style=flat-square" alt="Wetter"></picture> | Kein Aufblitzen mehr beim Wechsel von Stunde zu Stunde oder Tag zu Tag |
+| <picture><img src="https://img.shields.io/badge/Wetter-3B82F6?style=flat-square" alt="Wetter"></picture> | Infofenster brechen nicht mehr mitten in „88 km/h“ oder „100 %“ um: Böen, Sonne und UV stehen in eigenen Zeilen |
+| <picture><img src="https://img.shields.io/badge/Wetter-3B82F6?style=flat-square" alt="Wetter"></picture> | Wettersymbole reagieren auf der ganzen Fläche, nicht nur auf ihren dünnen Linien |
+
+</details>
+
 ## 26.12.5
 
 - 24 Stunden: Fährst du mit der Maus darüber, springt ein Band von Stunde zu Stunde mit, daneben zeigt ein Kasten sofort alle Werte dieser Stunde (Wetter, Temperatur und gefühlt, Niederschlag mit Wahrscheinlichkeit, Wind und Böen, Luftfeuchte, Bewölkung, UV)

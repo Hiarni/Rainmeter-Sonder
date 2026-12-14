@@ -10,6 +10,26 @@
 
 </div>
 
+## 26.12.6
+
+- All weather info boxes share one style: current weather, 5-day row, day list, 24 hours, warning, rain preview, source and moon show a dark box with coloured labels (temperature, precipitation, wind, UV, sun) and an accent line, in the warning colour for warnings, instead of the Windows tooltip
+- The box appears instantly and follows the mouse without delay
+
+<details>
+<summary><picture><img align="absmiddle" src="https://cdn.jsdelivr.net/gh/Hiarni/Rainmeter-Sonder@main/docs/badges/fix-en-5.svg" alt="5 bug fixes – Show list"></picture></summary>
+
+<br>
+
+| Area | What is better now |
+|:--|:--|
+| <picture><img src="https://img.shields.io/badge/Weather-3B82F6?style=flat-square" alt="Weather"></picture> | Refreshing no longer makes the skin jump to the screen edge (the window was briefly over 7000 px wide and “Keep on screen” moved it) |
+| <picture><img src="https://img.shields.io/badge/Weather-3B82F6?style=flat-square" alt="Weather"></picture> | 24 hours: the info box no longer lags behind on the right side |
+| <picture><img src="https://img.shields.io/badge/Weather-3B82F6?style=flat-square" alt="Weather"></picture> | No more flicker when moving from hour to hour or day to day |
+| <picture><img src="https://img.shields.io/badge/Weather-3B82F6?style=flat-square" alt="Weather"></picture> | Info boxes no longer break inside “88 km/h” or “100 %”: gusts, sun and UV have their own lines |
+| <picture><img src="https://img.shields.io/badge/Weather-3B82F6?style=flat-square" alt="Weather"></picture> | Weather icons react over their whole area, not just their thin lines |
+
+</details>
+
 ## 26.12.5
 
 - 24 hours: move the mouse over it and a band follows you from hour to hour, while a box next to it instantly shows every value of that hour (weather, temperature and feels-like, precipitation with chance, wind and gusts, humidity, cloud cover, UV)

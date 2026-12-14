@@ -474,8 +474,8 @@ function Write-Tips($c, $d) {
     if ($null -ne $c.temperatureMin24Hour -and $null -ne $c.temperatureMax24Hour) { $L += (T 'Today {0}° to {1}°' 'Heute {0}° bis {1}°') -f (N $c.temperatureMin24Hour), (N $c.temperatureMax24Hour) }
     if ($null -ne $c.windSpeed) {
         $w = (T 'Wind {0} {1} {2}' 'Wind {0} {1} {2}') -f $c.windDirectionCardinal, (N $c.windSpeed), $uSp
-        if ($c.windGust) { $w += ((T ' · gusts {0} {1}' ' · Böen {0} {1}') -f (N $c.windGust), $uSp) }
         $L += $w
+        if ($c.windGust) { $L += (T 'Gusts {0} {1}' 'Böen {0} {1}') -f (N $c.windGust), $uSp }
     }
     $hum = @(); if ($null -ne $c.relativeHumidity) { $hum += (T 'Humidity {0} %' 'Luftfeuchte {0} %') -f $c.relativeHumidity }; if ($null -ne $c.temperatureDewPoint) { $hum += (T 'dew point {0}°' 'Taupunkt {0}°') -f (N $c.temperatureDewPoint) }; $L += ($hum -join ' · ')
     $pa = $c.pressureMeanSeaLevel
@@ -486,7 +486,8 @@ function Write-Tips($c, $d) {
     if ($null -ne $c.uvIndex) { $L += (T 'UV index {0} ({1})' 'UV-Index {0} ({1})') -f $c.uvIndex, $c.uvDescription }
     $sr = Hm $d.sunriseTimeLocal[0]; $ss = Hm $d.sunsetTimeLocal[0]
     if ($sr -and $ss) { $L += (T 'Sunrise {0} · sunset {1}' 'Sonnenaufgang {0} · Untergang {1}') -f $sr, $ss }
-    $L += (T 'Updated {0} · {1}' 'Stand {0} · {1}') -f (Get-Date).ToString($Culture.DateTimeFormat.ShortTimePattern, $Culture), (Get-SourceName)
+    # Quelle steht schon in der Infozeile
+    $L += (T 'Updated {0}' 'Stand {0}') -f (Get-Date).ToString($Culture.DateTimeFormat.ShortTimePattern, $Culture)
     $recs = @('now=' + (Join-Lines $L))
     $pt = $d.daypart[0]
     for ($i = 0; $i -lt 15; $i++) {
@@ -497,14 +498,13 @@ function Write-Tips($c, $d) {
         if ($pd -and $pn -and $pd -ne $pn) { $Day += '{0} · {1}: {2}' -f $pd, (T 'night' 'nachts'), $pn } elseif ($pd -or $pn) { $Day += $(if ($pd) { $pd } else { $pn }) }
         $Day += (T 'High {0}° · low {1}°' 'Höchst {0}° · Tiefst {1}°') -f (N $d.calendarDayTemperatureMax[$i]), (N $d.calendarDayTemperatureMin[$i])
         $pop = Get-Max @($pt.precipChance[2 * $i], $pt.precipChance[2 * $i + 1])
-        $pr = @(); if ($null -ne $d.qpf[$i]) { $pr += (T 'Precipitation {0} {1}' 'Niederschlag {0} {1}') -f (N $d.qpf[$i]), $uPr }; if ($null -ne $pop) { $pr += (T 'chance {0} %' 'Wahrscheinlichkeit {0} %') -f $pop }
+        $pr = @(); if ($null -ne $d.qpf[$i]) { $pr += (T 'Precipitation {0} {1}' 'Niederschlag {0} {1}') -f (N $d.qpf[$i]), $uPr }; if ($null -ne $pop) { if ($pr) { $pr[0] += ' ({0} %)' -f $pop } else { $pr += (T 'Precipitation chance {0} %' 'Niederschlag {0} %') -f $pop } }
         if ($d.qpfSnow[$i] -gt 0) { $pr += (T 'snow {0} {1}' 'Schnee {0} {1}') -f (N $d.qpfSnow[$i]), $uSn }
         $Day += ($pr -join ' · ')
         $ws = Get-Max @($pt.windSpeed[2 * $i], $pt.windSpeed[2 * $i + 1]); $wd = $pt.windDirectionCardinal[2 * $i]
         if ($null -ne $ws) { $Day += $(if ($wd) { (T 'Wind up to {0} {1} from {2}' 'Wind bis {0} {1} aus {2}') -f (N $ws), $uSp, $wd } else { (T 'Wind up to {0} {1}' 'Wind bis {0} {1}') -f (N $ws), $uSp }) }
-        $ex = @(); $uv = Get-Max @($pt.uvIndex[2 * $i], $pt.uvIndex[2 * $i + 1]); if ($null -ne $uv) { $ex += (T 'UV max {0}' 'UV max {0}') -f $uv }
-        $sr = Hm $d.sunriseTimeLocal[$i]; $ss = Hm $d.sunsetTimeLocal[$i]; if ($sr -and $ss) { $ex += (T 'sun {0} – {1}' 'Sonne {0} – {1}') -f $sr, $ss }
-        $Day += ($ex -join ' · ')
+        $uv = Get-Max @($pt.uvIndex[2 * $i], $pt.uvIndex[2 * $i + 1]); if ($null -ne $uv) { $Day += (T 'UV max {0}' 'UV max {0}') -f $uv }
+        $sr = Hm $d.sunriseTimeLocal[$i]; $ss = Hm $d.sunsetTimeLocal[$i]; if ($sr -and $ss) { $Day += (T 'Sun {0} – {1}' 'Sonne {0} – {1}') -f $sr, $ss }
         $recs += "d$($i + 1)=" + (Join-Lines $Day)
     }
     Write-Atomic (($recs -join "`n@@`n") + "`n@@`nend=1`n") (Join-Path $DataDir 'tips.txt')
@@ -537,9 +537,11 @@ function Write-HourTips($hs) {
         $w = '–'
         if ($null -ne $x.Wind) {
             $w = (T 'Wind {0} {1}' 'Wind {0} {1}') -f (U-Speed $x.Wind), $uSp; if ($null -ne $x.WindDir) { $w += (T ' from {0}' ' aus {0}') -f (Get-Cardinal $x.WindDir) }
-            if ($x.Gust -gt $x.Wind) { $w += (T ' · gusts {0} {1}' ' · Böen {0} {1}') -f (U-Speed $x.Gust), $uSp } }; $L += $w
+        }; $L += $w
+        # Böen als eigene Zeile: sonst bricht der Infokasten in schmalen Skins mitten in "74 km/h" um
+        if ($null -ne $x.Wind -and $x.Gust -gt $x.Wind) { $L += (T 'Gusts {0} {1}' 'Böen {0} {1}') -f (U-Speed $x.Gust), $uSp }
         $ex = @(); if ($null -ne $x.Humidity) { $ex += (T 'Humidity {0} %' 'Luftfeuchte {0} %') -f [math]::Round($x.Humidity) }; if ($null -ne $x.Cloud) { $ex += (T 'cloud cover {0} %' 'Bewölkung {0} %') -f [math]::Round($x.Cloud) }; if ($x.Uv -ge 1) { $ex += (T 'UV {0}' 'UV {0}') -f [math]::Round($x.Uv) }; $L += ($ex -join ' · ')
-        # immer genau 6 Zeilen: der Skin setzt jede Zeile als eigenes Feld
+        # eine Zeile je Angabe, Zeile 1 = Überschrift (WeatherHover.inc zeigt bis zu 12, leere Zeilen werden ausgeblendet)
         "h$k=" + (@($L | ForEach-Object { if ("$_".Trim()) { $_ } else { '–' } }) -join "`n")
     })
     Write-Atomic (($recs -join "`n@@`n") + "`n@@`nend=1`n") (Join-Path $DataDir 'hourtips.txt')
