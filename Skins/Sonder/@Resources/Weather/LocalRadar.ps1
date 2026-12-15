@@ -90,7 +90,9 @@ try {
     }
     $fr = @($keep | Select-Object -Skip 1)
     for ($k = 1; $k -le 13; $k++) { Copy-Item -Force $fr[[math]::Min($k, $fr.Count) - 1] (Join-Path $OutDir "$k.png") }
-    Get-ChildItem $cache -Filter *.png | Where-Object { $keep -notcontains $_.FullName } | Remove-Item -Force
+    # Karten aller Zoomstufen dieses Orts behalten (höchstens 5): sonst holt jedes Hin- und Herzoomen die OSM-Kacheln neu
+    $here = '_{0}_{1}_' -f $la.ToString('0.###', $Inv), $lo.ToString('0.###', $Inv)
+    Get-ChildItem $cache -Filter *.png | Where-Object { $keep -notcontains $_.FullName -and -not ($_.Name -like 'base_*' -and $_.Name.Contains($here)) } | Remove-Item -Force
     exit 0
 } catch {
     Write-Output "LocalRadar: $($_.Exception.Message)"

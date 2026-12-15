@@ -10,6 +10,23 @@
 
 </div>
 
+## 26.12.13
+
+- Niederschlag an Schneetagen korrekt, Radar-Karte bleibt je Zoomstufe gespeichert, 1,25 MB Altlasten entfernt
+
+<details>
+<summary><picture><img align="absmiddle" src="https://cdn.jsdelivr.net/gh/Hiarni/Rainmeter-Sonder@main/docs/badges/fix-de-3.svg" alt="3 Fehlerbehebungen – Liste anzeigen"></picture></summary>
+
+<br>
+
+| Bereich | Was jetzt besser ist |
+|:--|:--|
+| <picture><img src="https://img.shields.io/badge/Wetter-3B82F6?style=flat-square" alt="Wetter"></picture> | An Schneetagen zählt die Niederschlagsmenge jetzt auch den Schnee mit (vorher z. B. 0,1 mm bei 3 cm Schnee), in Infofenster und Grafik |
+| <picture><img src="https://img.shields.io/badge/Radar-0EA5E9?style=flat-square" alt="Radar"></picture> | Beim Hin- und Herzoomen holt das Radar die Karte nicht mehr jedes Mal neu von OpenStreetMap |
+| <picture><img src="https://img.shields.io/badge/Skins-64748B?style=flat-square" alt="Skins"></picture> | 13 ungenutzte Wetterdateien aus dem Original entfernt (1,25 MB); die Kommentare in den Skins verwiesen auf sie, ohne sie würde das Wetter nicht mehr abgerufen |
+
+</details>
+
 ## 26.12.12
 
 - Wetter-Aktualisierung einstellbar (5, 10, 15 oder 30 Min., Standard 10): der Abruf läuft zur vollen Uhrzeit plus eine Minute, so sind die neuen Daten der Dienste schon da

@@ -276,7 +276,7 @@ function Get-Sum($a) { $v = @($a | Where-Object { $null -ne $_ }); if ($v.Count)
 # ---------- Open-Meteo ----------
 function Get-OpenMeteo {
     $hv = 'temperature_2m,relative_humidity_2m,dew_point_2m,apparent_temperature,precipitation_probability,precipitation,weather_code,pressure_msl,cloud_cover,visibility,wind_speed_10m,wind_direction_10m,wind_gusts_10m,uv_index,is_day'
-    $dv = 'weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,uv_index_max,rain_sum,showers_sum,snowfall_sum,precipitation_probability_max,wind_speed_10m_max,wind_direction_10m_dominant'
+    $dv = 'weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,uv_index_max,precipitation_sum,snowfall_sum,precipitation_probability_max,wind_speed_10m_max,wind_direction_10m_dominant'
     $url = "https://api.open-meteo.com/v1/forecast?latitude=$Lat&longitude=$Lon&hourly=$hv&daily=$dv&timezone=auto&past_days=1&forecast_days=15&models="
     # Regionalmodelle (z. B. GeoSphere AROME) liefern außerhalb ihres Gebiets einen Fehler oder leere Werte: dann das beste Modell
     $r = $null; $script:UsedModel = $Model
@@ -321,7 +321,7 @@ function Get-OpenMeteo {
         $date = [datetime]::ParseExact($D.time[$k], 'yyyy-MM-dd', $Inv)
         # Nachtsymbol: Wetter der Stunde um Mitternacht nach diesem Tag
         $ni = [array]::IndexOf(@($H.time), $date.AddDays(1).ToString("yyyy-MM-dd'T'00:00", $Inv))
-        [pscustomobject]@{ Date = $date; Max = $D.temperature_2m_max[$k]; Min = $D.temperature_2m_min[$k]; Rain = (Get-Sum @($D.rain_sum[$k], $D.showers_sum[$k])); Snow = $D.snowfall_sum[$k]
+        [pscustomobject]@{ Date = $date; Max = $D.temperature_2m_max[$k]; Min = $D.temperature_2m_min[$k]; Rain = $D.precipitation_sum[$k]; Snow = $D.snowfall_sum[$k]
             IconDay = (Convert-Wmo $D.weather_code[$k] $true); IconNight = $(if ($ni -ge 0) { Convert-Wmo $H.weather_code[$ni] $false } else { Convert-Wmo $D.weather_code[$k] $false })
             Pop = $D.precipitation_probability_max[$k]; Wind = $D.wind_speed_10m_max[$k]; WindDir = $D.wind_direction_10m_dominant[$k]; Uv = $D.uv_index_max[$k]
             Sunrise = (& $fmtSun $D.sunrise[$k]); Sunset = (& $fmtSun $D.sunset[$k]) }

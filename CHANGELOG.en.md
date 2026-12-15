@@ -10,6 +10,23 @@
 
 </div>
 
+## 26.12.13
+
+- Correct precipitation on snow days, radar map kept per zoom level, 1.25 MB of leftovers removed
+
+<details>
+<summary><picture><img align="absmiddle" src="https://cdn.jsdelivr.net/gh/Hiarni/Rainmeter-Sonder@main/docs/badges/fix-en-3.svg" alt="3 bug fixes – Show list"></picture></summary>
+
+<br>
+
+| Area | What is better now |
+|:--|:--|
+| <picture><img src="https://img.shields.io/badge/Weather-3B82F6?style=flat-square" alt="Weather"></picture> | On snow days the precipitation amount now includes the snow (before e.g. 0.1 mm with 3 cm of snow), in the info box and the graph |
+| <picture><img src="https://img.shields.io/badge/Radar-0EA5E9?style=flat-square" alt="Radar"></picture> | Zooming back and forth no longer makes the radar fetch the map from OpenStreetMap again every time |
+| <picture><img src="https://img.shields.io/badge/Skins-64748B?style=flat-square" alt="Skins"></picture> | Removed 13 unused weather files from the original (1.25 MB); comments in the skins pointed to them, using them would have stopped weather updates |
+
+</details>
+
 ## 26.12.12
 
 - Weather update interval can be set (5, 10, 15 or 30 min, default 10): fetching runs on the clock plus one minute, so the services’ new data is already there
