@@ -10,6 +10,25 @@
 
 </div>
 
+## 26.12.14
+
+- Warnungs-Ausfall sichtbar, Notizen leerbar, WLAN-Umschalten wieder intakt, 2000 Zeilen Altlasten entfernt
+
+<details>
+<summary><picture><img align="absmiddle" src="https://cdn.jsdelivr.net/gh/Hiarni/Rainmeter-Sonder@main/docs/badges/fix-de-5.svg" alt="5 Fehlerbehebungen – Liste anzeigen"></picture></summary>
+
+<br>
+
+| Bereich | Was jetzt besser ist |
+|:--|:--|
+| <picture><img src="https://img.shields.io/badge/System-EF4444?style=flat-square" alt="System"></picture> | WLAN ein/aus funktioniert wieder: 26.12.11 hatte dafür nötige Hilfsdateien versehentlich entfernt |
+| <picture><img src="https://img.shields.io/badge/Wetter-3B82F6?style=flat-square" alt="Wetter"></picture> | Ist der Warndienst nicht erreichbar, steht „⚠ Warnungen fehlen“ in der Quellzeile, statt dass das Warnband still verschwindet |
+| <picture><img src="https://img.shields.io/badge/Kalender-D946EF?style=flat-square" alt="Kalender"></picture> | Eine Notiz lässt sich leeren: leeres Feld und Enter löscht den Text (vorher kam der alte Text zurück) |
+| <picture><img src="https://img.shields.io/badge/Kalender-D946EF?style=flat-square" alt="Kalender"></picture> | Der Knopf für die kleine Serienanzeige in den Kalender-Einstellungen öffnet sie wieder |
+| <picture><img src="https://img.shields.io/badge/Skins-64748B?style=flat-square" alt="Skins"></picture> | Rund 2000 Zeilen ungenutzter Code aus dem Original entfernt (Animations-Bibliothek, doppelte Audioliste, altes Grafikskript) |
+
+</details>
+
 ## 26.12.13
 
 - Niederschlag an Schneetagen korrekt, Radar-Karte bleibt je Zoomstufe gespeichert, 1,25 MB Altlasten entfernt

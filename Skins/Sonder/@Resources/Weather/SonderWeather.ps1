@@ -183,7 +183,7 @@ function Get-Alerts([string]$cc) {
                 }
             }
         }
-    } catch {}
+    } catch { $script:AlertFail = $true }  # sonst sieht ein Ausfall aus wie "keine Warnung"
     $script:AlertList = $list
     if (-not $list.Count) { return $null }
     # weather.com zählt umgekehrt: 1 = Extreme ... 4 = Minor
@@ -586,6 +586,7 @@ function Write-Info([string]$cc) {
     $nc = Get-Nowcast
     # kurz, damit die Zeile auch in schmalen Skins einzeilig bleibt; Tooltip sagt, was es ist
     $stand = (Get-Date).ToString($Culture.DateTimeFormat.ShortTimePattern, $Culture)
+    if ($script:AlertFail) { $stand += ' · ⚠ ' + (T 'warnings unavailable' 'Warnungen fehlen') }
     Write-Atomic ("source=$(Get-SourceName)`nstand=$stand`nwarnlevel=$lvl`nwarntext=$($wtext -replace '\s+', ' ')`nwarnurl=$wurl`nrain=$($nc[0])`nbars=$($nc[1])`nextra=$(Get-AirExtra)`nend=1`n") (Join-Path $DataDir 'info.txt')
 }
 

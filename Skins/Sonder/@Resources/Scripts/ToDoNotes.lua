@@ -18,7 +18,8 @@ function EditItemB()
 	end
 end
 
+-- leeres Feld + Enter = Notiz leeren (Escape bricht ohne Speichern ab)
 function DeleteItem()
-	SKIN:Bang('!WriteKeyValue Variables ToDoText """'..SKIN:GetVariable('ToDoText'):gsub("\n", "#*CRLF*#")..'""" "#@#Variables.inc"')
+	SKIN:Bang('!WriteKeyValue Variables ToDoText "" "#@#Variables.inc"')
 	SKIN:Bang('[!Refresh]')
 end

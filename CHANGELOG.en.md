@@ -10,6 +10,25 @@
 
 </div>
 
+## 26.12.14
+
+- Warning outages visible, notes can be cleared, Wi-Fi toggle working again, 2000 lines of leftovers removed
+
+<details>
+<summary><picture><img align="absmiddle" src="https://cdn.jsdelivr.net/gh/Hiarni/Rainmeter-Sonder@main/docs/badges/fix-en-5.svg" alt="5 bug fixes – Show list"></picture></summary>
+
+<br>
+
+| Area | What is better now |
+|:--|:--|
+| <picture><img src="https://img.shields.io/badge/System-EF4444?style=flat-square" alt="System"></picture> | Wi-Fi on/off works again: 26.12.11 had removed helper files it needs by mistake |
+| <picture><img src="https://img.shields.io/badge/Weather-3B82F6?style=flat-square" alt="Weather"></picture> | If the warning service can't be reached, the source line shows "⚠ warnings unavailable" instead of the warning band silently disappearing |
+| <picture><img src="https://img.shields.io/badge/Calendar-D946EF?style=flat-square" alt="Calendar"></picture> | A note can be cleared: an empty field plus Enter removes the text (before, the old text came back) |
+| <picture><img src="https://img.shields.io/badge/Calendar-D946EF?style=flat-square" alt="Calendar"></picture> | The button for the small streak display in the calendar settings opens it again |
+| <picture><img src="https://img.shields.io/badge/Skins-64748B?style=flat-square" alt="Skins"></picture> | Removed about 2000 lines of unused code from the original (animation library, duplicate audio list, old graph script) |
+
+</details>
+
 ## 26.12.13
 
 - Correct precipitation on snow days, radar map kept per zoom level, 1.25 MB of leftovers removed
