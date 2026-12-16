@@ -12,7 +12,7 @@ Choose your weather service · national services suggested per country · colour
 
 [Download](../../releases/latest) · [How it works](#how-it-works) · [Warning, rain, forecast](#warning-rain-and-15-days) · [Weather services](#weather-services) · [FAQ](#faq) · [Changes](CHANGELOG.en.md)
 
-<sub>Windows 10/11 · <a href="https://www.rainmeter.net">Rainmeter</a> 4.5 or newer · German and English interface · continued from <a href="https://github.com/mpurses/Sonder">Sonder v22.1.0</a> by mpurses</sub>
+<sub>Windows 10 (1903 or later, 64-bit)/11 · <a href="https://www.rainmeter.net">Rainmeter</a> 5.0 or newer · German and English interface · continued from <a href="https://github.com/mpurses/Sonder">Sonder v22.1.0</a> by mpurses</sub>
 
 </div>
 
@@ -35,7 +35,7 @@ Choose your weather service · national services suggested per country · colour
 
 ## How it works
 
-1. Install [Rainmeter](https://www.rainmeter.net) (4.5 or newer).
+1. Install [Rainmeter](https://www.rainmeter.net) (5.0 or newer).
 2. Download **`Sonder-v….rmskin`** from the [releases](../../releases/latest) and double-click it. On a first install, let it load the **Sonder Layout**. The arrangement from the title image is the layout **Sonder - Wald** (Rainmeter → Manage → Layouts, or Theme Presets in the settings).
    When updating, your settings in `Variables.inc` are kept.
 3. Click the current temperature to open the weather settings. Enter a location or turn on **Auto-Detect Location**.

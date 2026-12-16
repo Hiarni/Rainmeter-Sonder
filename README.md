@@ -12,7 +12,7 @@ Wetterdienst frei wählbar · nationale Wetterdienste je Land empfohlen · farbi
 
 [Download](../../releases/latest) · [So gehts](#so-gehts) · [Warnung, Regen, Vorhersage](#warnung-regen-und-15-tage) · [Wetterdienste](#wetterdienste) · [Häufige Fragen](#häufige-fragen) · [Änderungen](CHANGELOG.md)
 
-<sub>Windows 10/11 · <a href="https://www.rainmeter.net">Rainmeter</a> 4.5 oder neuer · Oberfläche Deutsch und Englisch · weiterentwickelt aus <a href="https://github.com/mpurses/Sonder">Sonder v22.1.0</a> von mpurses</sub>
+<sub>Windows 10 (ab 1903, 64-Bit)/11 · <a href="https://www.rainmeter.net">Rainmeter</a> 5.0 oder neuer · Oberfläche Deutsch und Englisch · weiterentwickelt aus <a href="https://github.com/mpurses/Sonder">Sonder v22.1.0</a> von mpurses</sub>
 
 </div>
 
@@ -35,7 +35,7 @@ Wetterdienst frei wählbar · nationale Wetterdienste je Land empfohlen · farbi
 
 ## So gehts
 
-1. [Rainmeter](https://www.rainmeter.net) (4.5 oder neuer) installieren.
+1. [Rainmeter](https://www.rainmeter.net) (5.0 oder neuer) installieren.
 2. Aus den [Releases](../../releases/latest) **`Sonder-v….rmskin`** laden und doppelklicken. Bei der ersten Installation das Layout **Sonder Layout** laden lassen. Die Anordnung vom Titelbild gibt es als Layout **Sonder - Wald** (Rainmeter → Verwalten → Layouts, oder in den Einstellungen unter Theme Presets).
    Bei einem Update bleiben deine Einstellungen in `Variables.inc` erhalten.
 3. Auf die aktuelle Temperatur klicken: die Wetter-Einstellungen öffnen sich. Ort eintragen oder **Standort automatisch erkennen** einschalten.

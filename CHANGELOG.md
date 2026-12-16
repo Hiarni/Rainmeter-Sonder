@@ -10,6 +10,26 @@
 
 </div>
 
+## 26.12.16
+
+- Für Rainmeter 5.0 angepasst: setzt jetzt Rainmeter 5.0 voraus (Windows 10 ab 1903 mit 64 Bit oder Windows 11), das mitgelieferte Mouse-Plugin entfällt, weil Rainmeter die Maus-Messung jetzt selbst mitbringt
+
+<details>
+<summary><picture><img align="absmiddle" src="https://cdn.jsdelivr.net/gh/Hiarni/Rainmeter-Sonder@main/docs/badges/fix-de-6.svg" alt="6 Fehlerbehebungen – Liste anzeigen"></picture></summary>
+
+<br>
+
+| Bereich | Was jetzt besser ist |
+|:--|:--|
+| <picture><img src="https://img.shields.io/badge/Visualizer-14B8A6?style=flat-square" alt="Visualizer"></picture> | Der Ruhezustand-Helfer reagiert jetzt auf jede Wiedergabe unter Windows (Spotify, Browser, andere Player) und entlädt den Visualizer auch bei Pause; vorher erkannte er nur Spotify und keine Pause |
+| <picture><img src="https://img.shields.io/badge/Visualizer-14B8A6?style=flat-square" alt="Visualizer"></picture> | Der Visualizer lädt sich beim ersten Start oder nach einem Bildschirmwechsel selbst einmal neu, statt jede Sekunde einen Skriptfehler zu melden, bis man ihn von Hand zweimal neu lädt |
+| <picture><img src="https://img.shields.io/badge/Wetter-3B82F6?style=flat-square" alt="Wetter"></picture> | Der Skin „Temp-Hourly“ passt die Schriftgröße der Wetterbeschreibung wieder an; Rainmeter 5.0 hatte die Ersetzungsregel dafür jede Sekunde als ungültig abgelehnt |
+| <picture><img src="https://img.shields.io/badge/Radar-0EA5E9?style=flat-square" alt="Radar"></picture> | Das Radar versucht beim ersten Start kein Bild mehr zu laden, bevor das erste Radarbild da ist (keine Fehlermeldungen mehr im Log) |
+| <picture><img src="https://img.shields.io/badge/Kalender-D946EF?style=flat-square" alt="Kalender"></picture> | Habit-Kalender (Monat, minimiert) und Kalender-Einstellungen melden keine fehlenden Tagesfelder mehr im Log |
+| <picture><img src="https://img.shields.io/badge/Einstellungen-64748B?style=flat-square" alt="Einstellungen"></picture> | Weltkarten-Einstellungen melden beim Öffnen kein ungültiges Datum mehr, und der minimierte Farbwähler findet seine Symbole (er suchte sie auf dem PC des Original-Autors) |
+
+</details>
+
 ## 26.12.15
 
 - Infokasten der 15-Tage-Liste bleibt bei allen Zeilen unter der Maus

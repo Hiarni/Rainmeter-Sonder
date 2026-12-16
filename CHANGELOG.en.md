@@ -10,6 +10,26 @@
 
 </div>
 
+## 26.12.16
+
+- Updated for Rainmeter 5.0: now requires Rainmeter 5.0 (64-bit Windows 10 version 1903 or later, or Windows 11); the bundled Mouse plugin is gone because Rainmeter now has its own mouse measure
+
+<details>
+<summary><picture><img align="absmiddle" src="https://cdn.jsdelivr.net/gh/Hiarni/Rainmeter-Sonder@main/docs/badges/fix-en-6.svg" alt="6 bug fixes – Show list"></picture></summary>
+
+<br>
+
+| Area | What is better now |
+|:--|:--|
+| <picture><img src="https://img.shields.io/badge/Visualizer-14B8A6?style=flat-square" alt="Visualizer"></picture> | The Sleep Helper now reacts to any playback in Windows (Spotify, browser, other players) and also unloads the Visualizer on pause; before, it only saw Spotify and missed pauses |
+| <picture><img src="https://img.shields.io/badge/Visualizer-14B8A6?style=flat-square" alt="Visualizer"></picture> | On first start or after a screen change, the Visualizer reloads itself once instead of logging a script error every second until reloaded twice by hand |
+| <picture><img src="https://img.shields.io/badge/Weather-3B82F6?style=flat-square" alt="Weather"></picture> | The “Temp-Hourly” skin sizes the weather description again; Rainmeter 5.0 rejected its substitute rule as invalid every second |
+| <picture><img src="https://img.shields.io/badge/Radar-0EA5E9?style=flat-square" alt="Radar"></picture> | The radar no longer tries to show a frame before the first one is downloaded (no more log errors on first start) |
+| <picture><img src="https://img.shields.io/badge/Calendar-D946EF?style=flat-square" alt="Calendar"></picture> | The habit calendars (month, minimized) and calendar settings no longer log missing day fields |
+| <picture><img src="https://img.shields.io/badge/Settings-64748B?style=flat-square" alt="Settings"></picture> | The world map settings no longer log an invalid date when opened, and the minimized color picker finds its icons (it looked on the original author’s PC) |
+
+</details>
+
 ## 26.12.15
 
 - Info box of the 15-day list stays below the mouse for every row
