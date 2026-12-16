@@ -10,6 +10,21 @@
 
 </div>
 
+## 26.12.15
+
+- Info box of the 15-day list stays below the mouse for every row
+
+<details>
+<summary><picture><img align="absmiddle" src="https://cdn.jsdelivr.net/gh/Hiarni/Rainmeter-Sonder@main/docs/badges/fix-en-1.svg" alt="1 bug fix – Show list"></picture></summary>
+
+<br>
+
+| Area | What is better now |
+|:--|:--|
+| <picture><img src="https://img.shields.io/badge/Weather-3B82F6?style=flat-square" alt="Weather"></picture> | The info box of the 15-day list now sits below the mouse for every row, including the lower ones; it only flips up at the screen edge |
+
+</details>
+
 ## 26.12.14
 
 - Warning outages visible, notes can be cleared, Wi-Fi toggle working again, 2000 lines of leftovers removed

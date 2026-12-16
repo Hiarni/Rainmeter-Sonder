@@ -10,6 +10,21 @@
 
 </div>
 
+## 26.12.15
+
+- Infokasten der 15-Tage-Liste bleibt bei allen Zeilen unter der Maus
+
+<details>
+<summary><picture><img align="absmiddle" src="https://cdn.jsdelivr.net/gh/Hiarni/Rainmeter-Sonder@main/docs/badges/fix-de-1.svg" alt="1 Fehlerbehebung – Liste anzeigen"></picture></summary>
+
+<br>
+
+| Bereich | Was jetzt besser ist |
+|:--|:--|
+| <picture><img src="https://img.shields.io/badge/Wetter-3B82F6?style=flat-square" alt="Wetter"></picture> | Der Infokasten der 15-Tage-Liste steht jetzt bei jeder Zeile unter der Maus, auch bei den unteren; nur am Bildschirmrand klappt er nach oben |
+
+</details>
+
 ## 26.12.14
 
 - Warnungs-Ausfall sichtbar, Notizen leerbar, WLAN-Umschalten wieder intakt, 2000 Zeilen Altlasten entfernt
