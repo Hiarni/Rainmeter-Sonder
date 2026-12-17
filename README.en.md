@@ -8,7 +8,7 @@
 
 **Clean desktop skins for time, weather, calendar, system and world map, brought up to date.**
 
-Choose your weather service · national services suggested per country · coloured weather warnings · "rain from 14:45" · up to 15-day forecast · rain radar on the world map · no API key needed · no tracking
+Choose your weather service · national services suggested per country · coloured weather warnings · "rain from 14:45" · up to 15-day forecast · 24-hour curve with info box · rain radar on the world map · no API key needed · no tracking
 
 [Download](../../releases/latest) · [How it works](#how-it-works) · [Warning, rain, forecast](#warning-rain-and-15-days) · [Weather services](#weather-services) · [FAQ](#faq) · [Changes](CHANGELOG.en.md)
 
@@ -48,15 +48,13 @@ Below the forecast there is an info line:
 - **Warning band** in the colour of the warning level (yellow, orange, red, purple). Click it to open the weather service's warning page.
 - **Rain in the next 2 hours**, e.g. "Light rain from 14:45", with a small bar per quarter hour. Only shown when something is coming.
 - **UV and pollen**: UV index from 3 and pollen from moderate levels (alder, birch, grass, mugwort, ragweed, olive; Europe). Otherwise the line stays hidden.
-- **Data source and time**, small below.
+- **Data source and time**, small below. If the warning service cannot be reached, it shows "⚠ warnings unavailable", so an outage never looks like "no warning".
 
 In the weather settings you can turn each part off and choose the alignment (left, centre, right).
 
 In the **EXTD**, **EXTD2** and **EXTD3** variants, **+ 10 days** below the row opens a list up to day 15 with temperature bars, like phone weather apps. Sonder remembers whether it is open. MET Norway gives about 9 days.
 
-Next to it, **24 h** opens the next 24 hours as a temperature curve with precipitation bars and icons every 3 hours (Weather.com gives 12 hours). Move the mouse over it and a band follows you from hour to hour, while a box next to it instantly shows the weather, temperature and feels-like, precipitation with chance, wind and gusts, humidity, cloud cover and UV for that hour. The current weather, the days, the warning and the rain preview show the same box when you move the mouse over them. Set its text size (80–150 %), transparency (0–80 %) and background color in the weather settings, as well as how often the weather is fetched (5, 10, 15 or 30 minutes, always on the clock plus one minute).
-
-Hover over the current weather or a day and a tooltip shows the details: feels-like temperature, wind and gusts, humidity, dew point, pressure, visibility, UV, sun times, and per day also the night weather, precipitation with chance and snow.
+Next to it, **24 h** opens the next 24 hours as a temperature curve with precipitation bars and icons every 3 hours (Weather.com gives 12 hours). Move the mouse over it and a band follows you from hour to hour, while a box next to it instantly shows the weather, temperature and feels-like, precipitation with chance, wind and gusts, humidity, cloud cover and UV for that hour. The current weather, the days, the 15-day list, the warning and the rain preview show the same box when you move the mouse over them: for the current weather also dew point, pressure, visibility and sun times, per day also the night weather, precipitation with chance and snow, and for a warning its full text. Set its text size (80–150 %), transparency (0–80 %) and background color in the weather settings, as well as how often the weather is fetched (5, 10, 15 or 30 minutes, always on the clock plus one minute).
 
 ## Local radar
 
@@ -87,15 +85,15 @@ The **Radar** skin animates the rain radar of the last 2 hours around your locat
 The national models come through [Open-Meteo](https://open-meteo.com). If a location lies outside a model's area, Sonder falls back to the best model for that location.
 Official severe weather warnings are available for Austria (GeoSphere), Germany (DWD via Bright Sky) and the US (NWS).
 
-`@Resources\Weather\SonderWeather.ps1` (PowerShell, every 10 minutes) fetches the weather and stores it in `@Resources\Weather\Data`. If a service fails, the last data stays; the reason is in `Data\last-error.txt`.
+`@Resources\Weather\SonderWeather.ps1` (PowerShell, every 5 to 30 minutes as set) fetches the weather and stores it in `@Resources\Weather\Data`. If a service fails, the last data stays; the reason is in `Data\last-error.txt`.
 
 ## More skins
 
 - **Time and date**: 12/24 h, horizontal or vertical, handwritten and large variants, world time.
-- **Calendar** and **habit calendar** with streak counter.
+- **Calendar** and **habit calendar** with a streak counter that carries on past New Year, and a notes field.
 - **Local radar** for your area.
 - **World map** with rain radar (RainViewer), day/night shadow, ISS position and crew, rocket launches and world clock.
-- **System** (CPU, RAM, GPU, temperatures, clocks, fans and VRAM via the free [LibreHardwareMonitor](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor)), **network**, **recycle bin**, **visualizer**.
+- **System** (CPU, RAM, GPU, temperatures, clocks, fans and VRAM via the free [LibreHardwareMonitor](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor)), **network**, **recycle bin**, **visualizer** (the sleep helper loads it only while Windows reports media playing, from any player).
 
 ## FAQ
 
@@ -104,6 +102,9 @@ Under Main settings → Windows, set it between 70 and 100 % with − and +.
 
 **How do I get CPU and GPU temperatures into the System skin?**
 Install the free [LibreHardwareMonitor](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor/releases/latest) (it ships the PawnIO driver), run it as administrator and turn on the web server under Options → Remote Web Server (port 8085). Then click “Detect sensors” under Advanced system → LibreHardwareMonitor. HWiNFO is no longer needed.
+
+**I still have Rainmeter 4.5.**
+From 26.12.16, Sonder needs Rainmeter 5.0 (free update at [rainmeter.net](https://www.rainmeter.net)). Rainmeter 5.0 runs only on 64-bit Windows 10 version 1903 or later, or Windows 11.
 
 **Do I need an API key?**
 No. Only Weather.com needs your own key; the service list asks for it.

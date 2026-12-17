@@ -8,7 +8,7 @@
 
 **Schlichte Desktop-Skins für Uhrzeit, Wetter, Kalender, System und Weltkarte, auf aktuellen Stand gebracht.**
 
-Wetterdienst frei wählbar · nationale Wetterdienste je Land empfohlen · farbige Unwetterwarnungen · „Regen ab 14:45“ · bis 15 Tage Vorhersage · Regenradar auf der Weltkarte · kein API-Schlüssel nötig · ohne Tracking
+Wetterdienst frei wählbar · nationale Wetterdienste je Land empfohlen · farbige Unwetterwarnungen · „Regen ab 14:45“ · bis 15 Tage Vorhersage · 24-Stunden-Kurve mit Infokasten · Regenradar auf der Weltkarte · kein API-Schlüssel nötig · ohne Tracking
 
 [Download](../../releases/latest) · [So gehts](#so-gehts) · [Warnung, Regen, Vorhersage](#warnung-regen-und-15-tage) · [Wetterdienste](#wetterdienste) · [Häufige Fragen](#häufige-fragen) · [Änderungen](CHANGELOG.md)
 
@@ -48,15 +48,13 @@ Unter der Vorhersage steht eine Infozeile:
 - **Warnband** in der Farbe der Warnstufe (Gelb, Orange, Rot, Violett). Ein Klick öffnet die Warnseite des Wetterdienstes.
 - **Regen in den nächsten 2 Stunden**, etwa „Leichter Regen ab 14:45“, mit einem kleinen Balken je Viertelstunde. Erscheint nur, wenn etwas kommt.
 - **UV und Pollen**: UV-Index ab 3 und Pollen ab mäßiger Belastung (Erle, Birke, Gräser, Beifuß, Ambrosia, Olive; Europa). Sonst bleibt die Zeile weg.
-- **Datenquelle und Stand**, klein darunter.
+- **Datenquelle und Stand**, klein darunter. Ist der Warndienst nicht erreichbar, steht dort „⚠ Warnungen fehlen“, damit ein Ausfall nicht wie „keine Warnung“ aussieht.
 
 In den Wetter-Einstellungen lässt sich jedes Teil abschalten und die Ausrichtung (links, mittig, rechts) wählen.
 
 In den Varianten **EXTD**, **EXTD2** und **EXTD3** klappt **+ 10 Tage** unter der Reihe eine Liste bis Tag 15 auf, mit Temperatur-Balken wie in Handy-Wetter-Apps. Sonder merkt sich, ob sie offen ist. MET Norway liefert etwa 9 Tage.
 
-Daneben öffnet **24 Std.** die nächsten 24 Stunden als Temperaturkurve mit Niederschlags-Balken und Symbolen alle 3 Stunden (Weather.com liefert 12 Stunden). Fährst du mit der Maus darüber, springt ein Band von Stunde zu Stunde mit, und ein Kasten daneben zeigt sofort Wetter, Temperatur und gefühlte Temperatur, Niederschlag mit Wahrscheinlichkeit, Wind und Böen, Luftfeuchte, Bewölkung und UV dieser Stunde. Denselben Kasten zeigen auch das aktuelle Wetter, die Tage, die Warnung und die Regen-Vorschau, wenn du mit der Maus darüberfährst. Schriftgröße (80–150 %), Transparenz (0–80 %) und Hintergrundfarbe des Kastens stellst du in den Wetter-Einstellungen ein, ebenso wie oft das Wetter neu geholt wird (5, 10, 15 oder 30 Minuten, immer zur vollen Uhrzeit plus eine Minute).
-
-Fährst du mit der Maus über das aktuelle Wetter oder einen Tag, zeigt ein Tooltip die Einzelheiten: gefühlte Temperatur, Wind und Böen, Luftfeuchte, Taupunkt, Luftdruck, Sicht, UV, Sonnenzeiten, je Tag auch Nachtwetter, Niederschlag mit Wahrscheinlichkeit und Schnee.
+Daneben öffnet **24 Std.** die nächsten 24 Stunden als Temperaturkurve mit Niederschlags-Balken und Symbolen alle 3 Stunden (Weather.com liefert 12 Stunden). Fährst du mit der Maus darüber, springt ein Band von Stunde zu Stunde mit, und ein Kasten daneben zeigt sofort Wetter, Temperatur und gefühlte Temperatur, Niederschlag mit Wahrscheinlichkeit, Wind und Böen, Luftfeuchte, Bewölkung und UV dieser Stunde. Denselben Kasten zeigen auch das aktuelle Wetter, die Tage, die 15-Tage-Liste, die Warnung und die Regen-Vorschau, wenn du mit der Maus darüberfährst: beim aktuellen Wetter zusätzlich Taupunkt, Luftdruck, Sicht und Sonnenzeiten, je Tag auch Nachtwetter, Niederschlag mit Wahrscheinlichkeit und Schnee, bei der Warnung den vollen Warntext. Schriftgröße (80–150 %), Transparenz (0–80 %) und Hintergrundfarbe des Kastens stellst du in den Wetter-Einstellungen ein, ebenso wie oft das Wetter neu geholt wird (5, 10, 15 oder 30 Minuten, immer zur vollen Uhrzeit plus eine Minute).
 
 ## Radar vor Ort
 
@@ -87,15 +85,15 @@ Der Skin **Radar** zeigt das Regenradar der letzten 2 Stunden rund um deinen Ort
 Die nationalen Modelle kommen über [Open-Meteo](https://open-meteo.com). Liegt ein Ort außerhalb des Gebiets eines Modells, nimmt Sonder automatisch das beste Modell für den Ort.
 Amtliche Unwetterwarnungen gibt es für Österreich (GeoSphere), Deutschland (DWD über Bright Sky) und die USA (NWS).
 
-Das Wetter holt `@Resources\Weather\SonderWeather.ps1` (PowerShell, alle 10 Minuten) und legt es in `@Resources\Weather\Data` ab. Fällt ein Dienst aus, bleiben die letzten Daten stehen; der Grund steht in `Data\last-error.txt`.
+Das Wetter holt `@Resources\Weather\SonderWeather.ps1` (PowerShell, je nach Einstellung alle 5 bis 30 Minuten) und legt es in `@Resources\Weather\Data` ab. Fällt ein Dienst aus, bleiben die letzten Daten stehen; der Grund steht in `Data\last-error.txt`.
 
 ## Weitere Skins
 
 - **Uhrzeit und Datum**: 12/24 h, waagrecht oder senkrecht, Handschrift- und Groß-Varianten, Weltzeit.
-- **Kalender** und **Gewohnheits-Kalender** mit Serienzähler.
+- **Kalender** und **Gewohnheits-Kalender** mit Serienzähler, der über Neujahr weiterzählt, und Notizfeld.
 - **Radar vor Ort** für deine Umgebung.
 - **Weltkarte** mit Regenradar (RainViewer), Tag-Nacht-Schatten, ISS-Position und Besatzung, Raketenstarts und Weltuhr.
-- **System** (CPU, RAM, GPU, Temperaturen, Takt, Lüfter und VRAM über das freie [LibreHardwareMonitor](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor)), **Netzwerk**, **Papierkorb**, **Visualizer**.
+- **System** (CPU, RAM, GPU, Temperaturen, Takt, Lüfter und VRAM über das freie [LibreHardwareMonitor](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor)), **Netzwerk**, **Papierkorb**, **Visualizer** (der Ruhezustand-Helfer lädt ihn nur, solange Windows eine Wiedergabe meldet, egal aus welchem Player).
 
 ## Häufige Fragen
 
@@ -104,6 +102,9 @@ Unter Allgemein → Fenster stellst du sie mit − und + zwischen 70 und 100 % e
 
 **Wie bekomme ich CPU- und GPU-Temperaturen in den System-Skin?**
 Installiere das kostenlose [LibreHardwareMonitor](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor/releases/latest) (bringt den Treiber PawnIO mit), starte es als Administrator und schalte unter Optionen → Remote Web Server den Webserver ein (Port 8085). Danach unter System erweitert → LibreHardwareMonitor auf „Sensoren erkennen“ klicken. HWiNFO wird nicht mehr gebraucht.
+
+**Ich habe noch Rainmeter 4.5.**
+Sonder braucht ab 26.12.16 Rainmeter 5.0 (kostenloses Update auf [rainmeter.net](https://www.rainmeter.net)). Rainmeter 5.0 läuft nur auf 64-Bit-Windows 10 ab Version 1903 oder Windows 11.
 
 **Brauche ich einen API-Schlüssel?**
 Nein. Nur für Weather.com ist ein eigener Schlüssel nötig; die Auswahl fragt dann danach.
