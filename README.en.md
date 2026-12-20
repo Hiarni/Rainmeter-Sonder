@@ -10,7 +10,12 @@
 
 Choose your weather service · coloured weather warnings · "rain from 14:45" · 15 days and 24 hours · rain radar · no API key · no tracking
 
-[Download](../../releases/latest) · [Quick start](#quick-start) · [Features](#features) · [Servers](#which-servers-sonder-talks-to) · [License](#license) · [Changes](CHANGELOG.en.md)
+![Version](https://img.shields.io/github/v/release/Hiarni/Rainmeter-Sonder?label=Version&color=5b6cff)
+![Windows](https://img.shields.io/badge/Windows-10%2F11-0078d4?logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAyNCAyNCcgZmlsbD0nd2hpdGUnPjxwYXRoIGQ9J00zIDNoMThhMSAxIDAgMCAxIDEgMXYxMmExIDEgMCAwIDEtMSAxaC03djJoM3YySDd2LTJoM3YtMkgzYTEgMSAwIDAgMS0xLTFWNGExIDEgMCAwIDEgMS0xem0xIDJ2MTBoMTZWNXonLz48L3N2Zz4%3D&logoColor=white)
+![Rainmeter](https://img.shields.io/badge/Rainmeter-5.0%2B-1a8fe3?logo=rainmeter&logoColor=white)
+![License](https://img.shields.io/badge/License-CC_BY--NC--SA_3.0-f5a623)
+
+[**Download**](../../releases/latest) · [**All versions**](../../releases) · [**Changelog**](CHANGELOG.en.md)
 
 <sub>Windows 10 (1903 or later, 64-bit)/11 · <a href="https://www.rainmeter.net">Rainmeter</a> 5.0 or newer · German and English interface · continued from <a href="https://github.com/mpurses/Sonder">Sonder v22.1.0</a> by mpurses</sub>
 

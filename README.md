@@ -10,7 +10,12 @@
 
 Wetterdienst frei wählbar · farbige Unwetterwarnungen · „Regen ab 14:45“ · 15 Tage und 24 Stunden · Regenradar · kein API-Schlüssel · ohne Tracking
 
-[Download](../../releases/latest) · [Schnellstart](#schnellstart) · [Funktionen](#funktionen) · [Server](#mit-welchen-servern-sonder-spricht) · [Lizenz](#lizenz) · [Änderungen](CHANGELOG.md)
+![Version](https://img.shields.io/github/v/release/Hiarni/Rainmeter-Sonder?label=Version&color=5b6cff)
+![Windows](https://img.shields.io/badge/Windows-10%2F11-0078d4?logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAyNCAyNCcgZmlsbD0nd2hpdGUnPjxwYXRoIGQ9J00zIDNoMThhMSAxIDAgMCAxIDEgMXYxMmExIDEgMCAwIDEtMSAxaC03djJoM3YySDd2LTJoM3YtMkgzYTEgMSAwIDAgMS0xLTFWNGExIDEgMCAwIDEgMS0xem0xIDJ2MTBoMTZWNXonLz48L3N2Zz4%3D&logoColor=white)
+![Rainmeter](https://img.shields.io/badge/Rainmeter-5.0%2B-1a8fe3?logo=rainmeter&logoColor=white)
+![Lizenz](https://img.shields.io/badge/Lizenz-CC_BY--NC--SA_3.0-f5a623)
+
+[**Herunterladen**](../../releases/latest) · [**Alle Versionen**](../../releases) · [**Änderungen**](CHANGELOG.md)
 
 <sub>Windows 10 (ab 1903, 64-Bit)/11 · <a href="https://www.rainmeter.net">Rainmeter</a> 5.0 oder neuer · Oberfläche Deutsch und Englisch · weiterentwickelt aus <a href="https://github.com/mpurses/Sonder">Sonder v22.1.0</a> von mpurses</sub>
 
