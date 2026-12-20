@@ -1,10 +1,5 @@
-; ----------------------------------------------------------------------------------------------------
-; COLORPICKERPLUS ICONS
 ; These are shape meters converted from FontAwesome SVG files, using the VectorConverter skin.
 ; https://forum.rainmeter.net/viewtopic.php?f=27&t=25334
-
-; ------------------------------
-; HEADER ICONS
 
 [StyleIcon_Ellipsis]
 Shape=Rectangle 0,0,[#CURRENTSECTION#:W],[#CURRENTSECTION#:H] | StrokeWidth 0 | Fill Color #colorBg#
@@ -39,9 +34,6 @@ Shape3=Path Path2 | StrokeWidth 0
 Shape4=Combine Shape2 | XOR Shape3 | Scale 0.0243056,0.0243056,0,0 | Offset 0.75,0
 Path1=464, 32 | LineTo 48, 32 | CurveTo 0, 80, 21.5, 32, 0, 53.5 | LineTo 0, 432 | CurveTo 48, 480, 0, 458.5, 21.5, 480 | LineTo 464, 480 | CurveTo 512, 432, 490.5, 480, 512, 458.5 | LineTo 512, 80 | CurveTo 464, 32, 512, 53.5, 490.5, 32 | ClosePath 1
 Path2=380.4, 322.5 | CurveTo 380.4, 339.9, 385.2, 327.3, 385.2, 335.1 | LineTo 339.9, 380.4 | CurveTo 322.5, 380.4, 335.1, 385.2, 327.3, 385.2 | LineTo 256, 313.3 | LineTo 189.5, 380.4 | CurveTo 172.1, 380.4, 184.7, 385.2, 176.9, 385.2 | LineTo 131.6, 339.9 | CurveTo 131.6, 322.5, 126.8, 335.1, 126.8, 327.3 | LineTo 198.7, 256 | LineTo 131.6, 189.5 | CurveTo 131.6, 172.1, 126.8, 184.7, 126.8, 176.9 | LineTo 172.1, 131.6 | CurveTo 189.5, 131.6, 176.9, 126.8, 184.7, 126.8 | LineTo 256, 198.7 | LineTo 322.5, 131.6 | CurveTo 339.9, 131.6, 327.3, 126.8, 335.1, 126.8 | LineTo 380.4, 172.1 | CurveTo 380.4, 189.5, 385.2, 176.9, 385.2, 184.7 | LineTo 313.3, 256 | LineTo 380.4, 322.5 | ClosePath 1
-
-; ------------------------------
-; TOOLBAR ICONS
 
 [StyleIcon_Copy]
 Shape=Rectangle 0,0,[#CURRENTSECTION#:W],[#CURRENTSECTION#:H] | StrokeWidth 0 | Fill Color #colorBg#
@@ -89,9 +81,6 @@ Shape5=Combine Shape2 | XOR Shape3 | XOR Shape4 | Scale 0.03125,0.03125,0,0 | Of
 Path1=433.941, 129.941 | LineTo 350.059, 46.059 | ArcTo 316.118, 32, 48, 48, 0, 1, 0 | LineTo 48, 32 | CurveTo 0, 80, 21.49, 32, 0, 53.49 | LineTo 0, 432 | CurveTo 48, 480, 0, 458.51, 21.49, 480 | LineTo 400, 480 | CurveTo 448, 432, 426.51, 480, 448, 458.51 | LineTo 448, 163.882 | ArcTo 433.941, 129.941, 48, 48, 0, 1, 0 | ClosePath 1
 Path2=224, 416 | CurveTo 160, 352, 188.654, 416, 160, 387.346 | CurveTo 224, 288, 160, 316.654, 188.654, 288 | CurveTo 288, 352, 259.346, 288, 288, 316.654 | CurveTo 224, 416, 288, 387.346, 259.346, 416 | ClosePath 1
 Path3=320, 111.48 | LineTo 320, 212 | CurveTo 308, 224, 320, 218.627, 314.627, 224 | LineTo 76, 224 | CurveTo 64, 212, 69.373, 224, 64, 218.627 | LineTo 64, 108 | CurveTo 76, 96, 64, 101.373, 69.373, 96 | LineTo 304.52, 96 | CurveTo 313.005, 99.515, 307.703, 96, 310.755, 97.264 | LineTo 316.485, 102.995 | ArcTo 320, 111.48, 11.996, 11.996, 0, 0, 0 | ClosePath 1
-
-; ------------------------------
-; OTHER ICONS
 
 [StyleIcon_Cursor]
 Meter=Shape

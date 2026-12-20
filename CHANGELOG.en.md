@@ -12,7 +12,7 @@
 
 ## 26.12.16
 
-- Updated for Rainmeter 5.0: now requires Rainmeter 5.0 (64-bit Windows 10 version 1903 or later, or Windows 11); the bundled Mouse plugin is gone because Rainmeter now has its own mouse measure
+- Updated for Rainmeter 5.0 (now needs 64-bit Windows 10 1903 or later, or Windows 11)
 
 <details>
 <summary><picture><img align="absmiddle" src="https://cdn.jsdelivr.net/gh/Hiarni/Rainmeter-Sonder@main/docs/badges/fix-en-6.svg" alt="6 bug fixes – Show list"></picture></summary>
@@ -32,7 +32,7 @@
 
 ## 26.12.15
 
-- Info box of the 15-day list stays below the mouse for every row
+- Info box of the 15-day list stays below the mouse on every row
 
 <details>
 <summary><picture><img align="absmiddle" src="https://cdn.jsdelivr.net/gh/Hiarni/Rainmeter-Sonder@main/docs/badges/fix-en-1.svg" alt="1 bug fix – Show list"></picture></summary>
@@ -47,7 +47,7 @@
 
 ## 26.12.14
 
-- Warning outages visible, notes can be cleared, Wi-Fi toggle working again, 2000 lines of leftovers removed
+- Warning service outages shown, notes can be cleared, Wi-Fi toggle fixed
 
 <details>
 <summary><picture><img align="absmiddle" src="https://cdn.jsdelivr.net/gh/Hiarni/Rainmeter-Sonder@main/docs/badges/fix-en-5.svg" alt="5 bug fixes – Show list"></picture></summary>
@@ -66,7 +66,7 @@
 
 ## 26.12.13
 
-- Correct precipitation on snow days, radar map kept per zoom level, 1.25 MB of leftovers removed
+- Correct precipitation on snow days, radar map kept per zoom level
 
 <details>
 <summary><picture><img align="absmiddle" src="https://cdn.jsdelivr.net/gh/Hiarni/Rainmeter-Sonder@main/docs/badges/fix-en-3.svg" alt="3 bug fixes – Show list"></picture></summary>
@@ -83,7 +83,7 @@
 
 ## 26.12.12
 
-- Weather update interval can be set (5, 10, 15 or 30 min, default 10): fetching runs on the clock plus one minute, so the services’ new data is already there
+- Weather fetch interval: every 5, 10, 15 or 30 minutes
 
 <details>
 <summary><picture><img align="absmiddle" src="https://cdn.jsdelivr.net/gh/Hiarni/Rainmeter-Sonder@main/docs/badges/fix-en-1.svg" alt="1 bug fix – Show list"></picture></summary>
@@ -98,8 +98,8 @@
 
 ## 26.12.11
 
-- Info boxes: transparency and background color can now be set (weather settings), next to the text size
-- Color picker eyedropper fixed, habit streak across New Year, sturdier update check
+- Info box with adjustable transparency and colour
+- Eyedropper fixed, habit streak carries on past New Year
 
 <details>
 <summary><picture><img align="absmiddle" src="https://cdn.jsdelivr.net/gh/Hiarni/Rainmeter-Sonder@main/docs/badges/fix-en-5.svg" alt="5 bug fixes – Show list"></picture></summary>
@@ -118,7 +118,7 @@
 
 ## 26.12.10
 
-- Temperatures, fans and clock run entirely via LibreHardwareMonitor, CoreTemp and SpeedFan removed
+- Temperatures, fans and clocks only via LibreHardwareMonitor
 
 <details>
 <summary><picture><img align="absmiddle" src="https://cdn.jsdelivr.net/gh/Hiarni/Rainmeter-Sonder@main/docs/badges/fix-en-7.svg" alt="7 bug fixes – Show list"></picture></summary>
@@ -139,7 +139,7 @@
 
 ## 26.12.9
 
-- The divider in the info box is in place right away
+- Info box divider in place right away
 
 <details>
 <summary><picture><img align="absmiddle" src="https://cdn.jsdelivr.net/gh/Hiarni/Rainmeter-Sonder@main/docs/badges/fix-en-1.svg" alt="1 bug fix – Show list"></picture></summary>
@@ -154,7 +154,7 @@
 
 ## 26.12.8
 
-- Text size of the weather info boxes is adjustable (weather settings, 80–150 %), the box grows in width and height with it
+- Info box text size adjustable (80–150 %)
 
 <details>
 <summary><picture><img align="absmiddle" src="https://cdn.jsdelivr.net/gh/Hiarni/Rainmeter-Sonder@main/docs/badges/fix-en-4.svg" alt="4 bug fixes – Show list"></picture></summary>
@@ -172,7 +172,7 @@
 
 ## 26.12.7
 
-- Fix for 26.12.6: the new weather info boxes now also work after installing from the package
+- Info box also works when installed from the package
 
 <details>
 <summary><picture><img align="absmiddle" src="https://cdn.jsdelivr.net/gh/Hiarni/Rainmeter-Sonder@main/docs/badges/fix-en-3.svg" alt="3 bug fixes – Show list"></picture></summary>
@@ -189,8 +189,8 @@
 
 ## 26.12.6
 
-- All weather info boxes share one style: current weather, 5-day row, day list, 24 hours, warning, rain preview, source and moon show a dark box with coloured labels (temperature, precipitation, wind, UV, sun) and an accent line, in the warning colour for warnings, instead of the Windows tooltip
-- The box appears instantly and follows the mouse without delay
+- One shared info box with colours for all weather displays
+- Box appears instantly and follows the mouse
 
 <details>
 <summary><picture><img align="absmiddle" src="https://cdn.jsdelivr.net/gh/Hiarni/Rainmeter-Sonder@main/docs/badges/fix-en-5.svg" alt="5 bug fixes – Show list"></picture></summary>
@@ -209,8 +209,8 @@
 
 ## 26.12.5
 
-- 24 hours: move the mouse over it and a band follows you from hour to hour, while a box next to it instantly shows every value of that hour (weather, temperature and feels-like, precipitation with chance, wind and gusts, humidity, cloud cover, UV)
-- Day list and 24 hours are bigger: larger text, icons and rows, a taller temperature curve and rain bars
+- 24 hours with an info box per hour on hover
+- Bigger day list and 24 hours
 
 <details>
 <summary><picture><img align="absmiddle" src="https://cdn.jsdelivr.net/gh/Hiarni/Rainmeter-Sonder@main/docs/badges/fix-en-3.svg" alt="3 bug fixes – Show list"></picture></summary>
@@ -227,7 +227,7 @@
 
 ## 26.12.4
 
-- Weather and advanced system no longer write errors to the Rainmeter log: neither before the first weather update nor when LibreHardwareMonitor is not running
+- No more errors in the Rainmeter log (weather, advanced system)
 
 <details>
 <summary><picture><img align="absmiddle" src="https://cdn.jsdelivr.net/gh/Hiarni/Rainmeter-Sonder@main/docs/badges/fix-en-4.svg" alt="4 bug fixes – Show list"></picture></summary>
@@ -245,8 +245,8 @@
 
 ## 26.12.3
 
-- Settings fit at 100 % font size too: info icons, input fields and hints stay inside their cards, cards and windows grow with their content
-- Weather: day name and date are cleanly spaced at every size, the rain preview wraps in narrow skins instead of being cut off
+- Settings fit at 100 % font size
+- Weather: clean spacing at every size
 
 <details>
 <summary><picture><img align="absmiddle" src="https://cdn.jsdelivr.net/gh/Hiarni/Rainmeter-Sonder@main/docs/badges/fix-en-7.svg" alt="7 bug fixes – Show list"></picture></summary>
@@ -267,12 +267,9 @@
 
 ## 26.12.2
 
-- Detailed weather tooltips: current conditions with feels-like, wind and gusts, humidity, dew point, pressure, visibility, UV and sun times; per day the day and night weather, precipitation with chance, snow, wind, UV and sun, also for days 6 to 15 in the list
-- **LibreHardwareMonitor instead of HWiNFO:** temperatures, clocks, fans and VRAM come from the free LibreHardwareMonitor (with PawnIO); Sonder detects the sensors itself, the HWiNFO plugin is removed
-- Settings font size is adjustable (70–100 %, default 90 %) under Main settings → Windows; all values, cards and spacing grow with it
-- Settings tidied up: tab labels centred and tabs of equal width, headings, cards and rows with room to the edge, values centred in their fields, cards as tall as their content
-- Weather: icon and temperature are centred as a group under the arc, content and info line centred above each other; System skin with more line spacing
-- The update notice shows the release notes of this repo in your language; donate and DeviantArt links replaced by a link to the project on GitHub
+- LibreHardwareMonitor instead of HWiNFO
+- Detailed weather info on hover
+- Settings tidied up, font size adjustable (70–100 %)
 
 <details>
 <summary><picture><img align="absmiddle" src="https://cdn.jsdelivr.net/gh/Hiarni/Rainmeter-Sonder@main/docs/badges/fix-en-25.svg" alt="25 bug fixes – Show list"></picture></summary>
@@ -311,13 +308,10 @@
 
 ## 26.12.1
 
-- Settings fully translatable: more than 500 formerly hard-coded English labels now come from the language file (complete in German and English)
-- New **Local radar** skin: rain radar of the last 2 hours around your location, scroll to zoom, double-click opens the live map
-- **24 h** below the forecast: temperature curve with precipitation bars and icons for the next 24 hours
-- UV index and pollen in the info line, only when it matters (UV from 3, pollen from moderate, Europe), can be turned off
-- New layout **Sonder - Wald** with the arrangement from the title image, also in Theme Presets
-- Narrow skins and the settings are tidied up: nothing is cut off or covered any more
-- New look for the project page: a whole Sonder desktop as header, plus weather, 15-day list, settings and world map
+- New **Local radar** skin
+- **24 h** below the forecast, UV and pollen in the info line
+- Settings fully translated
+- New layout **Sonder - Wald**
 
 <details>
 <summary><picture><img align="absmiddle" src="https://cdn.jsdelivr.net/gh/Hiarni/Rainmeter-Sonder@main/docs/badges/fix-en-19.svg" alt="19 bug fixes – Show list"></picture></summary>
@@ -350,14 +344,10 @@
 
 ## 26.12.0
 
-- Choose your weather service: Open-Meteo automatic, 14 national weather services (GeoSphere, DWD, MeteoSchweiz, Météo-France …), MET Norway or Weather.com with your own key
-- The weather settings suggest the right service for your location's country; one click uses it
-- Official severe weather warnings for Austria, Germany and the US
-- Works without an API key; weather texts in German or English
-- Info line below the weather: coloured warning band (click opens the warning page), "rain from 14:45" with bars for the next 2 hours, data source and time; each part can be turned off, aligned left, centre or right
-- Forecast up to 15 days: "+ 10 days" opens a list with temperature bars (EXTD, EXTD2, EXTD3)
-- Free fonts instead of commercial ones: 30 fonts without redistribution rights replaced by similar free fonts, licenses in `Fonts/FONTS.md`
-- Day texts ("Today: …") and tooltips show weather, high/low and precipitation again
+- Choose your weather service, suggested per country, no API key
+- Official warnings (AT, DE, US) and "rain from 14:45"
+- Forecast up to 15 days
+- Free fonts instead of commercial ones
 
 <details>
 <summary><picture><img align="absmiddle" src="docs/badges/fix-en-10.svg" alt="10 bug fixes – Show list"></picture></summary>

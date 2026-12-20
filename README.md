@@ -8,9 +8,9 @@
 
 **Schlichte Desktop-Skins für Uhrzeit, Wetter, Kalender, System und Weltkarte, auf aktuellen Stand gebracht.**
 
-Wetterdienst frei wählbar · nationale Wetterdienste je Land empfohlen · farbige Unwetterwarnungen · „Regen ab 14:45“ · bis 15 Tage Vorhersage · 24-Stunden-Kurve mit Infokasten · Regenradar auf der Weltkarte · kein API-Schlüssel nötig · ohne Tracking
+Wetterdienst frei wählbar · farbige Unwetterwarnungen · „Regen ab 14:45“ · 15 Tage und 24 Stunden · Regenradar · kein API-Schlüssel · ohne Tracking
 
-[Download](../../releases/latest) · [So gehts](#so-gehts) · [Warnung, Regen, Vorhersage](#warnung-regen-und-15-tage) · [Wetterdienste](#wetterdienste) · [Häufige Fragen](#häufige-fragen) · [Änderungen](CHANGELOG.md)
+[Download](../../releases/latest) · [Schnellstart](#schnellstart) · [Funktionen](#funktionen) · [Server](#mit-welchen-servern-sonder-spricht) · [Lizenz](#lizenz) · [Änderungen](CHANGELOG.md)
 
 <sub>Windows 10 (ab 1903, 64-Bit)/11 · <a href="https://www.rainmeter.net">Rainmeter</a> 5.0 oder neuer · Oberfläche Deutsch und Englisch · weiterentwickelt aus <a href="https://github.com/mpurses/Sonder">Sonder v22.1.0</a> von mpurses</sub>
 
@@ -33,99 +33,57 @@ Wetterdienst frei wählbar · nationale Wetterdienste je Land empfohlen · farbi
 </tr>
 </table>
 
-## So gehts
+## Schnellstart
 
-1. [Rainmeter](https://www.rainmeter.net) (5.0 oder neuer) installieren.
-2. Aus den [Releases](../../releases/latest) **`Sonder-v….rmskin`** laden und doppelklicken. Bei der ersten Installation das Layout **Sonder Layout** laden lassen. Die Anordnung vom Titelbild gibt es als Layout **Sonder - Wald** (Rainmeter → Verwalten → Layouts, oder in den Einstellungen unter Theme Presets).
-   Bei einem Update bleiben deine Einstellungen in `Variables.inc` erhalten.
-3. Auf die aktuelle Temperatur klicken: die Wetter-Einstellungen öffnen sich. Ort eintragen oder **Standort automatisch erkennen** einschalten.
-4. Neben „Sprache/Einheiten“ steht **Daten: …**. Ein Klick öffnet die Liste der Wetterdienste; darunter steht, welcher Dienst für dein Land empfohlen ist (Klick übernimmt ihn).
+1. [Rainmeter](https://www.rainmeter.net) 5.0 oder neuer installieren.
+2. **`Sonder-v….rmskin`** aus den [Releases](../../releases/latest) doppelklicken und das Layout **Sonder Layout** laden (das Titelbild ist **Sonder - Wald**). Bei Updates bleiben deine Einstellungen erhalten.
+3. Auf die Temperatur klicken: Ort eintragen oder erkennen lassen, unter **Daten: …** den Wetterdienst wählen. Der für dein Land empfohlene steht ganz oben.
 
-## Warnung, Regen, 24 Stunden und 15 Tage
+## Funktionen
 
-Unter der Vorhersage steht eine Infozeile:
+| Bereich | Was Sonder kann |
+|:--|:--|
+| **Wetter** | 17 Dienste und nationale Modelle zur Wahl, bis 15 Tage aufklappbar, 24-Stunden-Kurve, Infokasten mit allen Werten beim Überfahren |
+| **Warnungen** | amtliche Warnungen in der Farbe der Stufe, „Regen ab 14:45“ für die nächsten 2 Stunden, UV und Pollen |
+| **Radar** | Regenradar der letzten 2 Stunden rund um deinen Ort, Weltkarte mit Radar, Tag-Nacht-Schatten und ISS |
+| **Uhr und Kalender** | 12/24 h, Weltzeit, Kalender, Gewohnheits-Kalender mit Serienzähler und Notiz |
+| **System** | CPU, RAM, GPU, Temperaturen und Lüfter über [LibreHardwareMonitor](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor), Netzwerk, Papierkorb, Visualizer |
+| **Anpassen** | Größe, Farben, Schriften, Infokasten (Schrift, Transparenz, Farbe), Abruf alle 5–30 Minuten, Deutsch und Englisch |
 
-- **Warnband** in der Farbe der Warnstufe (Gelb, Orange, Rot, Violett). Ein Klick öffnet die Warnseite des Wetterdienstes.
-- **Regen in den nächsten 2 Stunden**, etwa „Leichter Regen ab 14:45“, mit einem kleinen Balken je Viertelstunde. Erscheint nur, wenn etwas kommt.
-- **UV und Pollen**: UV-Index ab 3 und Pollen ab mäßiger Belastung (Erle, Birke, Gräser, Beifuß, Ambrosia, Olive; Europa). Sonst bleibt die Zeile weg.
-- **Datenquelle und Stand**, klein darunter. Ist der Warndienst nicht erreichbar, steht dort „⚠ Warnungen fehlen“, damit ein Ausfall nicht wie „keine Warnung“ aussieht.
+## Was geht und was nicht
 
-In den Wetter-Einstellungen lässt sich jedes Teil abschalten und die Ausrichtung (links, mittig, rechts) wählen.
+- Kein API-Schlüssel nötig, nur Weather.com braucht einen eigenen.
+- Amtliche Warnungen gibt es für Österreich, Deutschland und die USA, anderswo nicht.
+- MET Norway rechnet etwa 9 Tage, Weather.com liefert 12 Stunden.
+- Temperaturen und Lüfter nur mit LibreHardwareMonitor: als Administrator starten, unter Optionen → Remote Web Server den Webserver einschalten (Port 8085), dann in Sonder unter System erweitert „Sensoren erkennen“.
+- ISS-Überflugzeiten gibt es nicht mehr, weil der Dienst abgeschaltet wurde.
+- Braucht Rainmeter 5.0, also 64-Bit-Windows 10 ab 1903 oder Windows 11.
 
-In den Varianten **EXTD**, **EXTD2** und **EXTD3** klappt **+ 10 Tage** unter der Reihe eine Liste bis Tag 15 auf, mit Temperatur-Balken wie in Handy-Wetter-Apps. Sonder merkt sich, ob sie offen ist. MET Norway liefert etwa 9 Tage.
+## Verlässlichkeit
 
-Daneben öffnet **24 Std.** die nächsten 24 Stunden als Temperaturkurve mit Niederschlags-Balken und Symbolen alle 3 Stunden (Weather.com liefert 12 Stunden). Fährst du mit der Maus darüber, springt ein Band von Stunde zu Stunde mit, und ein Kasten daneben zeigt sofort Wetter, Temperatur und gefühlte Temperatur, Niederschlag mit Wahrscheinlichkeit, Wind und Böen, Luftfeuchte, Bewölkung und UV dieser Stunde. Denselben Kasten zeigen auch das aktuelle Wetter, die Tage, die 15-Tage-Liste, die Warnung und die Regen-Vorschau, wenn du mit der Maus darüberfährst: beim aktuellen Wetter zusätzlich Taupunkt, Luftdruck, Sicht und Sonnenzeiten, je Tag auch Nachtwetter, Niederschlag mit Wahrscheinlichkeit und Schnee, bei der Warnung den vollen Warntext. Schriftgröße (80–150 %), Transparenz (0–80 %) und Hintergrundfarbe des Kastens stellst du in den Wetter-Einstellungen ein, ebenso wie oft das Wetter neu geholt wird (5, 10, 15 oder 30 Minuten, immer zur vollen Uhrzeit plus eine Minute).
+Fällt ein Dienst aus, bleiben die letzten Daten stehen, der Grund steht in `@Resources\Weather\Data\last-error.txt`. Ist der Warndienst nicht erreichbar, zeigt die Quellzeile „⚠ Warnungen fehlen“, damit ein Ausfall nicht wie „keine Warnung“ aussieht. **Für Unwetterwarnungen immer die offiziellen Stellen beachten.**
 
-## Radar vor Ort
+## Mit welchen Servern Sonder spricht
 
-Der Skin **Radar** zeigt das Regenradar der letzten 2 Stunden rund um deinen Ort als Animation (RainViewer auf einer abgedunkelten OpenStreetMap-Karte). Mausrad zoomt, Doppelklick öffnet die Live-Karte im Browser. Ein- und ausschalten in den Wetter-Einstellungen unter **Radar vor Ort …**.
+Gesendet werden nur Koordinaten oder der Suchbegriff, es gibt kein Tracking.
 
-## Wetterdienste
+| Zweck | Server |
+|:--|:--|
+| Wetter | [Open-Meteo](https://open-meteo.com) mit den Modellen von GeoSphere, DWD, MeteoSchweiz, Météo-France, ItaliaMeteo, KNMI, DMI, MET Nordic, Met Office, NOAA, Environment Canada, JMA, BOM und ECMWF; [MET Norway](https://api.met.no); Weather.com nur mit eigenem Schlüssel |
+| Warnungen | GeoSphere Austria, DWD über [Bright Sky](https://brightsky.dev), NWS (api.weather.gov) |
+| UV, Pollen, Regen der nächsten 2 h | Open-Meteo (Air Quality: CAMS, Copernicus) |
+| Radar | [RainViewer](https://www.rainviewer.com), Karte von tile.openstreetmap.org |
+| Ort | Nominatim (OpenStreetMap), [GeoJS](https://www.geojs.io) für die automatische Erkennung |
+| Weltkarte | open-notify und corquaid.github.io (ISS), rocketlaunch.live, TimeZoneDB |
+| Sonstiges | checkip.dyndns.org (öffentliche IP im Netzwerk-Skin), api.github.com (Update-Hinweis), LibreHardwareMonitor auf 127.0.0.1 |
 
-| Auswahl | Quelle | Gebiet |
-|:--|:--|:--|
-| Open-Meteo · automatisch | bestes Modell für den Ort | weltweit |
-| GeoSphere Austria | Österreichs Wetterdienst | AT |
-| Deutscher Wetterdienst | ICON | DE |
-| MeteoSchweiz | ICON-CH | CH · LI |
-| Météo-France | AROME / ARPEGE | FR |
-| ItaliaMeteo | ICON-2I | IT |
-| KNMI | HARMONIE | NL · BE |
-| DMI | HARMONIE | DK |
-| MET Nordic | MET Norway über Open-Meteo | NO · SE · FI |
-| Met Office | UKMO | GB · IE |
-| NOAA | GFS | US |
-| Environment Canada | GEM | CA |
-| JMA | Japans Wetterdienst | JP |
-| BOM | ACCESS | AU |
-| ECMWF | IFS | weltweit |
-| MET Norway API | direkt von api.met.no | weltweit |
-| Weather.com | braucht einen eigenen API-Schlüssel | weltweit |
+## Lizenz
 
-Die nationalen Modelle kommen über [Open-Meteo](https://open-meteo.com). Liegt ein Ort außerhalb des Gebiets eines Modells, nimmt Sonder automatisch das beste Modell für den Ort.
-Amtliche Unwetterwarnungen gibt es für Österreich (GeoSphere), Deutschland (DWD über Bright Sky) und die USA (NWS).
+- Sonder stammt von [mpurses](https://github.com/mpurses/Sonder) mit Teilen von xxenium, lilshizzy, Kaelri, raiguard und XukaKun. Lizenz: [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/deed.de), siehe [LICENSE.md](LICENSE.md). Weitergeben und ändern ist mit Namensnennung und unter gleicher Lizenz erlaubt, kommerzielle Nutzung nur mit Erlaubnis der Urheber.
+- Bereitgestellt ohne Gewähr.
+- Mitgeliefert und unter eigenen Bedingungen: freie Schriften (SIL OFL, GUST, Apache 2.0, siehe [`FONTS.md`](Skins/Sonder/@Resources/Fonts/FONTS.md)), die Rainmeter-Plugins in `Plugins` und NirCmd (Freeware von NirSoft) für die Pipette.
+- Daten: Open-Meteo und MET Norway unter CC BY 4.0, Karten © [OpenStreetMap](https://www.openstreetmap.org/copyright)-Mitwirkende (ODbL). Weather.com ist eine Marke von The Weather Company, Sonder steht mit keinem der Dienste in Verbindung.
 
-Das Wetter holt `@Resources\Weather\SonderWeather.ps1` (PowerShell, je nach Einstellung alle 5 bis 30 Minuten) und legt es in `@Resources\Weather\Data` ab. Fällt ein Dienst aus, bleiben die letzten Daten stehen; der Grund steht in `Data\last-error.txt`.
+## Bauen
 
-## Weitere Skins
-
-- **Uhrzeit und Datum**: 12/24 h, waagrecht oder senkrecht, Handschrift- und Groß-Varianten, Weltzeit.
-- **Kalender** und **Gewohnheits-Kalender** mit Serienzähler, der über Neujahr weiterzählt, und Notizfeld.
-- **Radar vor Ort** für deine Umgebung.
-- **Weltkarte** mit Regenradar (RainViewer), Tag-Nacht-Schatten, ISS-Position und Besatzung, Raketenstarts und Weltuhr.
-- **System** (CPU, RAM, GPU, Temperaturen, Takt, Lüfter und VRAM über das freie [LibreHardwareMonitor](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor)), **Netzwerk**, **Papierkorb**, **Visualizer** (der Ruhezustand-Helfer lädt ihn nur, solange Windows eine Wiedergabe meldet, egal aus welchem Player).
-
-## Häufige Fragen
-
-**Die Schrift in den Einstellungen ist mir zu groß oder zu klein.**
-Unter Allgemein → Fenster stellst du sie mit − und + zwischen 70 und 100 % ein.
-
-**Wie bekomme ich CPU- und GPU-Temperaturen in den System-Skin?**
-Installiere das kostenlose [LibreHardwareMonitor](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor/releases/latest) (bringt den Treiber PawnIO mit), starte es als Administrator und schalte unter Optionen → Remote Web Server den Webserver ein (Port 8085). Danach unter System erweitert → LibreHardwareMonitor auf „Sensoren erkennen“ klicken. HWiNFO wird nicht mehr gebraucht.
-
-**Ich habe noch Rainmeter 4.5.**
-Sonder braucht ab 26.12.16 Rainmeter 5.0 (kostenloses Update auf [rainmeter.net](https://www.rainmeter.net)). Rainmeter 5.0 läuft nur auf 64-Bit-Windows 10 ab Version 1903 oder Windows 11.
-
-**Brauche ich einen API-Schlüssel?**
-Nein. Nur für Weather.com ist ein eigener Schlüssel nötig; die Auswahl fragt dann danach.
-
-**Das Wetter zeigt nichts an.**
-Mittelklick auf den Wetter-Skin lädt neu. Hilft das nicht, steht der Grund in `Skins\Sonder\@Resources\Weather\Data\last-error.txt`.
-PowerShell muss Skripte starten dürfen; Sonder ruft sie mit `-ExecutionPolicy Bypass` nur für dieses eine Skript auf.
-
-**Warum sehen manche Schriften anders aus als früher?**
-Das Original enthielt kommerzielle Schriften ohne Weitergaberecht. Sie sind durch freie, ähnlich aussehende Schriften ersetzt (Liste mit Lizenzen in `@Resources\Fonts\FONTS.md`). Nach dem Update wird die Schrift-Auswahl einmal auf den Standard gesetzt.
-
-**Warum gibt es keine ISS-Überflugzeiten mehr?**
-Der frühere Dienst (open-notify) ist abgeschaltet. Position und Besatzung der ISS funktionieren weiter.
-
-**Sendet Sonder Daten an Dritte?**
-Die Google-Analytics-Aufrufe des Originals sind entfernt. Für Wetter, UV und Pollen, Ortssuche, Radar, Kartenkacheln und ISS werden nur die jeweiligen Dienste mit Koordinaten oder Suchbegriff abgefragt.
-
-## Lizenz und Rechtliches
-
-- Sonder stammt von [mpurses](https://github.com/mpurses/Sonder) und enthält Teile von xxenium (AstroWeather), lilshizzy (Elegance), Kaelri (Enigma), raiguard (Modern Gadgets) und XukaKun. Lizenz laut Skins: [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/deed.de), siehe [LICENSE.md](LICENSE.md).
-- Wetterdaten: [Open-Meteo](https://open-meteo.com) (CC BY 4.0) mit den Modellen der genannten Wetterdienste, [MET Norway](https://api.met.no) (CC BY 4.0), Warnungen von GeoSphere Austria, DWD über [Bright Sky](https://brightsky.dev) und NWS. UV und Pollen: Open-Meteo Air Quality (CAMS, Copernicus). Radar: [RainViewer](https://www.rainviewer.com), Karte für Radar vor Ort © [OpenStreetMap](https://www.openstreetmap.org/copyright)-Mitwirkende (ODbL). Ortssuche: © [OpenStreetMap](https://www.openstreetmap.org/copyright)-Mitwirkende (Nominatim). IP-Ortung: [GeoJS](https://www.geojs.io).
-- Schriften: freie Schriften unter SIL Open Font License, GUST Font License und Apache 2.0, je Schrift aufgeführt in [`FONTS.md`](Skins/Sonder/@Resources/Fonts/FONTS.md).
-- Bereitgestellt ohne Gewähr. Für Unwetterwarnungen immer die offiziellen Stellen beachten.
-- Weather.com ist eine Marke von The Weather Company; Rainmeter-Sonder steht in keiner Verbindung zu den genannten Diensten.
+Sonder wird nicht kompiliert. Zum Ausprobieren `Skins\Sonder` in den Rainmeter-Skins-Ordner kopieren. Ein Installationspaket erstellt Rainmeter unter Verwalten → **Skin-Paket erstellen** mit dem Skin `Sonder`, den Layouts aus `Layouts` und den Plugins aus `Plugins` (32 und 64 Bit).

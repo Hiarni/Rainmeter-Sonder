@@ -12,7 +12,7 @@
 
 ## 26.12.16
 
-- Für Rainmeter 5.0 angepasst: setzt jetzt Rainmeter 5.0 voraus (Windows 10 ab 1903 mit 64 Bit oder Windows 11), das mitgelieferte Mouse-Plugin entfällt, weil Rainmeter die Maus-Messung jetzt selbst mitbringt
+- Für Rainmeter 5.0 angepasst (braucht jetzt 64-Bit-Windows 10 ab 1903 oder Windows 11)
 
 <details>
 <summary><picture><img align="absmiddle" src="https://cdn.jsdelivr.net/gh/Hiarni/Rainmeter-Sonder@main/docs/badges/fix-de-6.svg" alt="6 Fehlerbehebungen – Liste anzeigen"></picture></summary>
@@ -47,7 +47,7 @@
 
 ## 26.12.14
 
-- Warnungs-Ausfall sichtbar, Notizen leerbar, WLAN-Umschalten wieder intakt, 2000 Zeilen Altlasten entfernt
+- Ausfall des Warndienstes sichtbar, Notizen leerbar, WLAN-Umschalten repariert
 
 <details>
 <summary><picture><img align="absmiddle" src="https://cdn.jsdelivr.net/gh/Hiarni/Rainmeter-Sonder@main/docs/badges/fix-de-5.svg" alt="5 Fehlerbehebungen – Liste anzeigen"></picture></summary>
@@ -66,7 +66,7 @@
 
 ## 26.12.13
 
-- Niederschlag an Schneetagen korrekt, Radar-Karte bleibt je Zoomstufe gespeichert, 1,25 MB Altlasten entfernt
+- Niederschlag an Schneetagen richtig, Radar-Karte je Zoomstufe gespeichert
 
 <details>
 <summary><picture><img align="absmiddle" src="https://cdn.jsdelivr.net/gh/Hiarni/Rainmeter-Sonder@main/docs/badges/fix-de-3.svg" alt="3 Fehlerbehebungen – Liste anzeigen"></picture></summary>
@@ -83,7 +83,7 @@
 
 ## 26.12.12
 
-- Wetter-Aktualisierung einstellbar (5, 10, 15 oder 30 Min., Standard 10): der Abruf läuft zur vollen Uhrzeit plus eine Minute, so sind die neuen Daten der Dienste schon da
+- Wetter-Abruf einstellbar: alle 5, 10, 15 oder 30 Minuten
 
 <details>
 <summary><picture><img align="absmiddle" src="https://cdn.jsdelivr.net/gh/Hiarni/Rainmeter-Sonder@main/docs/badges/fix-de-1.svg" alt="1 Fehlerbehebung – Liste anzeigen"></picture></summary>
@@ -98,8 +98,8 @@
 
 ## 26.12.11
 
-- Infofenster: Transparenz und Hintergrundfarbe jetzt einstellbar (Wetter-Einstellungen), passend zur Schriftgröße
-- Pipette im Farbwähler repariert, Habit-Serie über Neujahr, robustere Update-Prüfung
+- Infokasten mit einstellbarer Transparenz und Farbe
+- Pipette repariert, Habit-Serie zählt über Neujahr
 
 <details>
 <summary><picture><img align="absmiddle" src="https://cdn.jsdelivr.net/gh/Hiarni/Rainmeter-Sonder@main/docs/badges/fix-de-5.svg" alt="5 Fehlerbehebungen – Liste anzeigen"></picture></summary>
@@ -118,7 +118,7 @@
 
 ## 26.12.10
 
-- Temperaturen, Lüfter und Takt durchgängig über LibreHardwareMonitor, CoreTemp und SpeedFan entfernt
+- Temperaturen, Lüfter und Takt nur noch über LibreHardwareMonitor
 
 <details>
 <summary><picture><img align="absmiddle" src="https://cdn.jsdelivr.net/gh/Hiarni/Rainmeter-Sonder@main/docs/badges/fix-de-7.svg" alt="7 Fehlerbehebungen – Liste anzeigen"></picture></summary>
@@ -139,7 +139,7 @@
 
 ## 26.12.9
 
-- Trennlinie im Infofenster steht sofort an ihrem Platz
+- Trennlinie im Infokasten sofort an ihrem Platz
 
 <details>
 <summary><picture><img align="absmiddle" src="https://cdn.jsdelivr.net/gh/Hiarni/Rainmeter-Sonder@main/docs/badges/fix-de-1.svg" alt="1 Fehlerbehebung – Liste anzeigen"></picture></summary>
@@ -154,7 +154,7 @@
 
 ## 26.12.8
 
-- Schriftgröße der Infofenster beim Wetter einstellbar (Wetter-Einstellungen, 80–150 %), der Kasten wächst in Breite und Höhe mit
+- Schriftgröße des Infokastens einstellbar (80–150 %)
 
 <details>
 <summary><picture><img align="absmiddle" src="https://cdn.jsdelivr.net/gh/Hiarni/Rainmeter-Sonder@main/docs/badges/fix-de-4.svg" alt="4 Fehlerbehebungen – Liste anzeigen"></picture></summary>
@@ -172,7 +172,7 @@
 
 ## 26.12.7
 
-- Korrektur für 26.12.6: die neuen Infofenster der Wetter-Skins funktionieren jetzt auch nach der Installation aus dem Paket
+- Infokasten funktioniert auch nach der Installation aus dem Paket
 
 <details>
 <summary><picture><img align="absmiddle" src="https://cdn.jsdelivr.net/gh/Hiarni/Rainmeter-Sonder@main/docs/badges/fix-de-3.svg" alt="3 Fehlerbehebungen – Liste anzeigen"></picture></summary>
@@ -189,8 +189,8 @@
 
 ## 26.12.6
 
-- Alle Infofenster beim Wetter im selben Stil: aktuelles Wetter, 5-Tage-Reihe, Tagesliste, 24 Stunden, Warnung, Regen-Vorschau, Quelle und Mond zeigen statt des Windows-Tooltips einen dunklen Kasten mit farbigen Bezeichnungen (Temperatur, Niederschlag, Wind, UV, Sonne) und einer Akzentlinie, bei Warnungen in der Warnfarbe
-- Der Kasten erscheint sofort und folgt der Maus ohne Verzögerung
+- Ein gemeinsamer Infokasten mit Farben für alle Wetter-Anzeigen
+- Kasten erscheint sofort und folgt der Maus
 
 <details>
 <summary><picture><img align="absmiddle" src="https://cdn.jsdelivr.net/gh/Hiarni/Rainmeter-Sonder@main/docs/badges/fix-de-5.svg" alt="5 Fehlerbehebungen – Liste anzeigen"></picture></summary>
@@ -209,8 +209,8 @@
 
 ## 26.12.5
 
-- 24 Stunden: Fährst du mit der Maus darüber, springt ein Band von Stunde zu Stunde mit, daneben zeigt ein Kasten sofort alle Werte dieser Stunde (Wetter, Temperatur und gefühlt, Niederschlag mit Wahrscheinlichkeit, Wind und Böen, Luftfeuchte, Bewölkung, UV)
-- Tagesliste und 24 Stunden sind größer: größere Schrift, Symbole und Zeilen, höhere Temperaturkurve und Regenbalken
+- 24 Stunden mit Infokasten je Stunde beim Überfahren
+- Tagesliste und 24 Stunden größer
 
 <details>
 <summary><picture><img align="absmiddle" src="https://cdn.jsdelivr.net/gh/Hiarni/Rainmeter-Sonder@main/docs/badges/fix-de-3.svg" alt="3 Fehlerbehebungen – Liste anzeigen"></picture></summary>
@@ -227,7 +227,7 @@
 
 ## 26.12.4
 
-- Wetter und System erweitert schreiben keine Fehler mehr ins Rainmeter-Log: weder vor dem ersten Wetterabruf noch wenn LibreHardwareMonitor nicht läuft
+- Keine Fehler mehr im Rainmeter-Log (Wetter, System erweitert)
 
 <details>
 <summary><picture><img align="absmiddle" src="https://cdn.jsdelivr.net/gh/Hiarni/Rainmeter-Sonder@main/docs/badges/fix-de-4.svg" alt="4 Fehlerbehebungen – Liste anzeigen"></picture></summary>
@@ -245,8 +245,8 @@
 
 ## 26.12.3
 
-- Einstellungen passen auch bei 100 % Schriftgröße: Info-Symbole, Eingabefelder und Hinweise bleiben in ihren Kacheln, Kacheln und Fenster wachsen mit dem Inhalt
-- Wetter: Tagesname und Datum haben in jeder Größe sauberen Abstand, die Regen-Vorschau bricht in schmalen Skins um statt abgeschnitten zu werden
+- Einstellungen passen auch bei 100 % Schriftgröße
+- Wetter: saubere Abstände in jeder Größe
 
 <details>
 <summary><picture><img align="absmiddle" src="https://cdn.jsdelivr.net/gh/Hiarni/Rainmeter-Sonder@main/docs/badges/fix-de-7.svg" alt="7 Fehlerbehebungen – Liste anzeigen"></picture></summary>
@@ -267,12 +267,9 @@
 
 ## 26.12.2
 
-- Ausführliche Tooltips beim Wetter: aktuell mit gefühlter Temperatur, Wind und Böen, Luftfeuchte, Taupunkt, Luftdruck, Sicht, UV und Sonnenzeiten; je Tag Tag- und Nachtwetter, Niederschlag mit Wahrscheinlichkeit, Schnee, Wind, UV und Sonne, auch für die Tage 6 bis 15 in der Liste
-- **LibreHardwareMonitor statt HWiNFO:** Temperaturen, Takt, Lüfter und VRAM kommen aus dem freien LibreHardwareMonitor (mit PawnIO); Sonder erkennt die Sensoren selbst, das HWiNFO-Plugin ist entfernt
-- Schriftgröße der Einstellungen einstellbar (70–100 %, Vorgabe 90 %) unter Allgemein → Fenster; alle Werte, Kacheln und Abstände wachsen mit
-- Einstellungen aufgeräumt: Reiter mittig beschriftet und gleich breit, Überschriften, Kacheln und Zeilen mit Luft zum Rand, Werte mittig in ihren Feldern, Kacheln so hoch wie ihr Inhalt
-- Wetter: Symbol und Temperatur stehen als Gruppe mittig unter dem Bogen, Inhalt und Infozeile mittig übereinander; System-Skin mit mehr Zeilenabstand
-- Update-Hinweis zeigt die Neuerungen aus dem Release dieses Repos in deiner Sprache; Spenden- und DeviantArt-Links ersetzt durch den Link zum Projekt auf GitHub
+- LibreHardwareMonitor statt HWiNFO
+- Ausführliche Wetter-Infos beim Überfahren
+- Einstellungen aufgeräumt, Schriftgröße einstellbar (70–100 %)
 
 <details>
 <summary><picture><img align="absmiddle" src="https://cdn.jsdelivr.net/gh/Hiarni/Rainmeter-Sonder@main/docs/badges/fix-de-25.svg" alt="25 Fehlerbehebungen – Liste anzeigen"></picture></summary>
@@ -311,13 +308,10 @@
 
 ## 26.12.1
 
-- Einstellungen komplett auf Deutsch: über 500 bisher fest englische Beschriftungen kommen jetzt aus der Sprachdatei (andere Sprachen zeigen Englisch)
-- Neuer Skin **Radar vor Ort**: Regenradar der letzten 2 Stunden rund um deinen Ort, Mausrad zoomt, Doppelklick öffnet die Live-Karte
-- **24 Std.** unter der Vorhersage: Temperaturkurve mit Niederschlags-Balken und Symbolen für die nächsten 24 Stunden
-- UV-Index und Pollenflug in der Infozeile, nur wenn es zählt (UV ab 3, Pollen ab mäßig, Europa), abschaltbar
-- Neues Layout **Sonder - Wald** mit der Anordnung vom Titelbild, auch in den Theme Presets
-- Schmale Skins und die Einstellungen sind aufgeräumt: nichts wird mehr abgeschnitten oder überdeckt
-- Neuer Auftritt der Projektseite: ganzer Sonder-Desktop als Titelbild, dazu Wetter, 15-Tage-Liste, Einstellungen und Weltkarte
+- Neuer Skin **Radar vor Ort**
+- **24 Std.** unter der Vorhersage, UV und Pollen in der Infozeile
+- Einstellungen komplett auf Deutsch
+- Neues Layout **Sonder - Wald**
 
 <details>
 <summary><picture><img align="absmiddle" src="https://cdn.jsdelivr.net/gh/Hiarni/Rainmeter-Sonder@main/docs/badges/fix-de-19.svg" alt="19 Fehlerbehebungen – Liste anzeigen"></picture></summary>
@@ -350,14 +344,10 @@
 
 ## 26.12.0
 
-- Wetterdienst frei wählbar: Open-Meteo automatisch, 14 nationale Wetterdienste (GeoSphere, DWD, MeteoSchweiz, Météo-France …), MET Norway oder Weather.com mit eigenem Schlüssel
-- Die Wetter-Einstellungen empfehlen den passenden Dienst für das Land deines Orts, ein Klick übernimmt ihn
-- Amtliche Unwetterwarnungen für Österreich, Deutschland und die USA
-- Läuft ohne API-Schlüssel; Wettertexte in Deutsch oder Englisch
-- Infozeile unter dem Wetter: farbiges Warnband (Klick öffnet die Warnseite), „Regen ab 14:45“ mit Balken für die nächsten 2 Stunden, Datenquelle und Stand; jedes Teil abschaltbar, Ausrichtung links, mittig oder rechts
-- Vorhersage bis 15 Tage: „+ 10 Tage“ klappt eine Liste mit Temperatur-Balken auf (EXTD, EXTD2, EXTD3)
-- Freie Schriften statt kommerzieller: 30 Schriften ohne Weitergaberecht durch ähnliche freie ersetzt, Lizenzen in `Fonts/FONTS.md`
-- Tagestexte („Heute: …“) und Tooltips zeigen wieder Wetter, Höchst-/Tiefstwert und Niederschlag
+- Wetterdienst frei wählbar, mit Empfehlung je Land, ohne API-Schlüssel
+- Amtliche Warnungen (AT, DE, US) und „Regen ab 14:45“
+- Vorhersage bis 15 Tage
+- Freie Schriften statt kommerzieller
 
 <details>
 <summary><picture><img align="absmiddle" src="docs/badges/fix-de-10.svg" alt="10 Fehlerbehebungen – Liste anzeigen"></picture></summary>

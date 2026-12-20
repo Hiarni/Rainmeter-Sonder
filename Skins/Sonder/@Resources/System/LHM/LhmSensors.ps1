@@ -33,7 +33,6 @@ $v = [ordered]@{}
 $v['lhmFound'] = 1
 $v['lhmPort'] = $Port
 
-# ---- CPU ----
 $cpu = $hw | Where-Object { $_.Id -match '^/(intel|amd|generic)cpu/' } | Select-Object -First 1
 $pkg = Find-Sensor $cpu @('Temperature') @('^CPU Package$', '^Core \(Tctl/Tdie\)$', '^Core \(Tdie\)$', '^Core \(Tctl\)$', '^Core Max$', '^CPU Core$', '.')
 $v['LHM-CPU0-PackageTemp'] = Get-Rx $pkg
@@ -53,14 +52,12 @@ $core1 = Get-Raw (Find-Sensor $cpu @('Temperature') @('^(CPU )?Core #1$'))
 $v['LHM-CPU0-TjMax'] = $(if ($null -ne $dist -and $null -ne $core1) { [math]::Round($core1 + $dist) } elseif ($cpu -and $cpu.Id -match 'amd') { 95 } else { 100 })
 $v['lhmCpuName'] = $(if ($cpu) { $cpu.Name } else { '' })
 
-# ---- CPU-Lüfter (Super-I/O auf dem Mainboard) ----
 $fans = @($hw | Where-Object { $_.Id -match '^/(lpc|motherboard|ec)' } | ForEach-Object { $_.Sensors } | Where-Object { $_.Type -eq 'Fan' })
 $fan = ($fans | Where-Object { $_.Text -match 'CPU' } | Select-Object -First 1)
 if (-not $fan) { $fan = ($fans | Where-Object { (Get-Raw $_) -gt 0 } | Select-Object -First 1) }
 if (-not $fan) { $fan = $fans | Select-Object -First 1 }
 $v['LHM-MOBO-CPUFan'] = Get-Rx $fan
 
-# ---- Grafikkarten (Reihenfolge wie in LibreHardwareMonitor) ----
 $gpus = @($hw | Where-Object { $_.Id -match '^/gpu-' })
 for ($g = 0; $g -lt 4; $g++) {
     $h = $(if ($g -lt $gpus.Count) { $gpus[$g] } else { $null })
@@ -82,7 +79,7 @@ for ($g = 0; $g -lt 4; $g++) {
     $v[$p + 'CoreVoltage'] = Get-Rx (Find-Sensor $h @('Voltage') @('^GPU Core( Voltage)?$', '^GPU'))
 }
 
-# ---- Laufwerke: Buchstabe -> Datenträgernummer -> Speicher-Hardware /<typ>/<nummer> ----
+# Laufwerke: Buchstabe -> Datenträgernummer -> Speicher-Hardware /<typ>/<nummer>
 $byNum = @{}
 foreach ($h in $hw) { if ($h.Id -match '^/(ata|scsi|nvme|usb|sd|mmc|raid|sas|ahci|virtual|disk|hdd|ssd)/(\d+)$') { $byNum[[int]$Matches[2]] = $h } }
 $letters = @{}

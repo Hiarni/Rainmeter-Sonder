@@ -31,14 +31,14 @@ try { $Culture = [Globalization.CultureInfo]::GetCultureInfo($Lang) } catch { $C
 $De = $Culture.TwoLetterISOLanguageName -eq 'de'
 New-Item -ItemType Directory -Force $DataDir | Out-Null
 
-# immer als UTF-8 lesen: PowerShell 5.1 nimmt ohne charset-Angabe Latin-1 (Umlaute von Bright Sky kamen kaputt an)
+# immer als UTF-8 lesen: PowerShell 5.1 nimmt ohne charset-Angabe Latin-1
 function Get-Json([string]$Url) {
     $r = Invoke-WebRequest -Uri $Url -UserAgent $UA -TimeoutSec 25 -UseBasicParsing
     [Text.Encoding]::UTF8.GetString($r.RawContentStream.ToArray()) | ConvertFrom-Json
 }
 function T([string]$TextEn, [string]$TextDe) { if ($De) { $TextDe } else { $TextEn } }
 
-# ---------- Texte je weather.com-Symbolnummer (keine Kommas: die Regex der Skins trennen daran) ----------
+# Texte je weather.com-Symbolnummer (keine Kommas: die Regex der Skins trennen daran)
 $Phrase = @{
     3 = (T 'Severe Thunderstorms' 'Schwere Gewitter'); 4 = (T 'Thunderstorms' 'Gewitter')
     8 = (T 'Freezing Drizzle' 'Gefrierender Nieselregen'); 9 = (T 'Drizzle' 'Nieselregen')
@@ -79,7 +79,6 @@ function Convert-MetSymbol([string]$s) {
     if ($day) { 32 } else { 31 }
 }
 
-# ---------- Einheiten: intern immer metrisch, hier einmal umrechnen ----------
 function U-Temp($c) { if ($null -eq $c) { return $null }; if ($Units -eq 'e') { [math]::Round($c * 9 / 5 + 32) } else { [math]::Round($c) } }
 function U-Speed($kmh) { if ($null -eq $kmh) { return $null }; if ($Units -eq 'm') { [math]::Round($kmh) } else { [math]::Round($kmh / 1.609344) } }
 function U-Dist($km) { if ($null -eq $km) { return $null }; if ($Units -eq 'm') { [math]::Round($km, 1) } else { [math]::Round($km / 1.609344, 1) } }
@@ -273,7 +272,6 @@ function Get-Max($a) { $v = @($a | Where-Object { $null -ne $_ }); if ($v.Count)
 function Get-Min($a) { $v = @($a | Where-Object { $null -ne $_ }); if ($v.Count) { ($v | Measure-Object -Minimum).Minimum } else { $null } }
 function Get-Sum($a) { $v = @($a | Where-Object { $null -ne $_ }); if ($v.Count) { ($v | Measure-Object -Sum).Sum } else { 0 } }
 
-# ---------- Open-Meteo ----------
 function Get-OpenMeteo {
     $hv = 'temperature_2m,relative_humidity_2m,dew_point_2m,apparent_temperature,precipitation_probability,precipitation,weather_code,pressure_msl,cloud_cover,visibility,wind_speed_10m,wind_direction_10m,wind_gusts_10m,uv_index,is_day'
     $dv = 'weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,uv_index_max,precipitation_sum,snowfall_sum,precipitation_probability_max,wind_speed_10m_max,wind_direction_10m_dominant'
@@ -334,7 +332,6 @@ function Get-OpenMeteo {
     [pscustomobject]@{ Current = $cur; Days = @($days); Hours = @($hours); Offset = $offset; TzAbbr = "$($r.timezone_abbreviation)" }
 }
 
-# ---------- MET Norway ----------
 # shortcut: ohne probability_of_precipitation (nur Nordeuropa) gilt 'Niederschlag erwartet' als 100 %, sonst 0 %.
 function Get-Pop($det) { if ($null -eq $det) { return $null }; if ($null -ne $det.probability_of_precipitation) { return [math]::Round($det.probability_of_precipitation) }; if ($det.precipitation_amount -gt 0) { 100 } else { 0 } }
 function Get-MetNo {
@@ -398,7 +395,7 @@ function Write-Atomic([string]$text, [string]$path = $Out) {
     Move-Item -Force $tmp $path
 }
 
-# ---------- Infozeile unter dem Wetter (Data\info.txt): Warnband, Regen in den nächsten 2 Stunden, Quelle ----------
+# Infozeile unter dem Wetter (Data\info.txt): Warnband, Regen in den nächsten 2 Stunden, Quelle
 $SourceNames = @{ best_match = 'Open-Meteo'; geosphere_seamless = 'GeoSphere'; icon_seamless = 'DWD'
     meteoswiss_icon_seamless = 'MeteoSchweiz'; meteofrance_seamless = 'Météo-France'; italia_meteo_arpae_icon_2i = 'ItaliaMeteo'
     knmi_seamless = 'KNMI'; dmi_seamless = 'DMI'; metno_seamless = 'MET Nordic'; ukmo_seamless = 'Met Office'; gfs_seamless = 'NOAA'
