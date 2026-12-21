@@ -32,8 +32,8 @@ $De = $Culture.TwoLetterISOLanguageName -eq 'de'
 New-Item -ItemType Directory -Force $DataDir | Out-Null
 
 # immer als UTF-8 lesen: PowerShell 5.1 nimmt ohne charset-Angabe Latin-1
-function Get-Json([string]$Url) {
-    $r = Invoke-WebRequest -Uri $Url -UserAgent $UA -TimeoutSec 25 -UseBasicParsing
+function Get-Json([string]$Url, [int]$Timeout = 25) {
+    $r = Invoke-WebRequest -Uri $Url -UserAgent $UA -TimeoutSec $Timeout -UseBasicParsing
     [Text.Encoding]::UTF8.GetString($r.RawContentStream.ToArray()) | ConvertFrom-Json
 }
 function T([string]$TextEn, [string]$TextDe) { if ($De) { $TextDe } else { $TextEn } }
@@ -120,15 +120,17 @@ function Get-Astro([datetime]$date, [string]$offset) {
     if (Test-Path $cacheFile) { try { (Get-Content $cacheFile -Raw -Encoding UTF8 | ConvertFrom-Json).PSObject.Properties | ForEach-Object { $cache[$_.Name] = $_.Value } } catch {} }
     $key = '{0}|{1}|{2}' -f $Lat, $Lon, $date.ToString('yyyy-MM-dd')
     if (-not $cache.ContainsKey($key)) {
+        # nach einem Fehlschlag nicht weiter warten: Rainmeter bricht das Skript nach 90 s ab, bevor weather.json geschrieben ist
+        if ($script:AstroDown) { return $null }
         try {
             $q = "lat=$Lat&lon=$Lon&date=$($date.ToString('yyyy-MM-dd'))&offset=$([uri]::EscapeDataString($offset))"
-            $sun = Get-Json "https://api.met.no/weatherapi/sunrise/3.0/sun?$q"
-            $moon = Get-Json "https://api.met.no/weatherapi/sunrise/3.0/moon?$q"
+            $sun = Get-Json "https://api.met.no/weatherapi/sunrise/3.0/sun?$q" 10
+            $moon = Get-Json "https://api.met.no/weatherapi/sunrise/3.0/moon?$q" 10
             $cache[$key] = [pscustomobject]@{ sunrise = $sun.properties.sunrise.time; sunset = $sun.properties.sunset.time; moonrise = $moon.properties.moonrise.time; moonset = $moon.properties.moonset.time }
             $keep = @{}; $cutoff = (Get-Date).AddDays(-2).ToString('yyyy-MM-dd')
             foreach ($k in $cache.Keys) { if ($k.Split('|')[2] -ge $cutoff) { $keep[$k] = $cache[$k] } }
             [IO.File]::WriteAllText($cacheFile, ($keep | ConvertTo-Json -Compress), (New-Object Text.UTF8Encoding $false))
-        } catch { return $null }
+        } catch { $script:AstroDown = $true; return $null }
     }
     $cache[$key]
 }
