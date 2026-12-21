@@ -91,4 +91,4 @@ Only coordinates or your search term are sent; there is no tracking.
 
 ## Building
 
-Sonder is not compiled. To try it, copy `Skins\Sonder` into your Rainmeter skins folder. Rainmeter builds an install package under Manage → **Create .rmskin package** from the skin `Sonder`, the layouts in `Layouts` and the plugins in `Plugins` (32 and 64 bit).
+Sonder is not compiled. To try it, copy `Skins\Sonder` into your Rainmeter skins folder. Rainmeter builds an install package under Manage → **Create .rmskin package** from the skin `Sonder`, the layouts in `Layouts` and the plugins in `Plugins` (64-bit).

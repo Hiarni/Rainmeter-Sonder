@@ -10,6 +10,23 @@
 
 </div>
 
+## 26.12.17
+
+- Sicherer und schlanker: kein Standort mehr an abgeschaltete Dienste, Weltzeit verschlüsselt, Paket 1,2 MB kleiner
+
+<details>
+<summary><picture><img align="absmiddle" src="https://cdn.jsdelivr.net/gh/Hiarni/Rainmeter-Sonder@main/docs/badges/fix-de-3.svg" alt="3 Fehlerbehebungen – Liste anzeigen"></picture></summary>
+
+<br>
+
+| Bereich | Was jetzt besser ist |
+|:--|:--|
+| <picture><img src="https://img.shields.io/badge/Datenschutz-EF4444?style=flat-square" alt="Datenschutz"></picture> | Die Weltkarte schickt deinen Standort nicht mehr an den abgeschalteten ISS-Überflugdienst (lief stündlich und unverschlüsselt, sobald die ISS eingeschaltet war) |
+| <picture><img src="https://img.shields.io/badge/Datenschutz-EF4444?style=flat-square" alt="Datenschutz"></picture> | Die Weltzeit fragt TimeZoneDB verschlüsselt ab |
+| <picture><img src="https://img.shields.io/badge/Wetter-3B82F6?style=flat-square" alt="Wetter"></picture> | Hängt der Dienst für Mond- und Sonnenzeiten, kommt das Wetter trotzdem; vorher brach Rainmeter den Abruf nach 90 Sekunden ab und das Wetter blieb ohne Hinweis alt |
+
+</details>
+
 ## 26.12.16
 
 - Für Rainmeter 5.0 angepasst (braucht jetzt 64-Bit-Windows 10 ab 1903 oder Windows 11)

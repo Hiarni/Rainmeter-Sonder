@@ -10,6 +10,23 @@
 
 </div>
 
+## 26.12.17
+
+- Safer and leaner: no location sent to retired services, encrypted world clock, package 1.2 MB smaller
+
+<details>
+<summary><picture><img align="absmiddle" src="https://cdn.jsdelivr.net/gh/Hiarni/Rainmeter-Sonder@main/docs/badges/fix-en-3.svg" alt="3 bug fixes – Show list"></picture></summary>
+
+<br>
+
+| Area | What is better now |
+|:--|:--|
+| <picture><img src="https://img.shields.io/badge/Privacy-EF4444?style=flat-square" alt="Privacy"></picture> | The world map no longer sends your location to the retired ISS pass service (it ran hourly and unencrypted whenever the ISS was switched on) |
+| <picture><img src="https://img.shields.io/badge/Privacy-EF4444?style=flat-square" alt="Privacy"></picture> | The world clock queries TimeZoneDB over an encrypted connection |
+| <picture><img src="https://img.shields.io/badge/Weather-3B82F6?style=flat-square" alt="Weather"></picture> | If the moon and sun times service hangs, the weather still arrives; before, Rainmeter stopped the fetch after 90 seconds and the weather silently stayed old |
+
+</details>
+
 ## 26.12.16
 
 - Updated for Rainmeter 5.0 (now needs 64-bit Windows 10 1903 or later, or Windows 11)

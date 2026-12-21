@@ -91,4 +91,4 @@ Gesendet werden nur Koordinaten oder der Suchbegriff, es gibt kein Tracking.
 
 ## Bauen
 
-Sonder wird nicht kompiliert. Zum Ausprobieren `Skins\Sonder` in den Rainmeter-Skins-Ordner kopieren. Ein Installationspaket erstellt Rainmeter unter Verwalten → **Skin-Paket erstellen** mit dem Skin `Sonder`, den Layouts aus `Layouts` und den Plugins aus `Plugins` (32 und 64 Bit).
+Sonder wird nicht kompiliert. Zum Ausprobieren `Skins\Sonder` in den Rainmeter-Skins-Ordner kopieren. Ein Installationspaket erstellt Rainmeter unter Verwalten → **Skin-Paket erstellen** mit dem Skin `Sonder`, den Layouts aus `Layouts` und den Plugins aus `Plugins` (64 Bit).
