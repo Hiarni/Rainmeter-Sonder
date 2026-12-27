@@ -113,22 +113,41 @@ function Get-Moon([datetime]$date) {
     [pscustomobject]@{ Code = $codes[$i]; Name = $names[$i]; Day = [int][math]::Floor($age) }
 }
 
-# Sonne/Mond-Zeiten von MET Norway, je Tag und Ort zwischengespeichert (die API will keine Dauerabfragen)
-function Get-Astro([datetime]$date, [string]$offset) {
+# Zeitversatz des Orts an einem Tag. Die Dienste nennen nur den heutigen: stimmt er mit dem dieses PCs überein, gilt dessen Zeitumstellung mit
+function Get-DayOffset([datetime]$date, [string]$offset) {
+    $o = [TimeSpan]::Parse($offset.TrimStart('+'), $Inv)
+    if ($o -eq [TimeZoneInfo]::Local.GetUtcOffset([DateTimeOffset]::Now)) { [TimeZoneInfo]::Local.GetUtcOffset($date.Date.AddHours(12)) } else { $o }
+}
+function Fmt-Offset([TimeSpan]$o) { $(if ($o.Ticks -lt 0) { '-' } else { '+' }) + $o.ToString("hh\:mm", $Inv) }
+
+# Sonnenauf- und -untergang (NOAA-Näherung, auf etwa 3 Minuten genau); Polartag 00:00-23:59, Polarnacht 12:00-12:00
+function Get-Sun([datetime]$date, [TimeSpan]$o) {
+    $rad = [math]::PI / 180; $g = 2 * [math]::PI / 365 * ($date.DayOfYear - 0.5 - $LonD / 360)
+    $eq = 229.18 * (0.000075 + 0.001868 * [math]::Cos($g) - 0.032077 * [math]::Sin($g) - 0.014615 * [math]::Cos(2 * $g) - 0.040849 * [math]::Sin(2 * $g))
+    $dec = 0.006918 - 0.399912 * [math]::Cos($g) + 0.070257 * [math]::Sin($g) - 0.006758 * [math]::Cos(2 * $g) + 0.000907 * [math]::Sin(2 * $g) - 0.002697 * [math]::Cos(3 * $g) + 0.00148 * [math]::Sin(3 * $g)
+    $c = [math]::Cos(90.833 * $rad) / ([math]::Cos($LatD * $rad) * [math]::Cos($dec)) - [math]::Tan($LatD * $rad) * [math]::Tan($dec)
+    if ($c -le -1) { $a = 0; $b = 1439 } elseif ($c -ge 1) { $a = $b = 720 } else {
+        $noon = 720 - 4 * $LonD - $eq + $o.TotalMinutes; $w = 4 * [math]::Acos($c) / $rad
+        $a = [math]::Round($noon - $w); $b = [math]::Round($noon + $w)
+    }
+    foreach ($m in $a, $b) { Fmt-Time ([DateTimeOffset]::new($date.Date.AddMinutes((($m % 1440) + 1440) % 1440), $o)) }
+}
+
+# Mondzeiten von MET Norway, je Tag und Ort zwischengespeichert (die API will keine Dauerabfragen)
+function Get-MoonTimes([datetime]$date, [string]$offset) {
     $cacheFile = Join-Path $DataDir 'astro-cache.json'
     $cache = @{}
     if (Test-Path $cacheFile) { try { (Get-Content $cacheFile -Raw -Encoding UTF8 | ConvertFrom-Json).PSObject.Properties | ForEach-Object { $cache[$_.Name] = $_.Value } } catch {} }
-    $key = '{0}|{1}|{2}' -f $Lat, $Lon, $date.ToString('yyyy-MM-dd')
+    $day = $date.ToString('yyyy-MM-dd', $Inv)
+    $key = '{0}|{1}|{2}|{3}' -f $Lat, $Lon, $offset, $day
     if (-not $cache.ContainsKey($key)) {
         # nach einem Fehlschlag nicht weiter warten: Rainmeter bricht das Skript nach 90 s ab, bevor weather.json geschrieben ist
         if ($script:AstroDown) { return $null }
         try {
-            $q = "lat=$Lat&lon=$Lon&date=$($date.ToString('yyyy-MM-dd'))&offset=$([uri]::EscapeDataString($offset))"
-            $sun = Get-Json "https://api.met.no/weatherapi/sunrise/3.0/sun?$q" 10
-            $moon = Get-Json "https://api.met.no/weatherapi/sunrise/3.0/moon?$q" 10
-            $cache[$key] = [pscustomobject]@{ sunrise = $sun.properties.sunrise.time; sunset = $sun.properties.sunset.time; moonrise = $moon.properties.moonrise.time; moonset = $moon.properties.moonset.time }
-            $keep = @{}; $cutoff = (Get-Date).AddDays(-2).ToString('yyyy-MM-dd')
-            foreach ($k in $cache.Keys) { if ($k.Split('|')[2] -ge $cutoff) { $keep[$k] = $cache[$k] } }
+            $moon = Get-Json "https://api.met.no/weatherapi/sunrise/3.0/moon?lat=$Lat&lon=$Lon&date=$day&offset=$([uri]::EscapeDataString($offset))" 10
+            $cache[$key] = [pscustomobject]@{ moonrise = $moon.properties.moonrise.time; moonset = $moon.properties.moonset.time }
+            $keep = @{}; $cutoff = (Get-Date).AddDays(-2).ToString('yyyy-MM-dd', $Inv)
+            foreach ($k in $cache.Keys) { if ($k.Split('|')[-1] -ge $cutoff) { $keep[$k] = $cache[$k] } }
             [IO.File]::WriteAllText($cacheFile, ($keep | ConvertTo-Json -Compress), (New-Object Text.UTF8Encoding $false))
         } catch { $script:AstroDown = $true; return $null }
     }
@@ -141,7 +160,7 @@ function Get-Place {
     $cacheFile = Join-Path $DataDir 'place-cache.json'
     $key = "$Lat|$Lon|$($Culture.Name)"
     if (Test-Path $cacheFile) { try { $c = Get-Content $cacheFile -Raw -Encoding UTF8 | ConvertFrom-Json; if ($c.key -eq $key) { return $c } } catch {} }
-    $p = [pscustomobject]@{ key = $key; name = "$Lat, $Lon"; district = ''; districtCode = ''; country = ''; countryCode = '' }
+    $p = [pscustomobject]@{ key = $key; name = "$Lat / $Lon"; district = ''; districtCode = ''; country = ''; countryCode = '' }
     try {
         $r = Get-Json "https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=10&lat=$Lat&lon=$Lon&accept-language=$($Culture.TwoLetterISOLanguageName)"
         $a = $r.address
@@ -149,7 +168,7 @@ function Get-Place {
         $p.district = "$($a.state)"; $p.districtCode = "$($a.'ISO3166-2-lvl4')" -replace '^.*-', ''
         $p.country = "$($a.country)"; $p.countryCode = "$($a.country_code)".ToUpper()
         [IO.File]::WriteAllText($cacheFile, ($p | ConvertTo-Json -Compress), (New-Object Text.UTF8Encoding $false))
-    } catch {}
+    } catch { $script:AlertFail = $true }  # ohne Land keine Warnungen
     $p
 }
 
@@ -190,12 +209,14 @@ function Get-Alerts([string]$cc) {
     # weather.com zählt umgekehrt: 1 = Extreme ... 4 = Minor
     $sev = @{ 1 = 'Minor'; 2 = 'Moderate'; 3 = 'Severe'; 4 = 'Extreme' }
     $i = 0
-    $alerts = foreach ($l in ($list | Select-Object -First 8)) {
+    # kein "$list | Select-Object": eine einzelne Warnung würde dabei in ihre Felder zerlegt
+    $alerts = foreach ($l in $list[0..([math]::Min(8, $list.Count) - 1)]) {
         $i++
         $lvl = if ($l[1]) { [int]$l[1] } else { 1 }
         [ordered]@{ detailKey = "sonder$i"; messageTypeCode = 1; eventDescription = "$($l[0])" -replace '"', "'"; severityCode = 5 - $lvl; severity = $sev[$lvl]; source = $cc; headlineText = "$($l[2])" -replace '"', "'" -replace '\s+', ' '; areaName = '' }
     }
-    [ordered]@{ alerts = @($alerts) }
+    # metadata steht auch im Original davor: die Regex in WeatherComJSONAlerts.inc verlangt ein Komma vor "alerts"
+    [ordered]@{ metadata = $null; alerts = @($alerts) }
 }
 
 function New-Location($place, [string]$tzAbbr) {
@@ -210,10 +231,12 @@ function New-Daily($days, [string]$offset) {
     $n = 0
     foreach ($x in $days) {
         $date = [datetime]$x.Date
-        $astro = if ($n -lt 7) { Get-Astro $date $offset } else { $null }
+        $o = Get-DayOffset $date $offset
+        $astro = if ($n -lt 7) { Get-MoonTimes $date (Fmt-Offset $o) } else { $null }
         $moon = Get-Moon $date
-        $sr = if ($x.Sunrise) { $x.Sunrise } elseif ($astro) { Fmt-Iso $astro.sunrise } else { '' }
-        $ss = if ($x.Sunset) { $x.Sunset } elseif ($astro) { Fmt-Iso $astro.sunset } else { '' }
+        $sun = Get-Sun $date $o
+        $sr = if ($x.Sunrise) { $x.Sunrise } else { $sun[0] }
+        $ss = if ($x.Sunset) { $x.Sunset } else { $sun[1] }
         $d.calendarDayTemperatureMax += U-Temp $x.Max; $d.calendarDayTemperatureMin += U-Temp $x.Min
         $d.dayOfWeek += $dn.GetDayName($date.DayOfWeek); $d.expirationTimeUtc += 0
         $d.moonPhase += $moon.Name; $d.moonPhaseCode += $moon.Code; $d.moonPhaseDay += $moon.Day
@@ -293,9 +316,12 @@ function Get-OpenMeteo {
         } catch {}
     }
     $off = [TimeSpan]::FromSeconds($r.utc_offset_seconds)
-    $offset = (Get-Date '2000-01-01').Add($off.Duration()).ToString('HH:mm'); $offset = $(if ($off.Ticks -lt 0) { '-' } else { '+' }) + $offset
+    $offset = Fmt-Offset $off
+    # Open-Meteo rechnet alle Tage mit dem heutigen Versatz: nach einer Zeitumstellung auf die neue Ortszeit umrechnen
+    $sameTz = $off -eq [TimeZoneInfo]::Local.GetUtcOffset([DateTimeOffset]::Now)
+    $local = { param($s) $z = [DateTimeOffset]::new([datetime]::ParseExact($s, "yyyy-MM-dd'T'HH:mm", $Inv), $off); if ($sameTz) { [TimeZoneInfo]::ConvertTime($z, [TimeZoneInfo]::Local) } else { $z } }
     $H = $r.hourly
-    $times = @($H.time | ForEach-Object { [DateTimeOffset]::new([datetime]::ParseExact($_, "yyyy-MM-dd'T'HH:mm", $Inv), $off) })
+    $times = @($H.time | ForEach-Object { & $local $_ })
     $nowLocal = [DateTimeOffset]::UtcNow.ToOffset($off)
     $i = 0; while ($i -lt $times.Count - 1 -and $times[$i + 1] -le $nowLocal) { $i++ }
     # aktuelle Stunde ist Messwert-Ersatz; fehlt ein Wert, die nächste mit Wert nehmen
@@ -305,7 +331,7 @@ function Get-OpenMeteo {
     $since7 = @(for ($k = 0; $k -le $i; $k++) { if ($times[$k].ToString('yyyy-MM-dd', $Inv) -eq $today -and $times[$k].Hour -ge 7) { $H.temperature_2m[$k] } })
     $p3 = $(if ($i -ge 3) { $H.pressure_msl[$i - 3] } else { $null }); $pn = hv 'pressure_msl' $i
     $pc = $(if ($null -ne $p3 -and $null -ne $pn) { $pn - $p3 } else { 0 })
-    $fmtSun = { param($s) if ($s) { Fmt-Time ([DateTimeOffset]::new([datetime]::ParseExact($s, "yyyy-MM-dd'T'HH:mm", $Inv), $off)) } else { '' } }
+    $fmtSun = { param($s) if ($s) { Fmt-Time (& $local $s) } else { '' } }
     $isDay = [bool](hv 'is_day' $i)
     $cur = [pscustomobject]@{
         Time = $times[$i]; IsDay = $isDay; Icon = (Convert-Wmo (hv 'weather_code' $i) $isDay); Temp = hv 'temperature_2m' $i; Feels = hv 'apparent_temperature' $i; Dew = hv 'dew_point_2m' $i
@@ -326,9 +352,10 @@ function Get-OpenMeteo {
             Pop = $D.precipitation_probability_max[$k]; Wind = $D.wind_speed_10m_max[$k]; WindDir = $D.wind_direction_10m_dominant[$k]; Uv = $D.uv_index_max[$k]
             Sunrise = (& $fmtSun $D.sunrise[$k]); Sunset = (& $fmtSun $D.sunset[$k]) }
     }
+    # Niederschlag gilt bei Open-Meteo für die Stunde VOR dem Zeitstempel: für die Stunde ab $k steht er bei $k + 1
     $hours = for ($k = $i + 1; $k -lt [math]::Min($i + 25, $times.Count); $k++) {
         $d = [bool]$H.is_day[$k]
-        [pscustomobject]@{ Time = $times[$k]; IsDay = $d; Icon = (Convert-Wmo $H.weather_code[$k] $d); Pop = $H.precipitation_probability[$k]; Temp = $H.temperature_2m[$k]; Rain = $H.precipitation[$k]
+        [pscustomobject]@{ Time = $times[$k]; IsDay = $d; Icon = (Convert-Wmo $H.weather_code[$k] $d); Pop = $H.precipitation_probability[$k + 1]; Temp = $H.temperature_2m[$k]; Rain = $H.precipitation[$k + 1]
             Feels = $H.apparent_temperature[$k]; Wind = $H.wind_speed_10m[$k]; WindDir = $H.wind_direction_10m[$k]; Gust = $H.wind_gusts_10m[$k]; Humidity = $H.relative_humidity_2m[$k]; Uv = $H.uv_index[$k]; Cloud = $H.cloud_cover[$k] }
     }
     [pscustomobject]@{ Current = $cur; Days = @($days); Hours = @($hours); Offset = $offset; TzAbbr = "$($r.timezone_abbreviation)" }
@@ -352,7 +379,7 @@ function Get-MetNo {
             R6 = $t.data.next_6_hours.details.precipitation_amount; Pop6 = (Get-Pop $t.data.next_6_hours.details); Hourly = [bool]$t.data.next_1_hours }
     }
     $off = $rows[0].Time.Offset
-    $offset = $(if ($off.Ticks -lt 0) { '-' } else { '+' }) + (Get-Date '2000-01-01').Add($off.Duration()).ToString('HH:mm')
+    $offset = Fmt-Offset $off
     $c = $rows[0]
     $p3 = $null; # MET liefert keine Vergangenheit: Drucktrend aus den nächsten 3 Stunden
     if ($rows.Count -gt 3 -and $null -ne $rows[3].P -and $null -ne $c.P) { $p3 = $rows[3].P - $c.P }
@@ -377,17 +404,15 @@ function Get-MetNo {
             IconDay = (Convert-MetSymbol ($noon.Sym -replace '_night', '_day')); IconNight = (Convert-MetSymbol ($night.Sym -replace '_day', '_night'))
             Pop = (Get-Max (@($g6.Pop1) + @($g6.Pop6))); Wind = (Get-Max $g6.W); WindDir = $noon.Wd; Uv = (Get-Max $g6.Uv); Sunrise = ''; Sunset = '' }
     }
-    # erster Tag kann bei später Uhrzeit nur Nachtwerte haben: Sonnenzeiten kommen aus Get-Astro
     $hours = foreach ($x in ($rows | Select-Object -Skip 1 -First 24)) {
         [pscustomobject]@{ Time = $x.Time; IsDay = ("$($x.Sym)" -notmatch '_night'); Icon = (Convert-MetSymbol $x.Sym); Pop = $x.Pop1; Temp = $x.T; Rain = $x.R1
             Feels = (Get-FeelsLike $x.T $x.W $x.Rh); Wind = $x.W; WindDir = $x.Wd; Gust = $x.G; Humidity = $x.Rh; Uv = $x.Uv; Cloud = $x.Cloud }
     }
-    $astro = Get-Astro $c.Time.Date $offset
-    if ($astro -and $astro.sunrise) {
-        $cur.Sunrise = Fmt-Iso $astro.sunrise; $cur.Sunset = Fmt-Iso $astro.sunset
-        $sr = [DateTimeOffset]::Parse($astro.sunrise, $Inv).TimeOfDay; $ss = [DateTimeOffset]::Parse($astro.sunset, $Inv).TimeOfDay
-        foreach ($h in @($hours) + $cur) { $h.IsDay = $h.Time.TimeOfDay -ge $sr -and $h.Time.TimeOfDay -lt $ss }
-    }
+    $sun = Get-Sun $c.Time.Date $off
+    $cur.Sunrise = $sun[0]; $cur.Sunset = $sun[1]
+    $sr = [DateTimeOffset]::Parse($sun[0], $Inv).TimeOfDay; $ss = [DateTimeOffset]::Parse($sun[1], $Inv).TimeOfDay
+    # Untergang nach Mitternacht (hoher Norden): Tag ist alles außer der kurzen Nacht dazwischen
+    foreach ($h in @($hours) + $cur) { $x = $h.Time.TimeOfDay; $h.IsDay = $(if ($ss -ge $sr) { $x -ge $sr -and $x -lt $ss } else { $x -ge $sr -or $x -lt $ss }) }
     [pscustomobject]@{ Current = $cur; Days = @($days | Select-Object -First 15); Hours = @($hours); Offset = $offset; TzAbbr = '' }
 }
 
@@ -420,7 +445,8 @@ function Get-Nowcast {
     $off = [TimeSpan]::FromSeconds($r.utc_offset_seconds); $now = [DateTimeOffset]::UtcNow.ToOffset($off); $m = $r.minutely_15
     $slots = @(for ($k = 0; $k -lt @($m.time).Count; $k++) {
         $t = [DateTimeOffset]::new([datetime]::ParseExact($m.time[$k], "yyyy-MM-dd'T'HH:mm", $Inv), $off)
-        if ($t.AddMinutes(15) -gt $now) { [pscustomobject]@{ T = $t.LocalDateTime; P = [double]$m.precipitation[$k]; S = [double]$m.snowfall[$k] } }
+        # der Wert ist die Summe der 15 Minuten vor $t
+        if ($t -gt $now) { [pscustomobject]@{ T = $t.AddMinutes(-15).LocalDateTime; P = [double]$m.precipitation[$k]; S = [double]$m.snowfall[$k] } }
     }) | Select-Object -First 8
     $wet = @($slots | ForEach-Object { $_.P -ge 0.1 })
     if ($wet -notcontains $true) { return $none }
@@ -589,6 +615,9 @@ function Write-Info([string]$cc) {
     Write-Atomic ("source=$(Get-SourceName)`nstand=$stand`nwarnlevel=$lvl`nwarntext=$($wtext -replace '\s+', ' ')`nwarnurl=$wurl`nrain=$($nc[0])`nbars=$($nc[1])`nextra=$(Get-AirExtra)`nend=1`n") (Join-Path $DataDir 'info.txt')
 }
 
+# mehrere Wetter-Skins rufen zur selben Sekunde ab: nacheinander schreiben (Windows gibt die Sperre beim Beenden frei)
+$mx = New-Object Threading.Mutex $false, 'Local\SonderWeather'
+try { [void]$mx.WaitOne(40000) } catch {}
 try {
     if (-not $CoordsOk) { throw ((T 'Invalid coordinates: {0}' 'Ungültige Koordinaten: {0}') -f $RawCoords) }
     if ($Provider -eq 'weathercom') {
@@ -623,7 +652,8 @@ try {
             v3alertsHeadlines = (Get-Alerts $place.countryCode)
             'v3-location-point' = (New-Location $place $w.TzAbbr)
         }
-        Write-Atomic ($obj | ConvertTo-Json -Depth 8 -Compress)
+        # PowerShell 5.1 maskiert ' & < >, die Skins zeigen das wörtlich an
+        Write-Atomic (($obj | ConvertTo-Json -Depth 8 -Compress) -replace '\\u0027', "'" -replace '\\u0026', '&' -replace '\\u003c', '<' -replace '\\u003e', '>')
         Write-Info $place.countryCode
         Write-Days $obj['v3-wx-forecast-daily-15day']
         Write-Tips $obj['v3-wx-observations-current'] $obj['v3-wx-forecast-daily-15day']
