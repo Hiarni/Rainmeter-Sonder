@@ -30,12 +30,14 @@ function Get-Rx($s) { if ($s) { [regex]::Escape(([string]$s.SensorId).Replace('\
 function Get-Raw($s) { if ($s -and "$($s.RawValue)" -match '^-?[\d.]+$') { [double]$s.RawValue } else { $null } }
 
 $v = [ordered]@{}
-$v['lhmFound'] = 1
+$v['lhmFound'] = 0
 $v['lhmPort'] = $Port
 
 $cpu = $hw | Where-Object { $_.Id -match '^/(intel|amd|generic)cpu/' } | Select-Object -First 1
 $pkg = Find-Sensor $cpu @('Temperature') @('^CPU Package$', '^Core \(Tctl/Tdie\)$', '^Core \(Tdie\)$', '^Core \(Tctl\)$', '^Core Max$', '^CPU Core$', '.')
 $v['LHM-CPU0-PackageTemp'] = Get-Rx $pkg
+# ohne CPU-Temperatur (LibreHardwareMonitor ohne Adminrechte) beim nächsten Laden erneut suchen
+$v['lhmFound'] = [int][bool]$pkg
 $cpuVolt = Find-Sensor $cpu @('Voltage') @('^CPU Core$', '^Core \(SVI\d TFN\)$', '^Core VIDs$')
 for ($i = 0; $i -lt 32; $i++) {
     $n = $i + 1
