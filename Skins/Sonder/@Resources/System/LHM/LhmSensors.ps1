@@ -50,7 +50,7 @@ $v['LHM-CPU0-RingClock'] = Get-Rx (Find-Sensor $cpu @('Clock') @('^(CPU )?Core #
 $dist = Get-Raw (Find-Sensor $cpu @('Temperature') @('^(CPU )?Core #1 Distance to TjMax$'))
 $core1 = Get-Raw (Find-Sensor $cpu @('Temperature') @('^(CPU )?Core #1$'))
 $v['LHM-CPU0-TjMax'] = $(if ($null -ne $dist -and $null -ne $core1) { [math]::Round($core1 + $dist) } elseif ($cpu -and $cpu.Id -match 'amd') { 95 } else { 100 })
-$v['lhmCpuName'] = $(if ($cpu) { $cpu.Name } else { '' })
+$v['lhmCpuName'] = $(if ($cpu) { $cpu.Name -replace '[\r\n#\[\]"]', ' ' } else { '' })
 
 $fans = @($hw | Where-Object { $_.Id -match '^/(lpc|motherboard|ec)' } | ForEach-Object { $_.Sensors } | Where-Object { $_.Type -eq 'Fan' })
 $fan = ($fans | Where-Object { $_.Text -match 'CPU' } | Select-Object -First 1)
@@ -62,7 +62,7 @@ $gpus = @($hw | Where-Object { $_.Id -match '^/gpu-' })
 for ($g = 0; $g -lt 4; $g++) {
     $h = $(if ($g -lt $gpus.Count) { $gpus[$g] } else { $null })
     $p = "LHM-GPU$g-"
-    $v[$p + 'Name'] = $(if ($h) { $h.Name } else { '' })
+    $v[$p + 'Name'] = $(if ($h) { $h.Name -replace '[\r\n#\[\]"]', ' ' } else { '' })
     $v[$p + 'Clock'] = Get-Rx (Find-Sensor $h @('Clock') @('^GPU Core$', '^GPU Graphics$', '^GPU'))
     $v[$p + 'Temp'] = Get-Rx (Find-Sensor $h @('Temperature') @('^GPU Core$', '^GPU'))
     $v[$p + 'CoreLoad'] = Get-Rx (Find-Sensor $h @('Load') @('^GPU Core$', '^D3D 3D$', '^GPU'))
