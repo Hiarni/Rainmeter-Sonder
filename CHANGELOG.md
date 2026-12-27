@@ -10,6 +10,54 @@
 
 </div>
 
+## 26.12.27
+
+- Ausschalten und Neustart fragen nach: Der erste Klick zeigt „OK?“, erst der zweite führt aus
+- Ein Theme ändert nur noch das Aussehen: Sprache, Einheiten, Orte, Gewohnheiten und Wetterdienst bleiben
+- Alle Skins gründlich geprüft, vor allem Wetter, Gewohnheitskalender, Weltkarte und System
+
+<details>
+<summary><picture><img align="absmiddle" src="https://cdn.jsdelivr.net/gh/Hiarni/Rainmeter-Sonder@main/docs/badges/fix-de-32.svg" alt="32 Fehlerbehebungen – Liste anzeigen"></picture></summary>
+
+<br>
+
+| Bereich | Was jetzt besser ist |
+|:--|:--|
+| <picture><img src="https://img.shields.io/badge/Wetter-3B82F6?style=flat-square" alt="Wetter"></picture> | Amtliche Warnungen zeigen wieder ihren vollen Text, auch wenn es nur eine gibt |
+| <picture><img src="https://img.shields.io/badge/Wetter-3B82F6?style=flat-square" alt="Wetter"></picture> | Regen und Regenwahrscheinlichkeit stehen bei der richtigen Stunde (Open-Meteo, MET Norway) |
+| <picture><img src="https://img.shields.io/badge/Wetter-3B82F6?style=flat-square" alt="Wetter"></picture> | Sonnenauf- und -untergang stimmen auch nach der Zeitumstellung, bei MET Norway ohne eigenen Abruf |
+| <picture><img src="https://img.shields.io/badge/Wetter-3B82F6?style=flat-square" alt="Wetter"></picture> | Gleichzeitig geladene Wetter-Skins stören sich beim Abruf nicht mehr |
+| <picture><img src="https://img.shields.io/badge/Wetter-3B82F6?style=flat-square" alt="Wetter"></picture> | Nach Standby oder Mitternacht wird das Wetter wirklich neu geholt |
+| <picture><img src="https://img.shields.io/badge/Wetter-3B82F6?style=flat-square" alt="Wetter"></picture> | Mond und Regen der 12. Stunde lassen sich ausblenden, eine lange Pollenzeile überdeckt nichts mehr |
+| <picture><img src="https://img.shields.io/badge/Wetter-3B82F6?style=flat-square" alt="Wetter"></picture> | Geht die Sonne erst nach Mitternacht unter (hoher Norden), stimmen Sonnenstand und Tag/Nacht-Theme |
+| <picture><img src="https://img.shields.io/badge/Wetter-3B82F6?style=flat-square" alt="Wetter"></picture> | Die Temperatur in WeatherLive sitzt auf gleicher Höhe wie in den anderen Wetter-Skins |
+| <picture><img src="https://img.shields.io/badge/Radar-14B8A6?style=flat-square" alt="Radar"></picture> | Schnelles Zoomen hinterlässt keine kaputten Radarbilder |
+| <picture><img src="https://img.shields.io/badge/Einstellungen-EC4899?style=flat-square" alt="Einstellungen"></picture> | Ein Ort ohne Treffer und „Weitere Orte“ verändern die Koordinaten nicht mehr |
+| <picture><img src="https://img.shields.io/badge/Einstellungen-EC4899?style=flat-square" alt="Einstellungen"></picture> | Wettergröße und Regendiagramm wirken sofort, Zahlen mit Komma sind erlaubt |
+| <picture><img src="https://img.shields.io/badge/Einstellungen-EC4899?style=flat-square" alt="Einstellungen"></picture> | Der Farbwähler behält die Deckkraft und färbt auch die Wetter-Skins sofort um |
+| <picture><img src="https://img.shields.io/badge/Einstellungen-EC4899?style=flat-square" alt="Einstellungen"></picture> | Namen mit Apostroph (Anna's PC) lassen sich speichern |
+| <picture><img src="https://img.shields.io/badge/Weltkarte-0EA5E9?style=flat-square" alt="Weltkarte"></picture> | Ein Ort ohne Treffer oder der 16. Ort überschreibt keinen vorhandenen mehr |
+| <picture><img src="https://img.shields.io/badge/Weltkarte-0EA5E9?style=flat-square" alt="Weltkarte"></picture> | Zeitzonen aktualisieren sich täglich rund um die Zeitumstellung und bleiben bei einem Fehler erhalten |
+| <picture><img src="https://img.shields.io/badge/Weltkarte-0EA5E9?style=flat-square" alt="Weltkarte"></picture> | Raketenstarts stehen in Ortszeit und zum Jahreswechsel im richtigen Jahr |
+| <picture><img src="https://img.shields.io/badge/Themes-8B5CF6?style=flat-square" alt="Themes"></picture> | Vor dem Wechsel wird wirklich gesichert, das Hintergrundbild wird mitgespeichert |
+| <picture><img src="https://img.shields.io/badge/Themes-8B5CF6?style=flat-square" alt="Themes"></picture> | Sonderzeichen im Namen und das erste Nacht-Design mit Leerzeichen funktionieren |
+| <picture><img src="https://img.shields.io/badge/Visualizer-10B981?style=flat-square" alt="Visualizer"></picture> | Vorlagen speichern den gerade angewendeten Stand, Frequenz und FFT wirken sofort |
+| <picture><img src="https://img.shields.io/badge/Visualizer-10B981?style=flat-square" alt="Visualizer"></picture> | Höchste Stargazer-Dichte hängt Rainmeter nicht mehr auf |
+| <picture><img src="https://img.shields.io/badge/Kalender-D946EF?style=flat-square" alt="Kalender"></picture> | Im neuen Jahr beginnen die Gewohnheiten leer, statt alte Haken zu zeigen |
+| <picture><img src="https://img.shields.io/badge/Kalender-D946EF?style=flat-square" alt="Kalender"></picture> | Nachgetragene und abgeschaltete Gewohnheiten zählen richtig für die Serie |
+| <picture><img src="https://img.shields.io/badge/Kalender-D946EF?style=flat-square" alt="Kalender"></picture> | Die eigene Erinnerungszeit bleibt erhalten, auch nach dem Ausschalten, und löst nur zur richtigen Uhrzeit aus |
+| <picture><img src="https://img.shields.io/badge/Kalender-D946EF?style=flat-square" alt="Kalender"></picture> | Eine kurz falsch gehende PC-Uhr löscht keine Haken |
+| <picture><img src="https://img.shields.io/badge/Kalender-D946EF?style=flat-square" alt="Kalender"></picture> | Der 26. Juli, 30. September und 12. Dezember reagieren sofort auf Klicks |
+| <picture><img src="https://img.shields.io/badge/Kalender-D946EF?style=flat-square" alt="Kalender"></picture> | Jahr im Handschrift-Datum und Google-Kalender-Links stimmen nach dem Wechsel |
+| <picture><img src="https://img.shields.io/badge/Kalender-D946EF?style=flat-square" alt="Kalender"></picture> | Titel, Monate, Namen und Serienzahl folgen der eingestellten Schriftfarbe |
+| <picture><img src="https://img.shields.io/badge/System-F59E0B?style=flat-square" alt="System"></picture> | P- und E-Kerne neuerer Intel-Prozessoren werden bei LibreHardwareMonitor erkannt |
+| <picture><img src="https://img.shields.io/badge/System-F59E0B?style=flat-square" alt="System"></picture> | CPU-Temperatur in Prozent, zweite Grafikkarte und Auslagerungsdatei zeigen richtige Werte |
+| <picture><img src="https://img.shields.io/badge/System-F59E0B?style=flat-square" alt="System"></picture> | Der WLAN-Knopf zeigt den WLAN-Zustand und reagiert auf jeden Klick |
+| <picture><img src="https://img.shields.io/badge/System-F59E0B?style=flat-square" alt="System"></picture> | Temperatur und WAN-Adresse kommen nach einem Verbindungsfehler schnell wieder |
+| <picture><img src="https://img.shields.io/badge/System-F59E0B?style=flat-square" alt="System"></picture> | Lautstärke, Helligkeit und Papierkorb zeigen und setzen den richtigen Stand |
+
+</details>
+
 ## 26.12.17
 
 - Sicherer und schlanker: kein Standort mehr an abgeschaltete Dienste, Weltzeit verschlüsselt, Paket 1,2 MB kleiner

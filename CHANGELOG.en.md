@@ -10,6 +10,54 @@
 
 </div>
 
+## 26.12.27
+
+- Shut down and restart ask first: the first click shows "OK?", only the second one runs it
+- A theme only changes the look: language, units, places, habits and weather service stay
+- All skins checked thoroughly, above all weather, habit calendar, world map and system
+
+<details>
+<summary><picture><img align="absmiddle" src="https://cdn.jsdelivr.net/gh/Hiarni/Rainmeter-Sonder@main/docs/badges/fix-en-32.svg" alt="32 bug fixes – Show list"></picture></summary>
+
+<br>
+
+| Area | What is better now |
+|:--|:--|
+| <picture><img src="https://img.shields.io/badge/Weather-3B82F6?style=flat-square" alt="Weather"></picture> | Official warnings show their full text again, even when there is only one |
+| <picture><img src="https://img.shields.io/badge/Weather-3B82F6?style=flat-square" alt="Weather"></picture> | Rain and rain probability appear at the right hour (Open-Meteo, MET Norway) |
+| <picture><img src="https://img.shields.io/badge/Weather-3B82F6?style=flat-square" alt="Weather"></picture> | Sunrise and sunset stay correct after the clock change, for MET Norway without an extra request |
+| <picture><img src="https://img.shields.io/badge/Weather-3B82F6?style=flat-square" alt="Weather"></picture> | Weather skins loaded at the same time no longer disturb each other's download |
+| <picture><img src="https://img.shields.io/badge/Weather-3B82F6?style=flat-square" alt="Weather"></picture> | After standby or midnight the weather is really fetched again |
+| <picture><img src="https://img.shields.io/badge/Weather-3B82F6?style=flat-square" alt="Weather"></picture> | Moon and rain of the 12th hour can be hidden, a long pollen line no longer covers anything |
+| <picture><img src="https://img.shields.io/badge/Weather-3B82F6?style=flat-square" alt="Weather"></picture> | When the sun sets after midnight (far north), sun position and day/night theme are right |
+| <picture><img src="https://img.shields.io/badge/Weather-3B82F6?style=flat-square" alt="Weather"></picture> | The temperature in WeatherLive sits at the same height as in the other weather skins |
+| <picture><img src="https://img.shields.io/badge/Radar-14B8A6?style=flat-square" alt="Radar"></picture> | Fast zooming no longer leaves broken radar images |
+| <picture><img src="https://img.shields.io/badge/Settings-EC4899?style=flat-square" alt="Settings"></picture> | A place without a match and "More places" no longer change your coordinates |
+| <picture><img src="https://img.shields.io/badge/Settings-EC4899?style=flat-square" alt="Settings"></picture> | Weather size and rain chart apply at once, numbers with a comma are accepted |
+| <picture><img src="https://img.shields.io/badge/Settings-EC4899?style=flat-square" alt="Settings"></picture> | The color picker keeps the opacity and recolors the weather skins at once |
+| <picture><img src="https://img.shields.io/badge/Settings-EC4899?style=flat-square" alt="Settings"></picture> | Names with an apostrophe (Anna's PC) can be saved |
+| <picture><img src="https://img.shields.io/badge/World_map-0EA5E9?style=flat-square" alt="World map"></picture> | A place without a match or the 16th place no longer overwrites an existing one |
+| <picture><img src="https://img.shields.io/badge/World_map-0EA5E9?style=flat-square" alt="World map"></picture> | Time zones update daily around the clock change and survive a failed request |
+| <picture><img src="https://img.shields.io/badge/World_map-0EA5E9?style=flat-square" alt="World map"></picture> | Rocket launches show local time and the right year around New Year |
+| <picture><img src="https://img.shields.io/badge/Themes-8B5CF6?style=flat-square" alt="Themes"></picture> | A backup is really made before switching, the wallpaper is saved with the theme |
+| <picture><img src="https://img.shields.io/badge/Themes-8B5CF6?style=flat-square" alt="Themes"></picture> | Special characters in the name and the first night theme with spaces work |
+| <picture><img src="https://img.shields.io/badge/Visualizer-10B981?style=flat-square" alt="Visualizer"></picture> | Presets save what was just applied, frequency and FFT apply at once |
+| <picture><img src="https://img.shields.io/badge/Visualizer-10B981?style=flat-square" alt="Visualizer"></picture> | Maximum Stargazer density no longer freezes Rainmeter |
+| <picture><img src="https://img.shields.io/badge/Calendar-D946EF?style=flat-square" alt="Calendar"></picture> | Habits start empty in the new year instead of showing old check marks |
+| <picture><img src="https://img.shields.io/badge/Calendar-D946EF?style=flat-square" alt="Calendar"></picture> | Habits added later or switched off count correctly for the streak |
+| <picture><img src="https://img.shields.io/badge/Calendar-D946EF?style=flat-square" alt="Calendar"></picture> | Your own reminder time is kept, even after switching it off, and only triggers at the right time |
+| <picture><img src="https://img.shields.io/badge/Calendar-D946EF?style=flat-square" alt="Calendar"></picture> | A PC clock that is briefly wrong no longer clears check marks |
+| <picture><img src="https://img.shields.io/badge/Calendar-D946EF?style=flat-square" alt="Calendar"></picture> | 26 July, 30 September and 12 December react to clicks at once |
+| <picture><img src="https://img.shields.io/badge/Calendar-D946EF?style=flat-square" alt="Calendar"></picture> | Year in the handwriting date and Google Calendar links are right after the change |
+| <picture><img src="https://img.shields.io/badge/Calendar-D946EF?style=flat-square" alt="Calendar"></picture> | Title, months, names and streak number follow the chosen font color |
+| <picture><img src="https://img.shields.io/badge/System-F59E0B?style=flat-square" alt="System"></picture> | P and E cores of newer Intel processors are recognized with LibreHardwareMonitor |
+| <picture><img src="https://img.shields.io/badge/System-F59E0B?style=flat-square" alt="System"></picture> | CPU temperature in percent, second graphics card and page file show correct values |
+| <picture><img src="https://img.shields.io/badge/System-F59E0B?style=flat-square" alt="System"></picture> | The Wi-Fi button shows the Wi-Fi state and reacts to every click |
+| <picture><img src="https://img.shields.io/badge/System-F59E0B?style=flat-square" alt="System"></picture> | Temperature and WAN address return quickly after a failed connection |
+| <picture><img src="https://img.shields.io/badge/System-F59E0B?style=flat-square" alt="System"></picture> | Volume, brightness and recycle bin show and set the right state |
+
+</details>
+
 ## 26.12.17
 
 - Safer and leaner: no location sent to retired services, encrypted world clock, package 1.2 MB smaller

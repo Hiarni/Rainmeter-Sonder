@@ -52,7 +52,7 @@ Choose your weather service · coloured weather warnings · "rain from 14:45" ·
 | **Warnings** | official warnings in the colour of their level, "rain from 14:45" for the next 2 hours, UV and pollen |
 | **Radar** | rain radar of the last 2 hours around your place, world map with radar, day/night shadow and ISS |
 | **Clock and calendar** | 12/24 h, world time, calendar, habit calendar with streak counter and note |
-| **System** | CPU, RAM, GPU, temperatures and fans via [LibreHardwareMonitor](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor), network, recycle bin, visualizer |
+| **System** | CPU, RAM, GPU, temperatures and fans via [LibreHardwareMonitor](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor), network, recycle bin, visualizer, shut down and restart with confirmation |
 | **Customise** | size, colours, fonts, info box (text size, transparency, colour), fetch every 5–30 minutes, German and English |
 
 ## What works and what doesn't

@@ -52,7 +52,7 @@ Wetterdienst frei wählbar · farbige Unwetterwarnungen · „Regen ab 14:45“ 
 | **Warnungen** | amtliche Warnungen in der Farbe der Stufe, „Regen ab 14:45“ für die nächsten 2 Stunden, UV und Pollen |
 | **Radar** | Regenradar der letzten 2 Stunden rund um deinen Ort, Weltkarte mit Radar, Tag-Nacht-Schatten und ISS |
 | **Uhr und Kalender** | 12/24 h, Weltzeit, Kalender, Gewohnheits-Kalender mit Serienzähler und Notiz |
-| **System** | CPU, RAM, GPU, Temperaturen und Lüfter über [LibreHardwareMonitor](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor), Netzwerk, Papierkorb, Visualizer |
+| **System** | CPU, RAM, GPU, Temperaturen und Lüfter über [LibreHardwareMonitor](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor), Netzwerk, Papierkorb, Visualizer, Ausschalten und Neustart mit Rückfrage |
 | **Anpassen** | Größe, Farben, Schriften, Infokasten (Schrift, Transparenz, Farbe), Abruf alle 5–30 Minuten, Deutsch und Englisch |
 
 ## Was geht und was nicht
