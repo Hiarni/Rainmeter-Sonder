@@ -4,14 +4,22 @@ function Initialize()
     dofile(SKIN:MakePathAbsolute('Extra\\Scripts\\HSBLib.lua'))
     colors = {}
     colors.scrubber_cursor_hue,colors.scrubber_cursor_sat = RGBtoHSB(SKIN:GetVariable('colorBorder'))
+    SetRGB('255,255,255')
     SetRGB(SKIN:GetVariable('baseColor'))
+    -- Deckkraft merken; fast durchsichtige Farben (Vorgabe "aus") werden wie bisher deckend, sonst bliebe die Wahl unsichtbar
+    colors.alpha = tonumber(string.match(SKIN:GetVariable('baseColor'), '^%s*%d+%s*,%s*%d+%s*,%s*%d+%s*,%s*(%d+)'))
+    if colors.alpha and colors.alpha < 10 then colors.alpha = nil end
 
 end
 
 function Update() end
 
 -- return the specified color from the colors table
-function GetColor(key) return colors[key] or 0 end
+function GetColor(key)
+    -- 'save_rgb': aktuelle Farbe mit der Deckkraft der Ausgangsfarbe
+    if key == 'save_rgb' then return colors.cur_rgb .. (colors.alpha and ',' .. colors.alpha or '') end
+    return colors[key] or 0
+end
 
 -- set scrubber properties based on current color
 function SetScrubbers()
@@ -46,8 +54,11 @@ end
 function SetRGB(...)
 
     if arg.n == 1 then
-        colors.cur_rgb = arg[1]
-        colors.cur_r, colors.cur_g, colors.cur_b = string.match(colors.cur_rgb, '(%d+),(%d+),(%d+)')
+        local r, g, b = string.match(arg[1], '(%d+)%s*,%s*(%d+)%s*,%s*(%d+)')
+        -- unvollständige Eingabe: bisherige Farbe behalten
+        if not r then return end
+        colors.cur_r, colors.cur_g, colors.cur_b = math.min(r, 255), math.min(g, 255), math.min(b, 255)
+        colors.cur_rgb = string.format('%s,%s,%s', colors.cur_r, colors.cur_g, colors.cur_b)
     else
         colors['cur_' .. arg[1]] = arg[3] and arg[2] or Round(Clamp((SKIN:ParseFormula(arg[2]) * 255),0,255),0)
         colors.cur_rgb = string.format('%s,%s,%s', colors.cur_r, colors.cur_g, colors.cur_b)
