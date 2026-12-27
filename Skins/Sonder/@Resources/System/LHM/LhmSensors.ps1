@@ -39,18 +39,20 @@ $v['LHM-CPU0-PackageTemp'] = Get-Rx $pkg
 # ohne CPU-Temperatur (LibreHardwareMonitor ohne Adminrechte) beim nächsten Laden erneut suchen
 $v['lhmFound'] = [int][bool]$pkg
 $cpuVolt = Find-Sensor $cpu @('Voltage') @('^CPU Core$', '^Core \(SVI\d TFN\)$', '^Core VIDs$')
+# Kerne der Reihe nach; Intel-Hybrid heißt "P-Core #1" … "E-Core #1"
+$cores = @(if ($cpu) { $cpu.Sensors | Where-Object { $_.Type -eq 'Temperature' -and $_.Text -match '^(CPU |[PE]-)?Core #\d+$' } })
 for ($i = 0; $i -lt 32; $i++) {
-    $n = $i + 1
-    $t = Find-Sensor $cpu @('Temperature') @("^(CPU )?Core #$n$")
-    $vid = Find-Sensor $cpu @('Voltage') @("^(CPU )?Core #$n VID$", "^(CPU )?Core #$n$")
+    $t = $(if ($i -lt $cores.Count) { $cores[$i] } else { $null })
+    $n = $(if ($t) { [regex]::Escape($t.Text) } else { "(CPU )?Core #$($i + 1)" })
+    $vid = Find-Sensor $cpu @('Voltage') @("^$n VID$", "^$n$")
     # AMD Zen meldet keine Temperatur je Kern: dann die Gesamttemperatur zeigen
     $v["LHM-CPU0-Core$($i)Temp"] = Get-Rx $(if ($t) { $t } else { $pkg })
     $v["LHM-CPU0-Core$($i)Vid"] = Get-Rx $(if ($vid) { $vid } else { $cpuVolt })
 }
-$v['LHM-CPU0-RingClock'] = Get-Rx (Find-Sensor $cpu @('Clock') @('^(CPU )?Core #1$', '^Cores \(Average\)$', '^(?!Bus).+'))
+$v['LHM-CPU0-RingClock'] = Get-Rx (Find-Sensor $cpu @('Clock') @('^(CPU |P-)?Core #1$', '^Cores \(Average\)$', '^(?!Bus).+'))
 # TjMax: Intel = Kerntemperatur + Abstand zu TjMax, AMD Zen 95 °C, sonst 100 °C
-$dist = Get-Raw (Find-Sensor $cpu @('Temperature') @('^(CPU )?Core #1 Distance to TjMax$'))
-$core1 = Get-Raw (Find-Sensor $cpu @('Temperature') @('^(CPU )?Core #1$'))
+$dist = Get-Raw (Find-Sensor $cpu @('Temperature') @('^(CPU |P-)?Core #1 Distance to TjMax$'))
+$core1 = Get-Raw (Find-Sensor $cpu @('Temperature') @('^(CPU |P-)?Core #1$'))
 $v['LHM-CPU0-TjMax'] = $(if ($null -ne $dist -and $null -ne $core1) { [math]::Round($core1 + $dist) } elseif ($cpu -and $cpu.Id -match 'amd') { 95 } else { 100 })
 $v['lhmCpuName'] = $(if ($cpu) { $cpu.Name -replace '[\r\n#\[\]"]', ' ' } else { '' })
 
