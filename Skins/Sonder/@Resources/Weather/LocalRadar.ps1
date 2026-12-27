@@ -42,6 +42,11 @@ function Get-Tiles([scriptblock]$url) {
     $g.Dispose(); $bmp
 }
 
+# Zoomen startet einen neuen Lauf, während der alte noch lädt: nacheinander, der neueste schreibt zuletzt
+$mx = New-Object Threading.Mutex $false, 'Local\SonderRadar'
+try { [void]$mx.WaitOne(60000) } catch {}
+# erst fertig schreiben, dann umbenennen: ein Abbruch hinterlässt sonst ein kaputtes Bild im Zwischenspeicher
+function Save-Png($bmp, [string]$path) { $bmp.Save("$path.tmp", [Drawing.Imaging.ImageFormat]::Png); $bmp.Dispose(); Move-Item -Force "$path.tmp" $path }
 try {
     $key = '{0}_{1}_{2}_{3}x{4}' -f $Zoom, $la.ToString('0.###', $Inv), $lo.ToString('0.###', $Inv), $W, $H
     $baseFile = Join-Path $cache "base_$key.png"
@@ -55,7 +60,7 @@ try {
             [single[]]@(0, 0, 0, 1, 0), [single[]]@(0.36, 0.38, 0.44, 0, 1)))
         $ia = New-Object Drawing.Imaging.ImageAttributes; $ia.SetColorMatrix($m)
         $g.DrawImage($b, (New-Object Drawing.Rectangle 0, 0, $W, $H), 0, 0, $W, $H, 'Pixel', $ia); $g.Dispose(); $b.Dispose()
-        $d.Save($baseFile, [Drawing.Imaging.ImageFormat]::Png); $d.Dispose()
+        Save-Png $d $baseFile
     }
     $maps = $wc.DownloadString('https://api.rainviewer.com/public/weather-maps.json') | ConvertFrom-Json
     $frames = @($maps.radar.past | Select-Object -Last 13)
@@ -84,7 +89,7 @@ try {
             $sz = $g.MeasureString($src, $small)
             $g.DrawString($src, $small, (New-Object Drawing.SolidBrush ([Drawing.Color]::FromArgb(150, 255, 255, 255))), $W - $sz.Width - 8, $H - 20)
             $g.Dispose()
-            $out.Save($file, [Drawing.Imaging.ImageFormat]::Png); $out.Dispose()
+            Save-Png $out $file
         }
         $keep += $file
     }
