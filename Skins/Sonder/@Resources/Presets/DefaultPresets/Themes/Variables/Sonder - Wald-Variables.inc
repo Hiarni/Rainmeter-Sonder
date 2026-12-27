@@ -2,8 +2,6 @@
 ;************************************** All ***************************************
 notifyUpdates=1
 CheckForPrereleases=0
-RandomNumGenerated=1
-RandomNumID=437597227
 LanguageOverride=Local
 ; Main - Used on almost every skin and settings (~600 places)
 SonderFontMain=TeX Gyre Adventor
