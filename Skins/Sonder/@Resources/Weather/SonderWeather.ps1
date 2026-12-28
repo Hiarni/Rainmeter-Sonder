@@ -433,7 +433,7 @@ function Get-SourceName {
     $n = $SourceNames[$script:UsedModel]; if (-not $n) { $n = $script:UsedModel }
     if ($script:UsedModel -eq 'best_match') { $n } else { "$n · Open-Meteo" }
 }
-# Zeitversatz des Orts (Get-Nowcast holt ihn), bis dahin der des PCs
+# Zeitversatz des Orts: der des PCs, bis der Wetterdienst (unten) oder Get-Nowcast den richtigen liefert
 $PlaceOff = [DateTimeOffset]::Now.Offset
 # Uhrzeit am Ort; [datetime] ist schon Ortszeit, [DateTimeOffset] wird umgerechnet
 function Fmt-Clock($t) {
@@ -635,8 +635,9 @@ try {
         $tzAbbr = ''
         try { $tzAbbr = (Get-Json "https://api.weather.com/v3/dateTime?geocode=$Lat,$Lon&format=json&apiKey=$ApiKey").timeZoneAbbreviation } catch {}
         $j = $raw.TrimEnd(); Write-Atomic ($j.Substring(0, $j.Length - 1) + ",`"timeZoneAbbreviation`":`"$tzAbbr`"}")
-        $place = Get-Place; [void](Get-Alerts $place.countryCode); Write-Info $place.countryCode
         $wc = $raw | ConvertFrom-Json
+        try { $PlaceOff = [DateTimeOffset]::Parse($wc.'v3-wx-observations-current'.validTimeLocal, $Inv).Offset } catch {}
+        $place = Get-Place; [void](Get-Alerts $place.countryCode); Write-Info $place.countryCode
         Write-Days $wc.'v3-wx-forecast-daily-15day'
         Write-Tips $wc.'v3-wx-observations-current' $wc.'v3-wx-forecast-daily-15day'
         $hc = $wc.'v3-wx-forecast-hourly-12hour'
@@ -649,6 +650,7 @@ try {
             Feels = (C $hc.temperatureFeelsLike[$j]); Wind = (K $hc.windSpeed[$j]); WindDir = $hc.windDirection[$j]; Gust = (K $hc.windGust[$j]); Humidity = $hc.relativeHumidity[$j]; Uv = $hc.uvIndex[$j]; Cloud = $hc.cloudCover[$j] } })
     } else {
         $w = if ($Provider -eq 'metno') { Get-MetNo } else { Get-OpenMeteo }
+        if ($w.Offset) { $PlaceOff = [TimeSpan]::Parse($w.Offset.TrimStart('+'), $Inv) }
         $place = Get-Place
         $obj = [ordered]@{
             id = "$Lat,$Lon"; source = $Provider; model = $Model
