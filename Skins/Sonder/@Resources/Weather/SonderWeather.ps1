@@ -191,7 +191,7 @@ function Get-Alerts([string]$cc) {
                 foreach ($a in $r.alerts) {
                     $lvl = @{ minor = 1; moderate = 2; severe = 3; extreme = 4 }[$a.severity]
                     $ev = $Culture.TextInfo.ToTitleCase($(if ($De) { $a.event_de } else { $a.event_en }).ToLower())
-                    $list += , @($ev, $lvl, $(if ($De) { $a.headline_de } else { $a.headline_en }), $(if ($a.expires) { [DateTimeOffset]::Parse($a.expires, $Inv).LocalDateTime }))
+                    $list += , @($ev, $lvl, $(if ($De) { $a.headline_de } else { $a.headline_en }), $(if ($a.expires) { [DateTimeOffset]::Parse($a.expires, $Inv) }))
                 }
             }
             'US' {
@@ -199,7 +199,7 @@ function Get-Alerts([string]$cc) {
                 foreach ($f in $r.features) {
                     $lvl = @{ Minor = 1; Moderate = 2; Severe = 3; Extreme = 4 }[$f.properties.severity]
                     $e = $(if ($f.properties.ends) { $f.properties.ends } else { $f.properties.expires })
-                    $list += , @($f.properties.event, $lvl, $f.properties.headline, $(if ($e) { [DateTimeOffset]::Parse($e, $Inv).LocalDateTime }))
+                    $list += , @($f.properties.event, $lvl, $f.properties.headline, $(if ($e) { [DateTimeOffset]::Parse($e, $Inv) }))
                 }
             }
         }
@@ -433,20 +433,24 @@ function Get-SourceName {
     $n = $SourceNames[$script:UsedModel]; if (-not $n) { $n = $script:UsedModel }
     if ($script:UsedModel -eq 'best_match') { $n } else { "$n · Open-Meteo" }
 }
-function Fmt-Clock([datetime]$t) {
+# Zeitversatz des Orts (Get-Nowcast holt ihn), bis dahin der des PCs
+$PlaceOff = [DateTimeOffset]::Now.Offset
+# Uhrzeit am Ort; [datetime] ist schon Ortszeit, [DateTimeOffset] wird umgerechnet
+function Fmt-Clock($t) {
+    if ($t -is [DateTimeOffset]) { $t = $t.ToOffset($script:PlaceOff).DateTime }
     $hm = $t.ToString($Culture.DateTimeFormat.ShortTimePattern, $Culture)
-    $days = ($t.Date - (Get-Date).Date).Days
+    $days = ($t.Date - [DateTimeOffset]::UtcNow.ToOffset($script:PlaceOff).Date).Days
     if ($days -le 0) { $hm } elseif ($days -eq 1) { (T 'tomorrow ' 'morgen ') + $hm } else { $t.ToString('ddd ', $Culture) + $hm }
 }
 # Niederschlag der nächsten 2 Stunden in 15-Minuten-Schritten (Open-Meteo, egal welcher Dienst gewählt ist)
 function Get-Nowcast {
     $none = @('', '0,0,0,0,0,0,0,0')
     try { $r = Get-Json "https://api.open-meteo.com/v1/forecast?latitude=$Lat&longitude=$Lon&minutely_15=precipitation,snowfall&forecast_minutely_15=12&timezone=auto" } catch { return $none }
-    $off = [TimeSpan]::FromSeconds($r.utc_offset_seconds); $now = [DateTimeOffset]::UtcNow.ToOffset($off); $m = $r.minutely_15
+    $off = $script:PlaceOff = [TimeSpan]::FromSeconds($r.utc_offset_seconds); $now = [DateTimeOffset]::UtcNow.ToOffset($off); $m = $r.minutely_15
     $slots = @(for ($k = 0; $k -lt @($m.time).Count; $k++) {
         $t = [DateTimeOffset]::new([datetime]::ParseExact($m.time[$k], "yyyy-MM-dd'T'HH:mm", $Inv), $off)
         # der Wert ist die Summe der 15 Minuten vor $t
-        if ($t -gt $now) { [pscustomobject]@{ T = $t.AddMinutes(-15).LocalDateTime; P = [double]$m.precipitation[$k]; S = [double]$m.snowfall[$k] } }
+        if ($t -gt $now) { [pscustomobject]@{ T = $t.AddMinutes(-15); P = [double]$m.precipitation[$k]; S = [double]$m.snowfall[$k] } }
     }) | Select-Object -First 8
     $wet = @($slots | ForEach-Object { $_.P -ge 0.1 })
     if ($wet -notcontains $true) { return $none }
@@ -600,6 +604,7 @@ function Get-AirExtra {
 }
 
 function Write-Info([string]$cc) {
+    $nc = Get-Nowcast  # zuerst: liefert auch den Zeitversatz des Orts
     $warn = @(@($script:AlertList) | Where-Object { $_ } | Sort-Object { -[int]$_[1] })
     $lvl = 0; $wtext = ''; $wurl = ''
     if ($warn.Count) {
@@ -610,11 +615,10 @@ function Write-Info([string]$cc) {
         if ($warn.Count -gt 1) { $wtext += " (+$($warn.Count - 1))" }
         $wurl = @{ AT = 'https://warnungen.geosphere.at/'; DE = 'https://www.dwd.de/DE/wetter/warnungen_gemeinden/warnWetter_node.html'; US = "https://forecast.weather.gov/MapClick.php?lat=$Lat&lon=$Lon" }[$cc]
     }
-    $nc = Get-Nowcast
     # kurz, damit die Zeile auch in schmalen Skins einzeilig bleibt; Tooltip sagt, was es ist
     $stand = (Get-Date).ToString($Culture.DateTimeFormat.ShortTimePattern, $Culture)
     if ($script:AlertFail) { $stand += ' · ⚠ ' + (T 'warnings unavailable' 'Warnungen fehlen') }
-    Write-Atomic ("source=$(Get-SourceName)`nstand=$stand`nwarnlevel=$lvl`nwarntext=$($wtext -replace '\s+', ' ')`nwarnurl=$wurl`nrain=$($nc[0])`nbars=$($nc[1])`nextra=$(Get-AirExtra)`nend=1`n") (Join-Path $DataDir 'info.txt')
+    Write-Atomic ("source=$(Get-SourceName)`nstand=$stand`nwarnlevel=$lvl`nwarntext=$($wtext -replace '\s+', ' ')`nwarnurl=$wurl`nrain=$($nc[0])`nbars=$($nc[1])`nextra=$(Get-AirExtra)`ntz=$([int]($script:PlaceOff - [DateTimeOffset]::Now.Offset).TotalMinutes)`nend=1`n") (Join-Path $DataDir 'info.txt')
 }
 
 # mehrere Wetter-Skins rufen zur selben Sekunde ab: nacheinander schreiben (Windows gibt die Sperre beim Beenden frei)
