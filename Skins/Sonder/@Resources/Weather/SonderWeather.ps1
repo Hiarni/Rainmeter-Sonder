@@ -494,7 +494,9 @@ function Write-Tips($c, $d) {
     $L = @()
     $L += $c.wxPhraseLong
     $L += (T 'Temperature {0}° · feels like {1}°' 'Temperatur {0}° · gefühlt {1}°') -f (N $c.temperature), (N $c.temperatureFeelsLike)
-    if ($null -ne $c.temperatureMin24Hour -and $null -ne $c.temperatureMax24Hour) { $L += (T 'Today {0}° to {1}°' 'Heute {0}° bis {1}°') -f (N $c.temperatureMin24Hour), (N $c.temperatureMax24Hour) }
+    # Tageswerte wie in der Tageskachel; temperatureMax24Hour sind die letzten 24 Stunden
+    $dMin = $d.calendarDayTemperatureMin[0]; $dMax = $d.calendarDayTemperatureMax[0]
+    if ($null -ne $dMin -and $null -ne $dMax) { $L += (T 'Today {0}° to {1}°' 'Heute {0}° bis {1}°') -f (N $dMin), (N $dMax) }
     if ($null -ne $c.windSpeed) {
         $w = (T 'Wind {0} {1} {2}' 'Wind {0} {1} {2}') -f $c.windDirectionCardinal, (N $c.windSpeed), $uSp
         $L += $w
