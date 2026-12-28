@@ -1,7 +1,7 @@
 # Sonder: Sensoren von LibreHardwareMonitor (Webserver, data.json) erkennen und als Variablen nach LHM-Sensors.inc schreiben.
 # Die System-Skins lesen die Werte dann per WebParser über die SensorId (Rohwert "RawValue", feste Einheiten).
 # Ausgabe: "ok" (Datei neu geschrieben), "same" (nichts geändert) oder "offline" (Webserver nicht erreichbar).
-param([int]$Port = 8085, [string]$Out = (Join-Path $PSScriptRoot '..\LHM-Sensors.inc'), [string]$Json = '')
+param([int]$Port = 8085, [string]$Out = (Join-Path $PSScriptRoot '..\LHM-Sensors.inc'), [string]$Json = '', [int]$Threads = [Environment]::ProcessorCount)
 $ErrorActionPreference = 'Stop'
 try {
     if ($Json) { $j = Get-Content -Raw -Encoding UTF8 $Json | ConvertFrom-Json }
@@ -31,6 +31,8 @@ function Get-Raw($s) { if ($s -and "$($s.RawValue)" -match '^-?[\d.]+$') { [doub
 
 $v = [ordered]@{}
 $v['lhmFound'] = 0
+# Aufbau dieser Datei; nach einem Update mit neuem Aufbau erkennt der Skin die Sensoren von selbst neu
+$v['lhmFormat'] = 2
 $v['lhmPort'] = $Port
 
 $cpu = $hw | Where-Object { $_.Id -match '^/(intel|amd|generic)cpu/' } | Select-Object -First 1
@@ -41,6 +43,14 @@ $v['lhmFound'] = [int][bool]$pkg
 $cpuVolt = Find-Sensor $cpu @('Voltage') @('^CPU Core$', '^Core \(SVI\d TFN\)$', '^Core VIDs$')
 # Kerne der Reihe nach; Intel-Hybrid heißt "P-Core #1" … "E-Core #1"
 $cores = @(if ($cpu) { $cpu.Sensors | Where-Object { $_.Type -eq 'Temperature' -and $_.Text -match '^(CPU |[PE]-)?Core #\d+$' } })
+# Intel-Hybrid mit Hyper-Threading: P-Kerne haben zwei Threads, E-Kerne einen. Dann die Sensoren je Thread aufführen,
+# sonst je Kern (der Skin teilt die Threads gleichmäßig auf)
+$physical = $cores.Count
+$pc = @($cores | Where-Object { $_.Text -match '^P-' }); $ec = @($cores | Where-Object { $_.Text -match '^E-' })
+$perThread = $pc.Count -and $ec.Count -and $Threads -eq 2 * $pc.Count + $ec.Count
+if ($perThread) { $cores = @(@($pc | ForEach-Object { $_; $_ }) + $ec) }
+$v['lhmPerThread'] = [int]$perThread
+$v['LHM-CPU0-Cores'] = $physical
 for ($i = 0; $i -lt 32; $i++) {
     $t = $(if ($i -lt $cores.Count) { $cores[$i] } else { $null })
     $n = $(if ($t) { [regex]::Escape($t.Text) } else { "(CPU )?Core #$($i + 1)" })
