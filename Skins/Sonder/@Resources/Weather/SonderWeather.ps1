@@ -365,11 +365,11 @@ function Get-OpenMeteo {
 function Get-Pop($det) { if ($null -eq $det) { return $null }; if ($null -ne $det.probability_of_precipitation) { return [math]::Round($det.probability_of_precipitation) }; if ($det.precipitation_amount -gt 0) { 100 } else { 0 } }
 function Get-MetNo {
     $r = Get-Json "https://api.met.no/weatherapi/locationforecast/2.0/complete?lat=$Lat&lon=$Lon"
-    # shortcut: MET liefert UTC ohne Zeitzone des Orts, darum gilt die Zeitzone dieses PCs; bei fernen Orten auf Open-Meteo wechseln.
-    $tz = [TimeZoneInfo]::Local
+    # MET liefert UTC ohne Zeitzone des Orts: den Versatz bringt Get-Nowcast mit; fällt das aus, gilt überall die Zeit dieses PCs
+    $sameTz = $PlaceOff -eq [DateTimeOffset]::Now.Offset
     $ts = @($r.properties.timeseries)
     $rows = foreach ($t in $ts) {
-        $time = [DateTimeOffset]::Parse($t.time, $Inv); $time = [TimeZoneInfo]::ConvertTime($time, $tz)
+        $time = [DateTimeOffset]::Parse($t.time, $Inv); $time = if ($sameTz) { [TimeZoneInfo]::ConvertTime($time, [TimeZoneInfo]::Local) } else { $time.ToOffset($PlaceOff) }
         $det = $t.data.instant.details
         $sym = if ($t.data.next_1_hours) { $t.data.next_1_hours.summary.symbol_code } elseif ($t.data.next_6_hours) { $t.data.next_6_hours.summary.symbol_code } else { $null }
         [pscustomobject]@{ Time = $time; T = $det.air_temperature; Rh = $det.relative_humidity; P = $det.air_pressure_at_sea_level; W = $(if ($null -ne $det.wind_speed) { $det.wind_speed * 3.6 } else { $null })
@@ -604,7 +604,7 @@ function Get-AirExtra {
 }
 
 function Write-Info([string]$cc) {
-    $nc = Get-Nowcast  # zuerst: liefert auch den Zeitversatz des Orts
+    $nc = if ($script:Nowcast) { $script:Nowcast } else { Get-Nowcast }  # zuerst: liefert auch den Zeitversatz des Orts
     $warn = @(@($script:AlertList) | Where-Object { $_ } | Sort-Object { -[int]$_[1] })
     $lvl = 0; $wtext = ''; $wurl = ''
     if ($warn.Count) {
@@ -649,6 +649,7 @@ try {
             Temp = (C $hc.temperature[$j]); Rain = (M $hc.qpf[$j]); Pop = $hc.precipChance[$j]; Icon = $hc.iconCode[$j]; Phrase = $hc.wxPhraseLong[$j]
             Feels = (C $hc.temperatureFeelsLike[$j]); Wind = (K $hc.windSpeed[$j]); WindDir = $hc.windDirection[$j]; Gust = (K $hc.windGust[$j]); Humidity = $hc.relativeHumidity[$j]; Uv = $hc.uvIndex[$j]; Cloud = $hc.cloudCover[$j] } })
     } else {
+        if ($Provider -eq 'metno') { $Nowcast = Get-Nowcast }
         $w = if ($Provider -eq 'metno') { Get-MetNo } else { Get-OpenMeteo }
         if ($w.Offset) { $PlaceOff = [TimeSpan]::Parse($w.Offset.TrimStart('+'), $Inv) }
         $place = Get-Place
