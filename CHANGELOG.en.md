@@ -10,6 +10,55 @@
 
 </div>
 
+## 26.12.28
+
+- Updates keep your settings: habits, CPU, graphics card, drives and visualizer
+- Weather places in other time zones show sun, moon, rain and warnings in their local time
+- System and network more accurate: right cores on new Intel CPUs, bit/s as your provider states them
+
+<details>
+<summary><picture><img align="absmiddle" src="https://cdn.jsdelivr.net/gh/Hiarni/Rainmeter-Sonder@main/docs/badges/fix-en-33.svg" alt="33 bug fixes – Show list"></picture></summary>
+
+<br>
+
+| Area | What is better now |
+|:--|:--|
+| <picture><img src="https://img.shields.io/badge/Updates-EF4444?style=flat-square" alt="Updates"></picture> | Updates keep habits, CPU, graphics card and drive settings |
+| <picture><img src="https://img.shields.io/badge/Weather-3B82F6?style=flat-square" alt="Weather"></picture> | Automatic location also finds ambiguous places correctly |
+| <picture><img src="https://img.shields.io/badge/Weather-3B82F6?style=flat-square" alt="Weather"></picture> | The weather warning info box shows the colour of the warning level instead of always yellow |
+| <picture><img src="https://img.shields.io/badge/Weather-3B82F6?style=flat-square" alt="Weather"></picture> | Days without moonrise or moonset no longer cause formula errors |
+| <picture><img src="https://img.shields.io/badge/Weather-3B82F6?style=flat-square" alt="Weather"></picture> | "Today" in the info box shows the day's low and high instead of the last 24 hours |
+| <picture><img src="https://img.shields.io/badge/Weather-3B82F6?style=flat-square" alt="Weather"></picture> | Places in other time zones show sun, moon, rain and warning times in local time |
+| <picture><img src="https://img.shields.io/badge/Weather-3B82F6?style=flat-square" alt="Weather"></picture> | MET Norway shows places in other time zones in local time |
+| <picture><img src="https://img.shields.io/badge/Radar-14B8A6?style=flat-square" alt="Radar"></picture> | An interrupted download no longer leaves a broken radar image |
+| <picture><img src="https://img.shields.io/badge/Radar-14B8A6?style=flat-square" alt="Radar"></picture> | The radar is fetched only once per cycle |
+| <picture><img src="https://img.shields.io/badge/World_map-0EA5E9?style=flat-square" alt="World map"></picture> | The ISS no longer jumps to 0°/0° when the service fails |
+| <picture><img src="https://img.shields.io/badge/World_map-0EA5E9?style=flat-square" alt="World map"></picture> | Rocket launches after the next clock change show the right time |
+| <picture><img src="https://img.shields.io/badge/World_map-0EA5E9?style=flat-square" alt="World map"></picture> | Time travel shows the right hour just before the full hour |
+| <picture><img src="https://img.shields.io/badge/World_map-0EA5E9?style=flat-square" alt="World map"></picture> | Half and quarter hours at the places also get a plus sign |
+| <picture><img src="https://img.shields.io/badge/World_map-0EA5E9?style=flat-square" alt="World map"></picture> | Time zones are requested only for places you added, and the map reloads only once |
+| <picture><img src="https://img.shields.io/badge/World_map-0EA5E9?style=flat-square" alt="World map"></picture> | Clock changes are checked twice a day, after an error again after an hour at the earliest |
+| <picture><img src="https://img.shields.io/badge/World_map-0EA5E9?style=flat-square" alt="World map"></picture> | Two places added in quick succession both show the right time |
+| <picture><img src="https://img.shields.io/badge/System-F59E0B?style=flat-square" alt="System"></picture> | Turning VRAM off and on again shows the correct percentage |
+| <picture><img src="https://img.shields.io/badge/System-F59E0B?style=flat-square" alt="System"></picture> | Network drives no longer show a false 100% load |
+| <picture><img src="https://img.shields.io/badge/System-F59E0B?style=flat-square" alt="System"></picture> | Hiding drives also works with lowercase letters and while the skin is not loaded |
+| <picture><img src="https://img.shields.io/badge/System-F59E0B?style=flat-square" alt="System"></picture> | Maximum values for fans, temperature and VRAM only accept numbers above 0 |
+| <picture><img src="https://img.shields.io/badge/System-F59E0B?style=flat-square" alt="System"></picture> | Turning on the page file shows the amount only when it is selected |
+| <picture><img src="https://img.shields.io/badge/System-F59E0B?style=flat-square" alt="System"></picture> | A custom VRAM maximum is calculated the same way for both graphics cards |
+| <picture><img src="https://img.shields.io/badge/System-F59E0B?style=flat-square" alt="System"></picture> | The throttling warning icon works again (CPU at its temperature limit) |
+| <picture><img src="https://img.shields.io/badge/System-F59E0B?style=flat-square" alt="System"></picture> | The DISK heading no longer slides into the second graphics card block |
+| <picture><img src="https://img.shields.io/badge/System-F59E0B?style=flat-square" alt="System"></picture> | Intel CPUs with P and E cores show temperature and voltage on the right core |
+| <picture><img src="https://img.shields.io/badge/Network-64748B?style=flat-square" alt="Network"></picture> | The public IP address comes back within a minute after an error page |
+| <picture><img src="https://img.shields.io/badge/Network-64748B?style=flat-square" alt="Network"></picture> | Bit/s are calculated with 1000 instead of 1024 (100 Mbit/s instead of 95) |
+| <picture><img src="https://img.shields.io/badge/Network-64748B?style=flat-square" alt="Network"></picture> | The LAN address shows the connection in use instead of always the first adapter |
+| <picture><img src="https://img.shields.io/badge/Settings-EC4899?style=flat-square" alt="Settings"></picture> | The German label of the swap memory switch is now "SWAP" |
+| <picture><img src="https://img.shields.io/badge/Settings-EC4899?style=flat-square" alt="Settings"></picture> | The "Bluetooth Settings" menu entry is translated correctly in all languages |
+| <picture><img src="https://img.shields.io/badge/Settings-EC4899?style=flat-square" alt="Settings"></picture> | The colour picker and hiding now also reach the network, weather and advanced system skins |
+| <picture><img src="https://img.shields.io/badge/Themes-8B5CF6?style=flat-square" alt="Themes"></picture> | Switching themes by sun position also works for places in other time zones |
+| <picture><img src="https://img.shields.io/badge/Visualizer-10B981?style=flat-square" alt="Visualizer"></picture> | The selected style survives an update |
+
+</details>
+
 ## 26.12.27
 
 - Shut down and restart ask first: the first click shows "OK?", only the second one runs it

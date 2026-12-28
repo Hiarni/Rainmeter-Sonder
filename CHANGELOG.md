@@ -10,6 +10,55 @@
 
 </div>
 
+## 26.12.28
+
+- Updates behalten deine Einstellungen: Gewohnheiten, CPU, Grafikkarte, Laufwerke und Visualizer
+- Wetterorte in anderen Zeitzonen zeigen Sonne, Mond, Regen und Warnungen in ihrer Ortszeit
+- System und Netzwerk genauer: richtige Kerne bei neuen Intel-CPUs, Bit/s wie beim Internetanbieter
+
+<details>
+<summary><picture><img align="absmiddle" src="https://cdn.jsdelivr.net/gh/Hiarni/Rainmeter-Sonder@main/docs/badges/fix-de-33.svg" alt="33 Fehlerbehebungen – Liste anzeigen"></picture></summary>
+
+<br>
+
+| Bereich | Was jetzt besser ist |
+|:--|:--|
+| <picture><img src="https://img.shields.io/badge/Updates-EF4444?style=flat-square" alt="Updates"></picture> | Updates behalten Gewohnheiten, CPU-, Grafikkarten- und Laufwerks-Einstellungen |
+| <picture><img src="https://img.shields.io/badge/Wetter-3B82F6?style=flat-square" alt="Wetter"></picture> | Automatische Ortserkennung findet auch mehrdeutige Orte richtig |
+| <picture><img src="https://img.shields.io/badge/Wetter-3B82F6?style=flat-square" alt="Wetter"></picture> | Infokasten der Wetterwarnungen zeigt die Farbe der Warnstufe statt immer Gelb |
+| <picture><img src="https://img.shields.io/badge/Wetter-3B82F6?style=flat-square" alt="Wetter"></picture> | Tage ohne Mondaufgang oder Monduntergang erzeugen keine Formelfehler mehr |
+| <picture><img src="https://img.shields.io/badge/Wetter-3B82F6?style=flat-square" alt="Wetter"></picture> | „Heute“ im Infokasten zeigt Tiefst- und Höchstwert des Tages statt der letzten 24 Stunden |
+| <picture><img src="https://img.shields.io/badge/Wetter-3B82F6?style=flat-square" alt="Wetter"></picture> | Orte in anderen Zeitzonen zeigen Sonne, Mond, Regen- und Warnzeiten in Ortszeit |
+| <picture><img src="https://img.shields.io/badge/Wetter-3B82F6?style=flat-square" alt="Wetter"></picture> | MET Norway zeigt Orte in anderen Zeitzonen in Ortszeit |
+| <picture><img src="https://img.shields.io/badge/Radar-14B8A6?style=flat-square" alt="Radar"></picture> | Ein abgebrochener Abruf hinterlässt kein kaputtes Radarbild mehr |
+| <picture><img src="https://img.shields.io/badge/Radar-14B8A6?style=flat-square" alt="Radar"></picture> | Das Radar wird nur noch einmal je Zyklus abgerufen |
+| <picture><img src="https://img.shields.io/badge/Weltkarte-0EA5E9?style=flat-square" alt="Weltkarte"></picture> | Die ISS springt bei einer Störung des Dienstes nicht mehr auf 0°/0° |
+| <picture><img src="https://img.shields.io/badge/Weltkarte-0EA5E9?style=flat-square" alt="Weltkarte"></picture> | Raketenstarts nach der nächsten Zeitumstellung stehen zur richtigen Uhrzeit |
+| <picture><img src="https://img.shields.io/badge/Weltkarte-0EA5E9?style=flat-square" alt="Weltkarte"></picture> | Die Zeitreise zeigt kurz vor der vollen Stunde die richtige Stunde |
+| <picture><img src="https://img.shields.io/badge/Weltkarte-0EA5E9?style=flat-square" alt="Weltkarte"></picture> | Halbe und Viertelstunden stehen bei den Orten auch mit Pluszeichen |
+| <picture><img src="https://img.shields.io/badge/Weltkarte-0EA5E9?style=flat-square" alt="Weltkarte"></picture> | Zeitzonen werden nur für angelegte Orte abgefragt, die Karte lädt danach nur einmal neu |
+| <picture><img src="https://img.shields.io/badge/Weltkarte-0EA5E9?style=flat-square" alt="Weltkarte"></picture> | Zeitumstellungen werden zweimal täglich geprüft, nach einem Fehler frühestens eine Stunde später erneut |
+| <picture><img src="https://img.shields.io/badge/Weltkarte-0EA5E9?style=flat-square" alt="Weltkarte"></picture> | Zwei schnell nacheinander angelegte Orte zeigen beide die richtige Uhrzeit |
+| <picture><img src="https://img.shields.io/badge/System-F59E0B?style=flat-square" alt="System"></picture> | VRAM aus- und wieder einschalten zeigt den richtigen Prozentwert |
+| <picture><img src="https://img.shields.io/badge/System-F59E0B?style=flat-square" alt="System"></picture> | Netzlaufwerke zeigen keine falsche Auslastung von 100 % mehr |
+| <picture><img src="https://img.shields.io/badge/System-F59E0B?style=flat-square" alt="System"></picture> | Laufwerke ausblenden geht auch mit Kleinbuchstaben und bei nicht geladenem Skin |
+| <picture><img src="https://img.shields.io/badge/System-F59E0B?style=flat-square" alt="System"></picture> | Höchstwerte für Lüfter, Temperatur und VRAM nehmen nur noch Zahlen über 0 an |
+| <picture><img src="https://img.shields.io/badge/System-F59E0B?style=flat-square" alt="System"></picture> | Auslagerungsdatei einschalten zeigt die Menge nur, wenn sie gewählt ist |
+| <picture><img src="https://img.shields.io/badge/System-F59E0B?style=flat-square" alt="System"></picture> | Eigenes VRAM-Maximum wird bei beiden Grafikkarten gleich gerechnet |
+| <picture><img src="https://img.shields.io/badge/System-F59E0B?style=flat-square" alt="System"></picture> | Warnsymbol bei Drosselung funktioniert wieder (CPU am Temperaturlimit) |
+| <picture><img src="https://img.shields.io/badge/System-F59E0B?style=flat-square" alt="System"></picture> | Überschrift DISK rutscht nicht mehr in den Block der zweiten Grafikkarte |
+| <picture><img src="https://img.shields.io/badge/System-F59E0B?style=flat-square" alt="System"></picture> | Intel-CPUs mit P- und E-Kernen zeigen Temperatur und Spannung beim richtigen Kern |
+| <picture><img src="https://img.shields.io/badge/Netzwerk-64748B?style=flat-square" alt="Netzwerk"></picture> | Die öffentliche IP-Adresse erscheint nach einer Fehlerseite wieder nach einer Minute |
+| <picture><img src="https://img.shields.io/badge/Netzwerk-64748B?style=flat-square" alt="Netzwerk"></picture> | Bit/s werden mit 1000 statt 1024 gerechnet (100 Mbit/s statt 95) |
+| <picture><img src="https://img.shields.io/badge/Netzwerk-64748B?style=flat-square" alt="Netzwerk"></picture> | Die LAN-Adresse zeigt die genutzte Verbindung statt immer den ersten Adapter |
+| <picture><img src="https://img.shields.io/badge/Einstellungen-EC4899?style=flat-square" alt="Einstellungen"></picture> | Der Schalter für den Auslagerungsspeicher heißt auf Deutsch jetzt „SWAP“ statt „Tauschen“ |
+| <picture><img src="https://img.shields.io/badge/Einstellungen-EC4899?style=flat-square" alt="Einstellungen"></picture> | Der Menüpunkt „Bluetooth-Einstellungen“ ist in allen Sprachen richtig übersetzt |
+| <picture><img src="https://img.shields.io/badge/Einstellungen-EC4899?style=flat-square" alt="Einstellungen"></picture> | Farbwähler und Ausblenden erreichen auch Netzwerk-, Wetter- und erweiterten System-Skin |
+| <picture><img src="https://img.shields.io/badge/Themes-8B5CF6?style=flat-square" alt="Themes"></picture> | Der Designwechsel nach Sonnenstand stimmt auch für Orte in anderen Zeitzonen |
+| <picture><img src="https://img.shields.io/badge/Visualizer-10B981?style=flat-square" alt="Visualizer"></picture> | Die gewählte Art bleibt nach einem Update erhalten |
+
+</details>
+
 ## 26.12.27
 
 - Ausschalten und Neustart fragen nach: Der erste Klick zeigt „OK?“, erst der zweite führt aus
