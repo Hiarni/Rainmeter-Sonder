@@ -651,7 +651,7 @@ try {
     } else {
         if ($Provider -eq 'metno') { $Nowcast = Get-Nowcast }
         $w = if ($Provider -eq 'metno') { Get-MetNo } else { Get-OpenMeteo }
-        if ($w.Offset) { $PlaceOff = [TimeSpan]::Parse($w.Offset.TrimStart('+'), $Inv) }
+        if ($Provider -ne 'metno') { $PlaceOff = [TimeSpan]::Parse($w.Offset.TrimStart('+'), $Inv) }
         $place = Get-Place
         $obj = [ordered]@{
             id = "$Lat,$Lon"; source = $Provider; model = $Model
