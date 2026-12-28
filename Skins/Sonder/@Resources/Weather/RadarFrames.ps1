@@ -36,7 +36,9 @@ function Get-Frame([string]$host_, [string]$path, [string]$file) {
         $g.DrawImage($merc, (New-Object Drawing.Rectangle 0, $row, 2048, 1), (New-Object Drawing.Rectangle 0, ([int][math]::Floor($my)), 1024, 1), 'Pixel')
     }
     $g.Dispose(); $merc.Dispose()
-    $out.Save($file, [Drawing.Imaging.ImageFormat]::Png); $out.Dispose()
+    # erst fertig speichern, dann umbenennen: ein Abbruch hinterlässt sonst ein kaputtes Bild im Zwischenspeicher
+    $out.Save("$file.tmp", [Drawing.Imaging.ImageFormat]::Png); $out.Dispose()
+    Move-Item -Force "$file.tmp" $file
 }
 
 try {
@@ -52,7 +54,7 @@ try {
     }
     # nummerierte Bilder für die Skin-Schleife; fehlen Bilder, wird das neueste wiederholt
     for ($i = 1; $i -le 13; $i++) { Copy-Item -Force $keep[[math]::Min($i, $keep.Count) - 1] (Join-Path $OutDir "$i.png") }
-    Get-ChildItem $cache -Filter *.png | Where-Object { $keep -notcontains $_.FullName } | Remove-Item -Force
+    Get-ChildItem $cache -File | Where-Object { $keep -notcontains $_.FullName } | Remove-Item -Force
     exit 0
 } catch {
     Write-Output "RadarFrames: $($_.Exception.Message)"
