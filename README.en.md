@@ -42,18 +42,18 @@ Choose your weather service · coloured weather warnings · "rain from 14:45" ·
 
 1. Install [Rainmeter](https://www.rainmeter.net) 5.0 or newer.
 2. Double-click **`Sonder-v….rmskin`** from the [releases](../../releases/latest) and load the **Sonder Layout** (the title image is **Sonder - Wald**). Your settings are kept when updating.
-3. Click the temperature: enter your place or let it be detected, and pick the weather service under **Data: …**. The one suggested for your country is at the top.
+3. Click the temperature: enter your place or let it be detected, and pick the weather service under **Data: …**. The one recommended for your country is right below it, marked ★.
 
 ## Features
 
 | Area | What Sonder does |
 |:--|:--|
-| **Weather** | 17 services and national models to choose from, up to 15 days on demand, 24-hour curve, info box with every value on hover |
+| **Weather** | 17 services and national models to choose from, up to 15 days on demand, 24-hour curve, info box with every value on hover, times in the local time of the weather location |
 | **Warnings** | official warnings in the colour of their level, "rain from 14:45" for the next 2 hours, UV and pollen |
-| **Radar** | rain radar of the last 2 hours around your place, world map with radar, day/night shadow and ISS |
+| **Radar and world map** | rain radar of the last 2 hours around your place, world map with radar, day/night shadow, ISS, rocket launches and the time in your own places |
 | **Clock and calendar** | 12/24 h, world time, calendar, habit calendar with streak counter and note |
 | **System** | CPU, RAM, GPU, temperatures and fans via [LibreHardwareMonitor](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor), network, recycle bin, visualizer, shut down and restart with confirmation |
-| **Customise** | size, colours, fonts, info box (text size, transparency, colour), fetch every 5–30 minutes, German and English |
+| **Customise** | size, colours, fonts, info box (text size, transparency, colour), fetch every 5–30 minutes, save your own themes, switch between a day and a night theme, German and English |
 
 ## What works and what doesn't
 
@@ -75,6 +75,7 @@ Only coordinates or your search term are sent; there is no tracking.
 | Purpose | Server |
 |:--|:--|
 | Weather | [Open-Meteo](https://open-meteo.com) with the models of GeoSphere, DWD, MeteoSwiss, Météo-France, ItaliaMeteo, KNMI, DMI, MET Nordic, Met Office, NOAA, Environment Canada, JMA, BOM and ECMWF; [MET Norway](https://api.met.no); Weather.com only with your own key |
+| Moonrise and moonset | MET Norway, even when Open-Meteo is selected |
 | Warnings | GeoSphere Austria, DWD via [Bright Sky](https://brightsky.dev), NWS (api.weather.gov) |
 | UV, pollen, rain in the next 2 h | Open-Meteo (Air Quality: CAMS, Copernicus) |
 | Radar | [RainViewer](https://www.rainviewer.com), map from tile.openstreetmap.org |

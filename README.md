@@ -42,18 +42,18 @@ Wetterdienst frei wählbar · farbige Unwetterwarnungen · „Regen ab 14:45“ 
 
 1. [Rainmeter](https://www.rainmeter.net) 5.0 oder neuer installieren.
 2. **`Sonder-v….rmskin`** aus den [Releases](../../releases/latest) doppelklicken und das Layout **Sonder Layout** laden (das Titelbild ist **Sonder - Wald**). Bei Updates bleiben deine Einstellungen erhalten.
-3. Auf die Temperatur klicken: Ort eintragen oder erkennen lassen, unter **Daten: …** den Wetterdienst wählen. Der für dein Land empfohlene steht ganz oben.
+3. Auf die Temperatur klicken: Ort eintragen oder erkennen lassen, unter **Daten: …** den Wetterdienst wählen. Der für dein Land empfohlene steht mit ★ direkt darunter.
 
 ## Funktionen
 
 | Bereich | Was Sonder kann |
 |:--|:--|
-| **Wetter** | 17 Dienste und nationale Modelle zur Wahl, bis 15 Tage aufklappbar, 24-Stunden-Kurve, Infokasten mit allen Werten beim Überfahren |
+| **Wetter** | 17 Dienste und nationale Modelle zur Wahl, bis 15 Tage aufklappbar, 24-Stunden-Kurve, Infokasten mit allen Werten beim Überfahren, Zeiten in der Ortszeit des Wetterorts |
 | **Warnungen** | amtliche Warnungen in der Farbe der Stufe, „Regen ab 14:45“ für die nächsten 2 Stunden, UV und Pollen |
-| **Radar** | Regenradar der letzten 2 Stunden rund um deinen Ort, Weltkarte mit Radar, Tag-Nacht-Schatten und ISS |
+| **Radar und Weltkarte** | Regenradar der letzten 2 Stunden rund um deinen Ort, Weltkarte mit Radar, Tag-Nacht-Schatten, ISS, Raketenstarts und Uhrzeit eigener Orte |
 | **Uhr und Kalender** | 12/24 h, Weltzeit, Kalender, Gewohnheits-Kalender mit Serienzähler und Notiz |
 | **System** | CPU, RAM, GPU, Temperaturen und Lüfter über [LibreHardwareMonitor](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor), Netzwerk, Papierkorb, Visualizer, Ausschalten und Neustart mit Rückfrage |
-| **Anpassen** | Größe, Farben, Schriften, Infokasten (Schrift, Transparenz, Farbe), Abruf alle 5–30 Minuten, Deutsch und Englisch |
+| **Anpassen** | Größe, Farben, Schriften, Infokasten (Schrift, Transparenz, Farbe), Abruf alle 5–30 Minuten, eigene Designs speichern, Wechsel zwischen Tag- und Nacht-Design, Deutsch und Englisch |
 
 ## Was geht und was nicht
 
@@ -75,6 +75,7 @@ Gesendet werden nur Koordinaten oder der Suchbegriff, es gibt kein Tracking.
 | Zweck | Server |
 |:--|:--|
 | Wetter | [Open-Meteo](https://open-meteo.com) mit den Modellen von GeoSphere, DWD, MeteoSchweiz, Météo-France, ItaliaMeteo, KNMI, DMI, MET Nordic, Met Office, NOAA, Environment Canada, JMA, BOM und ECMWF; [MET Norway](https://api.met.no); Weather.com nur mit eigenem Schlüssel |
+| Mondauf- und -untergang | MET Norway, auch wenn Open-Meteo gewählt ist |
 | Warnungen | GeoSphere Austria, DWD über [Bright Sky](https://brightsky.dev), NWS (api.weather.gov) |
 | UV, Pollen, Regen der nächsten 2 h | Open-Meteo (Air Quality: CAMS, Copernicus) |
 | Radar | [RainViewer](https://www.rainviewer.com), Karte von tile.openstreetmap.org |
