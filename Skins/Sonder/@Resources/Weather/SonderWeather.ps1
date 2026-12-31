@@ -164,7 +164,8 @@ function Get-Place {
     try {
         $r = Get-Json "https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=10&lat=$Lat&lon=$Lon&accept-language=$($Culture.TwoLetterISOLanguageName)"
         $a = $r.address
-        $p.name = @($a.city, $a.town, $a.village, $a.municipality, $a.county, $r.name | Where-Object { $_ })[0]
+        # auf See gibt es keine Adresse: dann bleiben die Koordinaten als Name
+        $nm = @($a.city, $a.town, $a.village, $a.municipality, $a.county, $r.name | Where-Object { $_ })[0]; if ($nm) { $p.name = $nm }
         $p.district = "$($a.state)"; $p.districtCode = "$($a.'ISO3166-2-lvl4')" -replace '^.*-', ''
         $p.country = "$($a.country)"; $p.countryCode = "$($a.country_code)".ToUpper()
         [IO.File]::WriteAllText($cacheFile, ($p | ConvertTo-Json -Compress), (New-Object Text.UTF8Encoding $false))
@@ -307,13 +308,15 @@ function Get-OpenMeteo {
     if ($null -eq $r -or $null -eq (@($r.hourly.temperature_2m) | Where-Object { $null -ne $_ } | Select-Object -First 1)) { $r = Get-Json ($url + 'best_match'); $script:UsedModel = 'best_match' }
     # Regionalmodelle rechnen nur 2-10 Tage: Lücken danach mit dem besten Modell füllen (gleiche Zeitachse)
     elseif ($Model -ne 'best_match' -and (@($r.daily.temperature_2m_max) -contains $null -or @($r.hourly.temperature_2m) -contains $null)) {
-        try {
-            $b = Get-Json ($url + 'best_match')
+        $b = $null
+        foreach ($try in 1, 2) { try { $b = Get-Json ($url + 'best_match') 12; break } catch { $gap = $_ } }
+        if ($b) {
             foreach ($sec in 'hourly', 'daily') { foreach ($p in $r.$sec.PSObject.Properties.Name) {
                 $a = $r.$sec.$p; $f = $b.$sec.$p
                 if ($p -eq 'time' -or $a -isnot [array] -or $f -isnot [array] -or $a.Count -ne $f.Count) { continue }
                 for ($k = 0; $k -lt $a.Count; $k++) { if ($null -eq $a[$k]) { $a[$k] = $f[$k] } } } }
-        } catch {}
+        # ohne Lückenfüllung fehlen Tage der 5-Tage-Ansicht: lieber die alten Daten behalten ([0] ist gestern)
+        } elseif (@($r.daily.temperature_2m_max)[1..5] -contains $null) { throw $gap }
     }
     $off = [TimeSpan]::FromSeconds($r.utc_offset_seconds)
     $offset = Fmt-Offset $off
@@ -446,10 +449,24 @@ function Fmt-Clock($t) {
     $days = ($t.Date - [DateTimeOffset]::UtcNow.ToOffset($script:PlaceOff).Date).Days
     if ($days -le 0) { $hm } elseif ($days -eq 1) { (T 'tomorrow ' 'morgen ') + $hm } else { $t.ToString('ddd ', $Culture) + $hm }
 }
+# Merkzettel des letzten erfolgreichen Abrufs: für welchen Ort und welche Einheit die Dateien gelten und wie lange Regenzeile und Warnung stimmen
+function Read-State { try { Get-Content (Join-Path $DataDir 'state.json') -Raw -Encoding UTF8 -ErrorAction Stop | ConvertFrom-Json } catch { $null } }
+function Write-State($warnEnd) {
+    $u = [DateTimeOffset]::UtcNow
+    # Warnung ohne Ende: nach 12 Stunden nicht mehr zeigen
+    $we = if ($warnEnd -is [DateTimeOffset]) { $warnEnd } elseif ($warnEnd) { [DateTimeOffset]::new([datetime]::SpecifyKind($warnEnd, 'Unspecified'), $script:PlaceOff) } else { $u.AddHours(12) }
+    Write-Atomic ([pscustomobject]@{ lat = $Lat; lon = $Lon; units = $Units; place = $place.name; off = ([TimeSpan]$script:PlaceOff).TotalMinutes
+        time = $u.ToUnixTimeSeconds(); warnEnd = $we.ToUnixTimeSeconds() } | ConvertTo-Json -Compress) (Join-Path $DataDir 'state.json')
+}
 # Niederschlag der nächsten 2 Stunden in 15-Minuten-Schritten (Open-Meteo, egal welcher Dienst gewählt ist)
 function Get-Nowcast {
     $none = @('', '0,0,0,0,0,0,0,0')
-    try { $r = Get-Json "https://api.open-meteo.com/v1/forecast?latitude=$Lat&longitude=$Lon&minutely_15=precipitation,snowfall&forecast_minutely_15=12&timezone=auto" } catch { return $none }
+    try { $r = Get-Json "https://api.open-meteo.com/v1/forecast?latitude=$Lat&longitude=$Lon&minutely_15=precipitation,snowfall&forecast_minutely_15=12&timezone=auto" } catch {
+        $script:NowcastFail = $true
+        # MET Norway hat den Zeitversatz des Orts nur von hier: den letzten bekannten weiterverwenden
+        $st = Read-State; if ($st -and $st.lat -eq $Lat -and $st.lon -eq $Lon) { if ($Provider -eq 'metno') { $script:PlaceOff = [TimeSpan]::FromMinutes($st.off) } }
+        return $none
+    }
     $off = $script:PlaceOff = [TimeSpan]::FromSeconds($r.utc_offset_seconds); $now = [DateTimeOffset]::UtcNow.ToOffset($off); $m = $r.minutely_15
     $slots = @(for ($k = 0; $k -lt @($m.time).Count; $k++) {
         $t = [DateTimeOffset]::new([datetime]::ParseExact($m.time[$k], "yyyy-MM-dd'T'HH:mm", $Inv), $off)
@@ -622,7 +639,9 @@ function Write-Info([string]$cc) {
     # kurz, damit die Zeile auch in schmalen Skins einzeilig bleibt; Tooltip sagt, was es ist
     $stand = (Get-Date).ToString($Culture.DateTimeFormat.ShortTimePattern, $Culture)
     if ($script:AlertFail) { $stand += ' · ⚠ ' + (T 'warnings unavailable' 'Warnungen fehlen') }
+    if ($script:NowcastFail) { $stand += ' · ⚠ ' + (T 'no rain outlook' 'Regenvorschau fehlt') }
     Write-Atomic ("source=$(Get-SourceName)`nstand=$stand`nwarnlevel=$lvl`nwarntext=$($wtext -replace '\s+', ' ')`nwarnurl=$wurl`nrain=$($nc[0])`nbars=$($nc[1])`nextra=$(Get-AirExtra)`ntz=$([int]($script:PlaceOff - [DateTimeOffset]::Now.Offset).TotalMinutes)`nend=1`n") (Join-Path $DataDir 'info.txt')
+    Write-State $(if ($warn.Count) { $warn[0][3] })
 }
 
 # mehrere Wetter-Skins rufen zur selben Sekunde ab: nacheinander schreiben (Windows gibt die Sperre beim Beenden frei)
@@ -679,8 +698,26 @@ try {
     [IO.File]::WriteAllText((Join-Path $DataDir 'last-error.txt'), "$(Get-Date -Format s) [$Provider/$Model] $($_.Exception.Message)", (New-Object Text.UTF8Encoding $false))
     # in der Quellzeile sichtbar machen (Infozeile liest stand=)
     $ip = Join-Path $DataDir 'info.txt'
-    if (Test-Path $ip) { try { $m = ($_.Exception.Message -replace '\s+', ' '); if ($m.Length -gt 70) { $m = $m.Substring(0, 70) + '…' }
-        [IO.File]::WriteAllText($ip, ([IO.File]::ReadAllText($ip) -replace '(?m)^stand=.*$', "stand=⚠ $m"), (New-Object Text.UTF8Encoding $false)) } catch {} }
+    $m = ($_.Exception.Message -replace '\s+', ' '); if ($m.Length -gt 60) { $m = $m.Substring(0, 60) + '…' }
+    try {
+        # erster Start ohne Netz: es gibt noch keine Datei
+        $t = if (Test-Path $ip) { [IO.File]::ReadAllText($ip) } else { "source=$(Get-SourceName)`nstand=`nwarnlevel=0`nwarntext=`nwarnurl=`nrain=`nbars=0,0,0,0,0,0,0,0`nextra=`ntz=0`nend=1`n" }
+        $st = Read-State; $noWarn = $false; $noRain = $false
+        if ($st) {
+            $now = [DateTimeOffset]::UtcNow.ToUnixTimeSeconds(); $at = [DateTimeOffset]::FromUnixTimeSeconds($st.time).LocalDateTime
+            $noWarn = $now -gt $st.warnEnd; $noRain = $now - $st.time -gt 7200
+            $m = $(if ($at.Date -ne (Get-Date).Date) { $at.ToString('ddd ', $Culture) }) + $at.ToString($Culture.DateTimeFormat.ShortTimePattern, $Culture) + " · $m"
+            # Ort oder Einheit gewechselt: die Werte im Skin gehören noch zum alten Stand
+            if ($st.lat -ne $Lat -or $st.lon -ne $Lon) { $m = (T 'still data from {0}' 'noch Daten von {0}') -f $st.place; $noWarn = $noRain = $true }
+            elseif ($st.units -ne $Units) { $m = (T 'still in the old units' 'noch in der alten Einheit') + " · $m" }
+        }
+        # Auswertung statt Text als Ersatz: ein $ in der Meldung hätte sonst eine Bedeutung
+        $set = { param($k, $v) $script:t = [regex]::Replace($script:t, "(?m)^$k=.*$", [Text.RegularExpressions.MatchEvaluator] { "$k=$v" }.GetNewClosure()) }
+        & $set 'stand' "⚠ $m"
+        if ($noWarn) { & $set 'warnlevel' '0'; & $set 'warntext' '' }
+        if ($noRain) { & $set 'rain' ''; & $set 'bars' '0,0,0,0,0,0,0,0' }
+        Write-Atomic $t $ip
+    } catch {}
     Write-Output "SonderWeather: $($_.Exception.Message)"
     exit 1
 }
