@@ -2,7 +2,7 @@
 # Die System-Skins lesen die Werte dann per WebParser über die SensorId (Rohwert "RawValue", feste Einheiten).
 # Ausgabe: "ok" (Datei neu geschrieben), "same" (nichts geändert), dahinter "none", wenn die CPU-Temperatur fehlt; "offline" (Webserver nicht erreichbar) oder "error".
 # -DisksOnly 1: nur die Laufwerke neu zuordnen, alles andere in der Datei bleibt.
-param([int]$Port = 8085, [string]$Out = (Join-Path $PSScriptRoot '..\LHM-Sensors.inc'), [string]$Json = '', [int]$Threads = [Environment]::ProcessorCount, [int]$DisksOnly = 0)
+param([int]$Port = 8085, [string]$Out = (Join-Path $PSScriptRoot '..\LHM-Sensors.inc'), [string]$Json = '', [int]$Threads = [Environment]::ProcessorCount, [int]$DisksOnly = 0, [string]$Stamp = '')
 $ErrorActionPreference = 'Stop'
 trap { 'error'; exit 1 }  # etwa Datei gesperrt oder schreibgeschützt: die Einstellungen zeigen es an
 try {
@@ -109,16 +109,23 @@ foreach ($c in [char[]]'ABCDEFGHIJKLMNOPQRSTUVWXYZ') {
 $mx = New-Object Threading.Mutex $false, 'Local\SonderLhmSensors'
 try { [void]$mx.WaitOne(15000) } catch { }
 $old = $(if (Test-Path $Out) { [IO.File]::ReadAllText($Out) } else { '' })
-# Von Hand eingetragene SensorId behalten, solange die Erkennung dort nichts findet und es den Sensor gibt (Laufwerke: nur ohne eigenen Treffer und wenn kein anderes den Sensor hat, denn ihre Nummern wechseln)
+# Von Hand eingetragene SensorId behalten, solange die Erkennung dort nichts findet und es den Sensor gibt (Laufwerke: nur ohne eigenen Treffer, wenn kein anderes den Sensor hat und er nicht von hier stammt, denn ihre Nummern wechseln)
 $known = @{}; foreach ($h in $hw) { foreach ($s in $h.Sensors) { $known[[string]$s.SensorId] = 1; $known[(Get-Rx $s)] = 1 } }
+# lhmAutoDisks: selbst erkannte Zuordnungen (C=<SensorId>;...), alles andere in der Datei ist von Hand
+$autoOld = $(if ($old -match '(?m)^lhmAutoDisks=([^\r\n]*)') { $Matches[1] } else { '' })
+$v['lhmAutoDisks'] = $(if ($noLetters) { $autoOld } else { @(foreach ($c in [char[]]'ABCDEFGHIJKLMNOPQRSTUVWXYZ') { $a = $v["LHM-SMART-Disk$($c)Temp"]; if ($a -ne 'none') { "$c=$a" } }) -join ';' })
 foreach ($k in @($v.Keys)) {
-    if ($k -match '^LHM-SMART-Disk(\w)Temp$' -and -not $noLetters -and -not $letters.ContainsKey($Matches[1])) { continue }
+    if ($k -match '^LHM-SMART-Disk(\w)Temp$' -and -not $noLetters) {
+        $c = $Matches[1]
+        if (-not $letters.ContainsKey($c) -or ($old -match "(?m)^$k=(\S+)\s*$" -and ($autoOld -split ';') -contains "$c=$($Matches[1])")) { continue }
+    }
     if ($v[$k] -eq 'none' -and $old -match "(?m)^$([regex]::Escape($k))=(\S+)\s*$" -and $known.ContainsKey($Matches[1]) -and ($k -notlike 'LHM-SMART-*' -or $noLetters -or @($v.Values) -notcontains $Matches[1])) { $v[$k] = $Matches[1] }
 }
 if ($v['LHM-CPU0-PackageTemp'] -ne 'none') { $v['lhmFound'] = 1 }
 
 if ($DisksOnly -and $old) {
-    $text = [regex]::Replace($old, '(?m)^(LHM-SMART-Disk\wTemp)=[^\r\n]*', [Text.RegularExpressions.MatchEvaluator] { param($m) "$($m.Groups[1].Value)=$($v[$m.Groups[1].Value])" })
+    if ($old -notmatch '(?m)^lhmAutoDisks=') { $old = $old -replace '(?m)^\[Variables\](\r?\n)', '[Variables]$1lhmAutoDisks=$1' }
+    $text = [regex]::Replace($old, '(?m)^(LHM-SMART-Disk\wTemp|lhmAutoDisks)=[^\r\n]*', [Text.RegularExpressions.MatchEvaluator] { param($m) "$($m.Groups[1].Value)=$($v[$m.Groups[1].Value])" })
 } else {
     $sb = New-Object System.Text.StringBuilder
     [void]$sb.AppendLine('; Von LhmSensors.ps1 erzeugt (LibreHardwareMonitor). Neu erkennen: Einstellungen -> System erweitert -> Sensoren erkennen.')
@@ -127,6 +134,14 @@ if ($DisksOnly -and $old) {
     $text = $sb.ToString()
 }
 $none = $(if ($v['lhmFound']) { '' } else { ' none' })
-if ($old -eq $text) { "same$(if ($DisksOnly) { ' disks' })$none"; exit 0 }
+# lhmStamp: Zeit der letzten Änderung. Hat der Skin (-Stamp) einen älteren Stand geladen, meldet auch eine unveränderte Datei "ok"
+$rx = '(?m)^lhmStamp=(\d*)[^\n]*\n'
+$oldStamp = $(if ($old -match $rx -and $Matches[1]) { $Matches[1] } else { '0' })
+$plain = $text -replace $rx, ''
+if (($old -replace $rx, '') -eq $plain) {
+    if ($Stamp -and $Stamp -notmatch '^\d+$') { $Stamp = '0' }
+    "$(if ($Stamp -and $Stamp -ne $oldStamp) { 'ok' } else { 'same' })$none"; exit 0
+}
+$text = $plain -replace '(?m)^\[Variables\](\r?\n)', "[Variables]`$1lhmStamp=$([DateTime]::UtcNow.Ticks)`$1"
 [IO.File]::WriteAllText($Out, $text, [Text.Encoding]::Unicode)
 "ok$none"
