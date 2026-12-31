@@ -111,13 +111,13 @@ try { [void]$mx.WaitOne(15000) } catch { }
 $old = $(if (Test-Path $Out) { [IO.File]::ReadAllText($Out) } else { '' })
 # Von Hand eingetragene SensorId behalten, solange die Erkennung dort nichts findet und es den Sensor gibt (Laufwerke: nur ohne eigenen Treffer, wenn kein anderes den Sensor hat und er nicht von hier stammt, denn ihre Nummern wechseln)
 $known = @{}; foreach ($h in $hw) { foreach ($s in $h.Sensors) { $known[[string]$s.SensorId] = 1; $known[(Get-Rx $s)] = 1 } }
-# lhmAutoDisks: selbst erkannte Zuordnungen (C=<SensorId>;...), alles andere in der Datei ist von Hand
-$autoOld = $(if ($old -match '(?m)^lhmAutoDisks=([^\r\n]*)') { $Matches[1] } else { '' })
+# lhmAutoDisks: selbst erkannte Zuordnungen (C=<SensorId>;...), alles andere in der Datei ist von Hand. "?" oder fehlt (ältere Version): alle gelten als selbst erkannt
+$autoOld = $(if ($old -match '(?m)^lhmAutoDisks=([^\r\n]*)') { $Matches[1] } else { '?' })
 $v['lhmAutoDisks'] = $(if ($noLetters) { $autoOld } else { @(foreach ($c in [char[]]'ABCDEFGHIJKLMNOPQRSTUVWXYZ') { $a = $v["LHM-SMART-Disk$($c)Temp"]; if ($a -ne 'none') { "$c=$a" } }) -join ';' })
 foreach ($k in @($v.Keys)) {
     if ($k -match '^LHM-SMART-Disk(\w)Temp$' -and -not $noLetters) {
         $c = $Matches[1]
-        if (-not $letters.ContainsKey($c) -or ($old -match "(?m)^$k=(\S+)\s*$" -and ($autoOld -split ';') -contains "$c=$($Matches[1])")) { continue }
+        if (-not $letters.ContainsKey($c) -or $autoOld -eq '?' -or ($old -match "(?m)^$k=(\S+)\s*$" -and ($autoOld -split ';') -contains "$c=$($Matches[1])")) { continue }
     }
     if ($v[$k] -eq 'none' -and $old -match "(?m)^$([regex]::Escape($k))=(\S+)\s*$" -and $known.ContainsKey($Matches[1]) -and ($k -notlike 'LHM-SMART-*' -or $noLetters -or @($v.Values) -notcontains $Matches[1])) { $v[$k] = $Matches[1] }
 }
