@@ -417,9 +417,13 @@ function Get-MetNo {
 }
 
 function Write-Atomic([string]$text, [string]$path = $Out) {
-    $tmp = "$path.tmp"
+    # eigener Name je Prozess und mehrere Versuche: bei Volllast kann die Sperre unten ablaufen, dann schreiben zwei Abrufe zugleich
+    $tmp = "$path.$PID.tmp"
     [IO.File]::WriteAllText($tmp, $text, (New-Object Text.UTF8Encoding $false))
-    Move-Item -Force $tmp $path
+    for ($n = 1; ; $n++) {
+        try { Move-Item -Force $tmp $path; return }
+        catch { if ($n -ge 20) { Remove-Item $tmp -ErrorAction SilentlyContinue; throw }; Start-Sleep -Milliseconds (Get-Random -Minimum 20 -Maximum 120) }
+    }
 }
 
 # Infozeile unter dem Wetter (Data\info.txt): Warnband, Regen in den nächsten 2 Stunden, Quelle
