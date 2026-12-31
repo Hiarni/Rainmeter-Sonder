@@ -10,6 +10,23 @@
 
 </div>
 
+## 26.12.29
+
+- GPU reading stays at 100 % at most, even under full load
+- Weather fetch reliable even on a busy PC
+
+<details>
+<summary><picture><img align="absmiddle" src="https://cdn.jsdelivr.net/gh/Hiarni/Rainmeter-Sonder@main/docs/badges/fix-en-2.svg" alt="2 bug fixes – Show list"></picture></summary>
+
+<br>
+
+| Area | What is better now |
+|:--|:--|
+| <picture><img src="https://img.shields.io/badge/System-F59E0B?style=flat-square" alt="System"></picture> | GPU usage no longer exceeds 100 % under full load, and its bar is scaled to 100 |
+| <picture><img src="https://img.shields.io/badge/Weather-3B82F6?style=flat-square" alt="Weather"></picture> | No more "cannot create a file" message when two weather fetches overlap on a busy PC |
+
+</details>
+
 ## 26.12.28
 
 - Updates keep your settings: habits, CPU, graphics card, drives and visualizer

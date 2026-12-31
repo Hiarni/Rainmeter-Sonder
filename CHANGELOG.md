@@ -10,6 +10,23 @@
 
 </div>
 
+## 26.12.29
+
+- GPU-Anzeige bleibt auch unter Volllast bei höchstens 100 %
+- Wetterabruf auch bei ausgelastetem PC zuverlässig
+
+<details>
+<summary><picture><img align="absmiddle" src="https://cdn.jsdelivr.net/gh/Hiarni/Rainmeter-Sonder@main/docs/badges/fix-de-2.svg" alt="2 Fehlerbehebungen – Liste anzeigen"></picture></summary>
+
+<br>
+
+| Bereich | Was jetzt besser ist |
+|:--|:--|
+| <picture><img src="https://img.shields.io/badge/System-F59E0B?style=flat-square" alt="System"></picture> | GPU-Auslastung zeigt unter Volllast nicht mehr über 100 %, der Balken richtet sich nach 100 |
+| <picture><img src="https://img.shields.io/badge/Wetter-3B82F6?style=flat-square" alt="Wetter"></picture> | Keine Meldung „Datei kann nicht erstellt werden“ mehr, wenn bei ausgelastetem PC zwei Wetterabrufe zusammentreffen |
+
+</details>
+
 ## 26.12.28
 
 - Updates behalten deine Einstellungen: Gewohnheiten, CPU, Grafikkarte, Laufwerke und Visualizer
