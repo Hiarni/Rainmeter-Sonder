@@ -66,7 +66,7 @@ Choose your weather service · coloured weather warnings · "rain from 14:45" ·
 - The info box follows the mouse and shows every value per day and per hour. Text size (80–150 %), transparency and colour are adjustable.
 - If the weather location is in another time zone, sun, moon, rain and warnings are shown in its local time.
 - The warning band has the colour of the warning level; a click opens the official page.
-- The info line reports rain in the next 2 hours, UV and pollen (pollen only in Europe). Each part can be hidden.
+- The info line reports rain in the next 2 hours with the time it starts or ends, plus UV and pollen (pollen only in Europe). Hover over it to see the amount and when it is heaviest. Each part can be hidden.
 - Fetch every 5, 10, 15 or 30 minutes.
 
 **Radar and world map**

@@ -66,7 +66,7 @@ Wetterdienst frei wählbar · farbige Unwetterwarnungen · „Regen ab 14:45“ 
 - Der Infokasten folgt der Maus und zeigt alle Werte je Tag und je Stunde. Schriftgröße (80–150 %), Transparenz und Farbe sind einstellbar.
 - Liegt der Wetterort in einer anderen Zeitzone, stehen Sonne, Mond, Regen und Warnungen in der Ortszeit dort.
 - Das Warnband hat die Farbe der Warnstufe, ein Klick öffnet die amtliche Seite.
-- Die Infozeile meldet Regen der nächsten 2 Stunden, UV und Pollen (Pollen nur in Europa). Jeder Teil lässt sich ausblenden.
+- Die Infozeile meldet Regen der nächsten 2 Stunden samt Uhrzeit, wann er beginnt oder aufhört, dazu UV und Pollen (Pollen nur in Europa). Mit der Maus darüber siehst du Menge und stärksten Zeitpunkt. Jeder Teil lässt sich ausblenden.
 - Abruf alle 5, 10, 15 oder 30 Minuten.
 
 **Radar und Weltkarte**

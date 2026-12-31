@@ -465,8 +465,8 @@ function Write-State($warnEnd) {
 }
 # Niederschlag der nächsten 2 Stunden in 15-Minuten-Schritten (Open-Meteo, egal welcher Dienst gewählt ist)
 function Get-Nowcast {
-    $none = @('', '0,0,0,0,0,0,0,0')
-    try { $r = Get-Json "https://api.open-meteo.com/v1/forecast?latitude=$Lat&longitude=$Lon&minutely_15=precipitation,snowfall&forecast_minutely_15=12&timezone=auto" } catch {
+    $none = @('', '0,0,0,0,0,0,0,0', '')
+    try { $r = Get-Json "https://api.open-meteo.com/v1/forecast?latitude=$Lat&longitude=$Lon&minutely_15=precipitation,snowfall&forecast_minutely_15=97&timezone=auto" } catch {
         $script:NowcastFail = $true
         # MET Norway hat den Zeitversatz des Orts nur von hier: den letzten bekannten weiterverwenden
         $st = Read-State; if ($st -and $st.lat -eq $Lat -and $st.lon -eq $Lon) { if ($Provider -eq 'metno') { $script:PlaceOff = [TimeSpan]::FromMinutes($st.off) } }
@@ -477,22 +477,30 @@ function Get-Nowcast {
         $t = [DateTimeOffset]::new([datetime]::ParseExact($m.time[$k], "yyyy-MM-dd'T'HH:mm", $Inv), $off)
         # der Wert ist die Summe der 15 Minuten vor $t
         if ($t -gt $now) { [pscustomobject]@{ T = $t.AddMinutes(-15); P = [double]$m.precipitation[$k]; S = [double]$m.snowfall[$k] } }
-    }) | Select-Object -First 8
+    })
+    $all = @($slots); $slots = @($all | Select-Object -First 8)
     $wet = @($slots | ForEach-Object { $_.P -ge 0.1 })
     if ($wet -notcontains $true) { return $none }
+    # Ende: erste trockene Viertelstunde nach Beginn, bis zu 24 h voraus
+    $on = [array]::IndexOf($wet, $true); $end = $all | Select-Object -Skip $on | Where-Object { $_.P -lt 0.1 } | Select-Object -First 1
     $max = ($slots | Measure-Object P -Maximum).Maximum
     $snow = ($slots | Measure-Object S -Sum).Sum -gt 0
     $what = if ($snow) { T 'snow' 'Schnee' } else { T 'rain' 'Regen' }
     $label = if ($max -lt 0.3) { (T 'Light ' 'Leichter ') + $what } elseif ($max -ge 2) { (T 'Heavy ' 'Starker ') + $what } else { $Culture.TextInfo.ToTitleCase($what) }
     if ($wet[0]) {
-        $j = [array]::IndexOf($wet, $false)
-        $text = if ($j -gt 0) { "$label " + (T 'until ' 'bis ') + (Fmt-Clock $slots[$j].T) } else { $label }  # hält 2 h an: die Balken zeigen es
+        $text = if ($end) { "$label " + (T 'until ' 'bis ') + (Fmt-Clock $end.T) } else { "$label " + (T 'for 24 h' '24 Std. lang') }
     } else {
         $text = "$label " + (T 'from ' 'ab ') + (Fmt-Clock $slots[[array]::IndexOf($wet, $true)].T)
     }
     $bars = @($slots | ForEach-Object { if ($_.P -ge 0.1) { [math]::Max(12, [math]::Min(100, [int][math]::Round([math]::Sqrt($_.P / 3) * 100))) } else { 0 } })
     while ($bars.Count -lt 8) { $bars += 0 }
-    @($text, ($bars -join ','))
+    # Infokasten: Menge, stärkste Viertelstunde, Ende (falls es nicht schon in der Zeile steht)
+    $uPr = $(if ($Units -eq 'e') { 'in' } else { 'mm' }); $top = $slots | Where-Object { $_.P -eq $max } | Select-Object -First 1
+    $sum = U-Precip ($slots | Measure-Object P -Sum).Sum; $sum = if ($sum -gt 0) { $sum.ToString('0.##', $Culture) } else { '< ' + (0.01).ToString($Culture) }  # Spuren in Zoll
+    $tip = @((T 'Precipitation {0} {1} in 2 hours' 'Niederschlag {0} {1} in 2 Std.') -f $sum, $uPr)
+    if ($top.P -gt ($slots | Measure-Object P -Minimum).Minimum) { $tip += (T 'Heaviest at {0}' 'Am stärksten um {0}') -f (Fmt-Clock $top.T) }
+    if (-not $wet[0] -and $end) { $tip += (T 'Ends around {0}' 'Ende gegen {0}') -f (Fmt-Clock $end.T) }
+    @($text, ($bars -join ','), ($tip -join "`n"))
 }
 # Tage 6-15 für die aufklappbare Liste unter dem Wetter (Data\days.txt), aus der fertigen weather.com-Struktur
 function Write-Days($d) {
@@ -645,7 +653,7 @@ function Write-Info([string]$cc) {
     $stand = (Get-Date).ToString($Culture.DateTimeFormat.ShortTimePattern, $Culture)
     if ($script:AlertFail) { $stand += ' · ⚠ ' + (T 'warnings unavailable' 'Warnungen fehlen') }
     if ($script:NowcastFail) { $stand += ' · ⚠ ' + (T 'no rain outlook' 'Regenvorschau fehlt') }
-    Write-Atomic ("source=$(Get-SourceName)`nstand=$stand`nwarnlevel=$lvl`nwarntext=$($wtext -replace '\s+', ' ')`nwarnurl=$wurl`nrain=$($nc[0])`nbars=$($nc[1])`nextra=$(Get-AirExtra)`ntz=$([int]($script:PlaceOff - [DateTimeOffset]::Now.Offset).TotalMinutes)`nend=1`n") (Join-Path $DataDir 'info.txt')
+    Write-Atomic ("source=$(Get-SourceName)`nstand=$stand`nwarnlevel=$lvl`nwarntext=$($wtext -replace '\s+', ' ')`nwarnurl=$wurl`nrain=$($nc[0])`nbars=$($nc[1])`nextra=$(Get-AirExtra)`ntz=$([int]($script:PlaceOff - [DateTimeOffset]::Now.Offset).TotalMinutes)`nraintip=$($nc[2])`nend=1`n") (Join-Path $DataDir 'info.txt')
     Write-State $(if ($warn.Count) { $warn[0][3] })
 }
 
