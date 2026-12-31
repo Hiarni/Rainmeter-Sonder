@@ -30,7 +30,7 @@ Wetterdienst frei wählbar · farbige Unwetterwarnungen · „Regen ab 14:45“ 
 </tr>
 <tr>
 <td width="50%"><img src="docs/screenshots/radar-vor-ort.png" alt="Regenradar rund um den eigenen Ort"></td>
-<td width="50%"><img src="docs/screenshots/weltkarte-radar.png" alt="Weltkarte mit Regenradar und Tag-Nacht-Schatten"></td>
+<td width="50%"><img src="docs/screenshots/weltkarte-radar.png" alt="Weltkarte mit Regenradar, ISS, Weltzeit und Tag-Nacht-Schatten"></td>
 </tr>
 <tr>
 <td width="50%"><img src="docs/screenshots/wetter-einstellungen.png" alt="Wetter-Einstellungen mit Dienst-Auswahl"></td>
@@ -54,6 +54,101 @@ Wetterdienst frei wählbar · farbige Unwetterwarnungen · „Regen ab 14:45“ 
 | **Uhr und Kalender** | 12/24 h, Weltzeit, Kalender, Gewohnheits-Kalender mit Serienzähler und Notiz |
 | **System** | CPU, RAM, GPU, Temperaturen und Lüfter über [LibreHardwareMonitor](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor), Netzwerk, Papierkorb, Visualizer, Ausschalten und Neustart mit Rückfrage |
 | **Anpassen** | Größe, Farben, Schriften, Infokasten (Schrift, Transparenz, Farbe), Abruf alle 5–30 Minuten, eigene Designs speichern, Wechsel zwischen Tag- und Nacht-Design, Deutsch und Englisch |
+
+<details>
+<summary><b>Alle Funktionen im Einzelnen</b></summary>
+
+**Wetter**
+
+- Acht Varianten vom kleinen Temperaturwert, der beim Überfahren aufklappt, bis zur Fünf-Tage-Vorhersage mit Sonnen- und Mondbahn. Ein Doppelklick wechselt zur nächsten.
+- Wetterdienst frei wählbar aus 17 Diensten und nationalen Modellen, mit Empfehlung (★) für dein Land.
+- „+ 10 Tage“ klappt die Vorhersage bis 15 Tage auf, „24 Std.“ zeigt Temperaturkurve und Regen je Stunde.
+- Der Infokasten folgt der Maus und zeigt alle Werte je Tag und je Stunde. Schriftgröße (80–150 %), Transparenz und Farbe sind einstellbar.
+- Liegt der Wetterort in einer anderen Zeitzone, stehen Sonne, Mond, Regen und Warnungen in der Ortszeit dort.
+- Das Warnband hat die Farbe der Warnstufe, ein Klick öffnet die amtliche Seite.
+- Die Infozeile meldet Regen der nächsten 2 Stunden, UV und Pollen (Pollen nur in Europa). Jeder Teil lässt sich ausblenden.
+- Abruf alle 5, 10, 15 oder 30 Minuten.
+
+**Radar und Weltkarte**
+
+- Radar vor Ort zeigt den Regen der letzten 2 Stunden rund um deinen Ort. Das Mausrad ändert den Zoom, ein Doppelklick öffnet die Live-Karte.
+- Die Weltkarte zeigt Tag-Nacht-Schatten, Stadtlichter, Regenradar, die ISS mit der Zahl der Menschen im All und die nächsten fünf Raketenstarts mit Countdown.
+- Weltzeit für bis zu 15 eigene Orte direkt auf der Karte.
+- Zeitreise: durch Ziehen oder mit dem Mausrad Tageszeit und Datum der Karte ändern.
+
+**Uhr, Datum und Kalender**
+
+- Uhr waagrecht oder senkrecht, 12 oder 24 Stunden, 23 Schriften, frei dreh- und neigbar.
+- Sieben Datums-Stile, auch in Handschrift oder mit großer Tageszahl.
+- Der Monatskalender hat eine Notizliste: Klick auf den Monatsnamen klappt sie auf. Auf Wunsch öffnet ein Klick auf einen Tag Google Kalender.
+- Gewohnheits-Kalender für bis zu fünf Gewohnheiten mit Jahres- und Monatsansicht, Serienzähler auch über Neujahr und Erinnerung zu fester Uhrzeit.
+
+**System und Netzwerk**
+
+- System zeigt CPU, RAM, Auslagerungsdatei, GPU und Temperatur, ein Klick auf den Titel öffnet den Task-Manager.
+- System erweitert zeigt dazu Takt, Spannung, Lüfter, Grafikspeicher und bis zu 10 Laufwerke mit Tempo und Belegung. Bei neuen Intel-CPUs werden die Leistungs- und Effizienzkerne richtig zugeordnet.
+- Netzwerk zeigt WLAN, lokale und öffentliche IP und das Tempo, wahlweise in Bit/s wie beim Internetanbieter oder in Byte/s.
+- Schalter für WLAN, Bluetooth, Lautstärke und Helligkeit. Mittelklick auf Bluetooth wechselt das Audiogerät.
+- Sperren und Ruhezustand mit einem Klick. Ausschalten und Neustart fragen mit „OK?“ nach, erst der zweite Klick führt aus.
+- Papierkorb mit Zahl der Dateien: Linksklick öffnet, Rechtsklick leert ihn.
+
+**Visualizer**
+
+- Fünf Arten, die sich zur Musik bewegen: Light, Wave, Centaur, Stargazer und Linear. Dazu sieben fertige Vorlagen und eigene.
+- Der Ruhezustand-Helfer lädt den Visualizer nur, solange etwas abgespielt wird.
+
+**Anpassen**
+
+- Designs speichern Layout, Hintergrund und Aussehen mit einem Klick. Drei liegen bei: Sonder Layout, Lunar und Wald.
+- Ein Design ändert nur das Aussehen: Sprache, Einheiten, Orte, Gewohnheiten und Wetterdienst bleiben.
+- Der Design-Wechsler schaltet bei Sonnenauf- und -untergang zwischen Tag- und Nacht-Design um.
+- Farben mit Regler, als RGB oder HEX, oder mit der Pipette vom Bildschirm. „Alle Akzentfarben“ ändert alle auf einmal.
+- Einstellungen komplett auf Deutsch und Englisch, Zeit und Datum in rund 30 Sprachen. Schriftgröße der Fenster 70–100 %.
+- Updates behalten deine Einstellungen: auch Gewohnheiten, CPU, Grafikkarte, Laufwerke und Visualizer.
+- Der Update-Hinweis in den Einstellungen meldet neue Versionen und lässt sich abschalten.
+
+</details>
+
+<details>
+<summary><b>Weitere Ansichten</b></summary>
+
+<table>
+<tr>
+<td width="50%"><img src="docs/screenshots/system-erweitert.png" alt="System erweitert mit CPU, RAM, GPU und Laufwerk, daneben Netzwerk"></td>
+<td width="50%"><img src="docs/screenshots/system-schalter.png" alt="System, Netzwerk, Papierkorb und die Schalter für WLAN, Bluetooth, Ruhezustand, Sperren, Neustart, Ausschalten, Lautstärke und Helligkeit"></td>
+</tr>
+</table>
+
+<img src="docs/screenshots/wetter-varianten.png" width="100%" alt="Die acht Wetter-Varianten im Vergleich">
+
+<img src="docs/screenshots/datum-stile.png" width="100%" alt="Drei der sieben Datums-Stile: Handschrift, große Tageszahl, Global">
+
+<img src="docs/screenshots/visualizer.png" width="100%" alt="Visualizer-Arten Light, Wave und Stargazer">
+
+<img src="docs/screenshots/gewohnheiten-monat.png" width="100%" alt="Gewohnheits-Kalender: Monatsansicht mit fünf Gewohnheiten">
+
+<img src="docs/screenshots/gewohnheiten-jahr.png" width="100%" alt="Gewohnheits-Kalender: Jahresansicht mit Serienzähler">
+
+<table>
+<tr>
+<td width="50%"><img src="docs/screenshots/designs.png" alt="Designs speichern und laden, Wechsel zwischen Tag und Nacht"></td>
+<td width="50%"><img src="docs/screenshots/weltkarte-einstellungen.png" alt="Einstellungen der Weltkarte mit Weltzeit-Orten"></td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/screenshots/system-einstellungen.png" alt="Einstellungen System erweitert"></td>
+<td width="50%"><img src="docs/screenshots/extras-einstellungen.png" alt="Einstellungen Extras für Schalter und Energie-Optionen"></td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/screenshots/visualizer-einstellungen.png" alt="Einstellungen des Visualizers"></td>
+<td width="50%"><img src="docs/screenshots/visualizer-vorlagen.png" alt="Vorlagen für den Visualizer"></td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/screenshots/gewohnheiten-einstellungen.png" alt="Einstellungen des Gewohnheits-Kalenders"></td>
+<td width="50%"><img src="docs/screenshots/farben-sprache.png" alt="Sprachauswahl und Farbwähler mit Pipette"></td>
+</tr>
+</table>
+
+</details>
 
 ## Was geht und was nicht
 

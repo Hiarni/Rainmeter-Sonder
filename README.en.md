@@ -30,7 +30,7 @@ Choose your weather service · coloured weather warnings · "rain from 14:45" ·
 </tr>
 <tr>
 <td width="50%"><img src="docs/screenshots/radar-vor-ort.png" alt="Rain radar around your location"></td>
-<td width="50%"><img src="docs/screenshots/weltkarte-radar.png" alt="World map with rain radar and day/night shadow"></td>
+<td width="50%"><img src="docs/screenshots/weltkarte-radar.png" alt="World map with rain radar, ISS, world time and day/night shadow"></td>
 </tr>
 <tr>
 <td width="50%"><img src="docs/screenshots/wetter-einstellungen.png" alt="Weather settings with the service list (German UI)"></td>
@@ -54,6 +54,101 @@ Choose your weather service · coloured weather warnings · "rain from 14:45" ·
 | **Clock and calendar** | 12/24 h, world time, calendar, habit calendar with streak counter and note |
 | **System** | CPU, RAM, GPU, temperatures and fans via [LibreHardwareMonitor](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor), network, recycle bin, visualizer, shut down and restart with confirmation |
 | **Customise** | size, colours, fonts, info box (text size, transparency, colour), fetch every 5–30 minutes, save your own themes, switch between a day and a night theme, German and English |
+
+<details>
+<summary><b>All features in detail</b></summary>
+
+**Weather**
+
+- Eight variants, from a small temperature that unfolds on hover to the five-day forecast with sun and moon path. A double-click switches to the next one.
+- Pick the weather service from 17 services and national models, with a recommendation (★) for your country.
+- "+ 10 days" opens the forecast up to 15 days, "24 h" shows the temperature curve and rain per hour.
+- The info box follows the mouse and shows every value per day and per hour. Text size (80–150 %), transparency and colour are adjustable.
+- If the weather location is in another time zone, sun, moon, rain and warnings are shown in its local time.
+- The warning band has the colour of the warning level; a click opens the official page.
+- The info line reports rain in the next 2 hours, UV and pollen (pollen only in Europe). Each part can be hidden.
+- Fetch every 5, 10, 15 or 30 minutes.
+
+**Radar and world map**
+
+- Local radar shows the rain of the last 2 hours around your place. The mouse wheel changes the zoom, a double-click opens the live map.
+- The world map shows the day/night shadow, city lights, rain radar, the ISS with the number of people in space, and the next five rocket launches with a countdown.
+- World time for up to 15 places of your own right on the map.
+- Time travel: change the time of day and the date of the map by dragging or with the mouse wheel.
+
+**Clock, date and calendar**
+
+- Clock horizontal or vertical, 12 or 24 hours, 23 fonts, free to rotate and skew.
+- Seven date styles, including handwriting and a large day number.
+- The month calendar has a notes list: click the month name to open it. If you like, a click on a day opens Google Calendar.
+- Habit calendar for up to five habits with year and month view, a streak counter that carries on over New Year, and a reminder at a fixed time.
+
+**System and network**
+
+- System shows CPU, RAM, page file, GPU and temperature; a click on the title opens Task Manager.
+- Advanced system adds clock, voltage, fans, video memory and up to 10 drives with speed and usage. On recent Intel CPUs, performance and efficiency cores are matched correctly.
+- Network shows Wi-Fi, local and public IP and the speed, either in bit/s like your internet provider or in byte/s.
+- Switches for Wi-Fi, Bluetooth, volume and brightness. A middle click on Bluetooth changes the audio device.
+- Lock and sleep with one click. Shut down and restart ask "OK?" first; only the second click carries it out.
+- Recycle bin with the number of files: left click opens it, right click empties it.
+
+**Visualizer**
+
+- Five types that move to the music: Light, Wave, Centaur, Stargazer and Linear. Plus seven ready-made presets and your own.
+- The sleep helper loads the visualizer only while something is playing.
+
+**Customise**
+
+- Themes save layout, wallpaper and look with one click. Three are included: Sonder Layout, Lunar and Wald.
+- A theme changes only the look: language, units, places, habits and weather service stay as they are.
+- The theme switcher changes between a day and a night theme at sunrise and sunset.
+- Colours by slider, as RGB or HEX, or picked from the screen with the eyedropper. "All accent colours" changes them all at once.
+- Settings completely in German and English, time and date in about 30 languages. Text size of the windows 70–100 %.
+- Updates keep your settings: habits, CPU, graphics card, drives and visualizer included.
+- The update notice in the settings reports new versions and can be turned off.
+
+</details>
+
+<details>
+<summary><b>More views</b></summary>
+
+<table>
+<tr>
+<td width="50%"><img src="docs/screenshots/system-erweitert.png" alt="Advanced system with CPU, RAM, GPU and drive, next to it the network skin"></td>
+<td width="50%"><img src="docs/screenshots/system-schalter.png" alt="System, network, recycle bin and the switches for Wi-Fi, Bluetooth, sleep, lock, restart, shut down, volume and brightness"></td>
+</tr>
+</table>
+
+<img src="docs/screenshots/wetter-varianten.png" width="100%" alt="The eight weather variants compared">
+
+<img src="docs/screenshots/datum-stile.png" width="100%" alt="Three of the seven date styles: handwriting, large day number, global">
+
+<img src="docs/screenshots/visualizer.png" width="100%" alt="Visualizer types Light, Wave and Stargazer">
+
+<img src="docs/screenshots/gewohnheiten-monat.png" width="100%" alt="Habit calendar: month view with five habits">
+
+<img src="docs/screenshots/gewohnheiten-jahr.png" width="100%" alt="Habit calendar: year view with streak counter">
+
+<table>
+<tr>
+<td width="50%"><img src="docs/screenshots/designs.png" alt="Save and load themes, switch between day and night (German UI)"></td>
+<td width="50%"><img src="docs/screenshots/weltkarte-einstellungen.png" alt="World map settings with world time places (German UI)"></td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/screenshots/system-einstellungen.png" alt="Advanced system settings (German UI)"></td>
+<td width="50%"><img src="docs/screenshots/extras-einstellungen.png" alt="Extras settings for switches and power options (German UI)"></td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/screenshots/visualizer-einstellungen.png" alt="Visualizer settings (German UI)"></td>
+<td width="50%"><img src="docs/screenshots/visualizer-vorlagen.png" alt="Visualizer presets (German UI)"></td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/screenshots/gewohnheiten-einstellungen.png" alt="Habit calendar settings (German UI)"></td>
+<td width="50%"><img src="docs/screenshots/farben-sprache.png" alt="Language selection and colour picker with eyedropper"></td>
+</tr>
+</table>
+
+</details>
 
 ## What works and what doesn't
 
