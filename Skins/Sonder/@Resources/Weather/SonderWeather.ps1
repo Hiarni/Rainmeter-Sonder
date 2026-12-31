@@ -231,6 +231,9 @@ function New-Daily($days, [string]$offset) {
     $p = [ordered]@{ cloudCover = @(); dayOrNight = @(); daypartName = @(); iconCode = @(); iconCodeExtend = @(); narrative = @(); precipChance = @(); precipType = @(); qpf = @(); qpfSnow = @(); qualifierCode = @(); qualifierPhrase = @(); relativeHumidity = @(); snowRange = @(); temperature = @(); temperatureHeatIndex = @(); temperatureWindChill = @(); thunderCategory = @(); thunderIndex = @(); uvDescription = @(); uvIndex = @(); windDirection = @(); windDirectionCardinal = @(); windPhrase = @(); windSpeed = @(); wxPhraseLong = @(); wxPhraseShort = @() }
     $n = 0
     foreach ($x in $days) {
+        # Tag ohne Werte (Lücke im Regionalmodell): Symbol 44 "keine Daten", kein Text
+        $gap = $null -eq $x.Max
+        if ($gap) { $x.IconDay = $x.IconNight = 44 }
         $date = [datetime]$x.Date
         $o = Get-DayOffset $date $offset
         $astro = if ($n -lt 7) { Get-MoonTimes $date (Fmt-Offset $o) } else { $null }
@@ -245,7 +248,7 @@ function New-Daily($days, [string]$offset) {
         $d.moonriseTimeLocal += $mr; $d.moonriseTimeUtc += 0; $d.moonsetTimeLocal += $ms; $d.moonsetTimeUtc += 0
         # Kurztext für "Heute:"/Tooltips (Open-Meteo und MET liefern keinen); ohne Komma, die Skin-Regex trennt daran
         $pop = if ($null -ne $x.Pop) { ' ' + ((T 'Precipitation {0} %.' 'Niederschlag {0} %.') -f [math]::Round($x.Pop)) } else { '' }
-        $d.narrative += ('{0}. {1} {2}° / {3}°.{4}' -f $Phrase[[int]$x.IconDay], (T 'High/low' 'Höchst/Tiefst'), (U-Temp $x.Max), (U-Temp $x.Min), $pop); $d.qpf += U-Precip $x.Rain; $d.qpfSnow += U-Snow $x.Snow
+        $d.narrative += $(if ($gap) { '' } else { '{0}. {1} {2}° / {3}°.{4}' -f $Phrase[[int]$x.IconDay], (T 'High/low' 'Höchst/Tiefst'), (U-Temp $x.Max), (U-Temp $x.Min), $pop }); $d.qpf += U-Precip $x.Rain; $d.qpfSnow += U-Snow $x.Snow
         $d.sunriseTimeLocal += $sr; $d.sunriseTimeUtc += 0; $d.sunsetTimeLocal += $ss; $d.sunsetTimeUtc += 0
         $d.temperatureMax += U-Temp $x.Max; $d.temperatureMin += U-Temp $x.Min
         $d.validTimeLocal += ($date.ToString("yyyy-MM-dd'T'07:00:00", $Inv) + $offset.Replace(':', '')); $d.validTimeUtc += 0
@@ -253,7 +256,7 @@ function New-Daily($days, [string]$offset) {
             $icon = if ($part -eq 'D') { $x.IconDay } else { $x.IconNight }
             $name = if ($n -eq 0) { if ($part -eq 'D') { T 'Today' 'Heute' } else { T 'Tonight' 'Heute Nacht' } } elseif ($part -eq 'D') { $dn.GetDayName($date.DayOfWeek) } else { (T '{0} night' '{0} Nacht') -f $dn.GetDayName($date.DayOfWeek) }
             $p.cloudCover += $null; $p.dayOrNight += $part; $p.daypartName += $name; $p.iconCode += $icon; $p.iconCodeExtend += $icon * 100
-            $p.narrative += ('{0}. {1} {2}°.{3}' -f $Phrase[[int]$icon], $(if ($part -eq 'D') { T 'High' 'Höchstwert' } else { T 'Low' 'Tiefstwert' }), (U-Temp $(if ($part -eq 'D') { $x.Max } else { $x.Min })), $pop); $p.precipChance += $x.Pop; $p.precipType += $(if ($x.Snow -gt 0) { 'snow' } else { 'rain' })
+            $p.narrative += $(if ($gap) { '' } else { '{0}. {1} {2}°.{3}' -f $Phrase[[int]$icon], $(if ($part -eq 'D') { T 'High' 'Höchstwert' } else { T 'Low' 'Tiefstwert' }), (U-Temp $(if ($part -eq 'D') { $x.Max } else { $x.Min })), $pop }); $p.precipChance += $x.Pop; $p.precipType += $(if ($x.Snow -gt 0) { 'snow' } else { 'rain' })
             $p.qpf += U-Precip ($x.Rain / 2); $p.qpfSnow += U-Snow ($x.Snow / 2); $p.qualifierCode += $null; $p.qualifierPhrase += $null
             $p.relativeHumidity += $null; $p.snowRange += ''; $p.temperature += U-Temp $(if ($part -eq 'D') { $x.Max } else { $x.Min })
             $p.temperatureHeatIndex += U-Temp $x.Max; $p.temperatureWindChill += U-Temp $x.Min; $p.thunderCategory += $null; $p.thunderIndex += 0
