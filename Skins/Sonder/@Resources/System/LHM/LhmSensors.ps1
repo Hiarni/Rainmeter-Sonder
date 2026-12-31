@@ -1,8 +1,10 @@
 # Sonder: Sensoren von LibreHardwareMonitor (Webserver, data.json) erkennen und als Variablen nach LHM-Sensors.inc schreiben.
 # Die System-Skins lesen die Werte dann per WebParser über die SensorId (Rohwert "RawValue", feste Einheiten).
-# Ausgabe: "ok" (Datei neu geschrieben), "same" (nichts geändert) oder "offline" (Webserver nicht erreichbar).
-param([int]$Port = 8085, [string]$Out = (Join-Path $PSScriptRoot '..\LHM-Sensors.inc'), [string]$Json = '', [int]$Threads = [Environment]::ProcessorCount)
+# Ausgabe: "ok" (Datei neu geschrieben), "same" (nichts geändert), dahinter "none", wenn die CPU-Temperatur fehlt; "offline" (Webserver nicht erreichbar) oder "error".
+# -DisksOnly 1: nur die Laufwerke neu zuordnen, alles andere in der Datei bleibt.
+param([int]$Port = 8085, [string]$Out = (Join-Path $PSScriptRoot '..\LHM-Sensors.inc'), [string]$Json = '', [int]$Threads = [Environment]::ProcessorCount, [int]$DisksOnly = 0)
 $ErrorActionPreference = 'Stop'
+trap { 'error'; exit 1 }  # etwa Datei gesperrt oder schreibgeschützt: die Einstellungen zeigen es an
 try {
     if ($Json) { $j = Get-Content -Raw -Encoding UTF8 $Json | ConvertFrom-Json }
     else { $j = Invoke-RestMethod -Uri "http://127.0.0.1:$Port/data.json" -TimeoutSec 5 -UseBasicParsing }
@@ -103,12 +105,24 @@ foreach ($c in [char[]]'ABCDEFGHIJKLMNOPQRSTUVWXYZ') {
     $v["LHM-SMART-Disk$($c)Temp"] = Get-Rx (Find-Sensor $h @('Temperature') @('^Temperature$', '^Temperature #1$', '.'))
 }
 
-$sb = New-Object System.Text.StringBuilder
-[void]$sb.AppendLine('; Von LhmSensors.ps1 erzeugt (LibreHardwareMonitor). Neu erkennen: Einstellungen -> System erweitert -> Sensoren erkennen.')
-[void]$sb.AppendLine('[Variables]')
-foreach ($k in $v.Keys) { [void]$sb.AppendLine("$k=$($v[$k])") }
-$text = $sb.ToString()
 $old = $(if (Test-Path $Out) { [IO.File]::ReadAllText($Out) } else { '' })
-if ($old -eq $text) { 'same'; exit 0 }
+# Von Hand eingetragene SensorId behalten, solange die Erkennung dort nichts findet und es den Sensor gibt (Laufwerke ausgenommen: ihre Nummern wechseln)
+$known = @{}; foreach ($h in $hw) { foreach ($s in $h.Sensors) { $known[[string]$s.SensorId] = 1; $known[(Get-Rx $s)] = 1 } }
+foreach ($k in @($v.Keys)) {
+    if ($v[$k] -eq 'none' -and $k -notlike 'LHM-SMART-*' -and $old -match "(?m)^$([regex]::Escape($k))=(\S+)\s*$" -and $known.ContainsKey($Matches[1])) { $v[$k] = $Matches[1] }
+}
+if ($v['LHM-CPU0-PackageTemp'] -ne 'none') { $v['lhmFound'] = 1 }
+
+if ($DisksOnly -and $old) {
+    $text = [regex]::Replace($old, '(?m)^(LHM-SMART-Disk\wTemp)=[^\r\n]*', [Text.RegularExpressions.MatchEvaluator] { param($m) "$($m.Groups[1].Value)=$($v[$m.Groups[1].Value])" })
+} else {
+    $sb = New-Object System.Text.StringBuilder
+    [void]$sb.AppendLine('; Von LhmSensors.ps1 erzeugt (LibreHardwareMonitor). Neu erkennen: Einstellungen -> System erweitert -> Sensoren erkennen.')
+    [void]$sb.AppendLine('[Variables]')
+    foreach ($k in $v.Keys) { [void]$sb.AppendLine("$k=$($v[$k])") }
+    $text = $sb.ToString()
+}
+$none = $(if ($v['lhmFound']) { '' } else { ' none' })
+if ($old -eq $text) { "same$none"; exit 0 }
 [IO.File]::WriteAllText($Out, $text, [Text.Encoding]::Unicode)
-'ok'
+"ok$none"
