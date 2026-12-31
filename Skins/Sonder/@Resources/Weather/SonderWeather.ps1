@@ -315,8 +315,10 @@ function Get-OpenMeteo {
                 $a = $r.$sec.$p; $f = $b.$sec.$p
                 if ($p -eq 'time' -or $a -isnot [array] -or $f -isnot [array] -or $a.Count -ne $f.Count) { continue }
                 for ($k = 0; $k -lt $a.Count; $k++) { if ($null -eq $a[$k]) { $a[$k] = $f[$k] } } } }
-        # ohne Lückenfüllung fehlen Tage der 5-Tage-Ansicht: lieber die alten Daten behalten ([0] ist gestern)
-        } elseif (@($r.daily.temperature_2m_max)[1..5] -contains $null) { throw $gap }
+        # ohne Lückenfüllung fehlen Tage der 5-Tage-Ansicht: lieber die alten Daten behalten, wenn sie zu Ort und Einheit passen ([0] ist gestern)
+        } elseif (@($r.daily.temperature_2m_max)[1..5] -contains $null) {
+            $st = Read-State; if ($st -and $st.lat -eq $Lat -and $st.lon -eq $Lon -and $st.units -eq $Units) { throw $gap }
+        }
     }
     $off = [TimeSpan]::FromSeconds($r.utc_offset_seconds)
     $offset = Fmt-Offset $off
@@ -698,7 +700,7 @@ try {
     [IO.File]::WriteAllText((Join-Path $DataDir 'last-error.txt'), "$(Get-Date -Format s) [$Provider/$Model] $($_.Exception.Message)", (New-Object Text.UTF8Encoding $false))
     # in der Quellzeile sichtbar machen (Infozeile liest stand=)
     $ip = Join-Path $DataDir 'info.txt'
-    $m = ($_.Exception.Message -replace '\s+', ' '); if ($m.Length -gt 60) { $m = $m.Substring(0, 60) + '…' }
+    $m = ($_.Exception.Message -replace '\s+', ' '); if ($m.Length -gt 60) { $m = $m.Substring(0, 60) + '…' }; $err = $m
     try {
         # erster Start ohne Netz: es gibt noch keine Datei
         $t = if (Test-Path $ip) { [IO.File]::ReadAllText($ip) } else { "source=$(Get-SourceName)`nstand=`nwarnlevel=0`nwarntext=`nwarnurl=`nrain=`nbars=0,0,0,0,0,0,0,0`nextra=`ntz=0`nend=1`n" }
@@ -708,7 +710,7 @@ try {
             $noWarn = $now -gt $st.warnEnd; $noRain = $now - $st.time -gt 7200
             $m = $(if ($at.Date -ne (Get-Date).Date) { $at.ToString('ddd ', $Culture) }) + $at.ToString($Culture.DateTimeFormat.ShortTimePattern, $Culture) + " · $m"
             # Ort oder Einheit gewechselt: die Werte im Skin gehören noch zum alten Stand
-            if ($st.lat -ne $Lat -or $st.lon -ne $Lon) { $m = (T 'still data from {0}' 'noch Daten von {0}') -f $st.place; $noWarn = $noRain = $true }
+            if ($st.lat -ne $Lat -or $st.lon -ne $Lon) { $m = ((T 'still data from {0}' 'noch Daten von {0}') -f $st.place) + " · $err"; $noWarn = $noRain = $true }
             elseif ($st.units -ne $Units) { $m = (T 'still in the old units' 'noch in der alten Einheit') + " · $m" }
         }
         # Auswertung statt Text als Ersatz: ein $ in der Meldung hätte sonst eine Bedeutung
