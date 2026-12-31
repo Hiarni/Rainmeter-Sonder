@@ -101,7 +101,7 @@ Wetterdienst frei wählbar · farbige Unwetterwarnungen · „Regen ab 14:45“ 
 
 - Designs speichern Layout, Hintergrund und Aussehen mit einem Klick. Drei liegen bei: Sonder Layout, Lunar und Wald.
 - Ein Design ändert nur das Aussehen: Sprache, Einheiten, Orte, Gewohnheiten und Wetterdienst bleiben.
-- Der Design-Wechsler schaltet bei Sonnenauf- und -untergang zwischen Tag- und Nacht-Design um.
+- Der Design-Wechsler schaltet bei Sonnenauf- und -untergang zwischen Tag- und Nacht-Design um. Was du dazwischen von Hand wählst, bleibt bis zum nächsten Wechsel.
 - Farben mit Regler, als RGB oder HEX, oder mit der Pipette vom Bildschirm. „Alle Akzentfarben“ ändert alle auf einmal.
 - Einstellungen komplett auf Deutsch und Englisch, Zeit und Datum in rund 30 Sprachen. Schriftgröße der Fenster 70–100 %.
 - Updates behalten deine Einstellungen: auch Gewohnheiten, CPU, Grafikkarte, Laufwerke und Visualizer.
@@ -155,7 +155,7 @@ Wetterdienst frei wählbar · farbige Unwetterwarnungen · „Regen ab 14:45“ 
 - Kein API-Schlüssel nötig, nur Weather.com braucht einen eigenen.
 - Amtliche Warnungen gibt es für Österreich, Deutschland und die USA, anderswo nicht.
 - MET Norway rechnet etwa 9 Tage, Weather.com liefert 12 Stunden.
-- Temperaturen und Lüfter nur mit LibreHardwareMonitor: als Administrator starten, unter Optionen → Remote Web Server den Webserver einschalten (Port 8085), dann in Sonder unter System erweitert „Sensoren erkennen“.
+- Temperaturen und Lüfter nur mit LibreHardwareMonitor: als Administrator starten, unter Optionen → Remote Web Server den Webserver einschalten (Port 8085), dann in Sonder unter System erweitert „Sensoren erkennen“. Fehlt ein Sensor oder läuft LibreHardwareMonitor nicht, steht dort ein Strich.
 - ISS-Überflugzeiten gibt es nicht mehr, weil der Dienst abgeschaltet wurde.
 - Braucht Rainmeter 5.0, also 64-Bit-Windows 10 ab 1903 oder Windows 11.
 

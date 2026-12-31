@@ -10,6 +10,51 @@
 
 </div>
 
+## 26.12.30
+
+- Gewohnheits-Kalender zählt über den Jahreswechsel richtig, Klicks treffen den richtigen Tag
+- Design-Wechsler bleibt an und lässt ein von Hand gewähltes Theme bis zum nächsten Sonnenauf- oder -untergang stehen
+- System zeigt für fehlende oder beendete Sensoren einen Strich statt alter oder falscher Werte
+- Wetter nennt nach einem Ausfall oder Ortswechsel, von wann und wo die Daten sind
+
+<details>
+<summary><picture><img align="absmiddle" src="https://cdn.jsdelivr.net/gh/Hiarni/Rainmeter-Sonder@main/docs/badges/fix-de-28.svg" alt="28 Fehlerbehebungen – Liste anzeigen"></picture></summary>
+
+<br>
+
+| Bereich | Was jetzt besser ist |
+|:--|:--|
+| <picture><img src="https://img.shields.io/badge/Kalender-D946EF?style=flat-square" alt="Kalender"></picture> | Gewohnheiten: Nach Mitternacht und zum Jahreswechsel trifft ein Klick in der Monatsansicht den richtigen Tag |
+| <picture><img src="https://img.shields.io/badge/Kalender-D946EF?style=flat-square" alt="Kalender"></picture> | Gewohnheiten: Die Serie zählt über ein Jahr hinaus und stimmt auch in Schaltjahren |
+| <picture><img src="https://img.shields.io/badge/Kalender-D946EF?style=flat-square" alt="Kalender"></picture> | Gewohnheiten: Eine Gewohnheit auszuschalten oder nachträglich abzuhaken nimmt fertigen Tagen den Haken nicht mehr weg |
+| <picture><img src="https://img.shields.io/badge/Kalender-D946EF?style=flat-square" alt="Kalender"></picture> | Gewohnheiten: Eine kurz falsch gestellte Uhr löscht nicht mehr alle Haken |
+| <picture><img src="https://img.shields.io/badge/Kalender-D946EF?style=flat-square" alt="Kalender"></picture> | Gewohnheiten: Die Mini-Ansicht zählt sofort mit, die Erinnerung öffnet den Kalender nur noch einmal |
+| <picture><img src="https://img.shields.io/badge/Kalender-D946EF?style=flat-square" alt="Kalender"></picture> | Gewohnheiten: „Zurücksetzen“ leert auch die von Hand freigeschalteten Gewohnheiten 6 bis 10 |
+| <picture><img src="https://img.shields.io/badge/Themes-8B5CF6?style=flat-square" alt="Themes"></picture> | Design-Wechsler: Er bleibt nach dem ersten Wechsel an |
+| <picture><img src="https://img.shields.io/badge/Themes-8B5CF6?style=flat-square" alt="Themes"></picture> | Design-Wechsler: Ein von Hand gewähltes Theme bleibt bis zum nächsten Sonnenauf- oder -untergang |
+| <picture><img src="https://img.shields.io/badge/Themes-8B5CF6?style=flat-square" alt="Themes"></picture> | Design-Wechsler: Klammern und andere Zeichen im Namen führen nicht mehr zu ständigem Umschalten, gelöschte Themes stören nicht mehr |
+| <picture><img src="https://img.shields.io/badge/Themes-8B5CF6?style=flat-square" alt="Themes"></picture> | Themes mit Umlauten im Namen oder einfarbigem Hintergrund lassen sich speichern und wieder laden |
+| <picture><img src="https://img.shields.io/badge/Themes-8B5CF6?style=flat-square" alt="Themes"></picture> | Themes und Visualizer funktionieren auch, wenn der Windows-Benutzername Umlaute enthält |
+| <picture><img src="https://img.shields.io/badge/Themes-8B5CF6?style=flat-square" alt="Themes"></picture> | Die Auswahl für Tag- und Nacht-Design zeigt mit dem Mausrad alle Themes |
+| <picture><img src="https://img.shields.io/badge/Themes-8B5CF6?style=flat-square" alt="Themes"></picture> | Das eigene Datumsformat bleibt beim Themewechsel erhalten |
+| <picture><img src="https://img.shields.io/badge/Themes-8B5CF6?style=flat-square" alt="Themes"></picture> | Wird nur das Design der anderen Tageshälfte geändert, bleibt das von Hand gewählte Theme |
+| <picture><img src="https://img.shields.io/badge/Wetter-3B82F6?style=flat-square" alt="Wetter"></picture> | Nach einem Ausfall zeigt die Quellzeile, von wann die Daten sind; alte Warnungen und Regenzeilen verschwinden |
+| <picture><img src="https://img.shields.io/badge/Wetter-3B82F6?style=flat-square" alt="Wetter"></picture> | Nach einem Ortswechsel steht kein Wetter des alten Orts mehr unbemerkt da, und das Radar folgt mit |
+| <picture><img src="https://img.shields.io/badge/Wetter-3B82F6?style=flat-square" alt="Wetter"></picture> | Regionale Dienste: Fehlen Tage der Vorhersage, bleiben die letzten vollständigen Daten stehen |
+| <picture><img src="https://img.shields.io/badge/Wetter-3B82F6?style=flat-square" alt="Wetter"></picture> | Orte ohne Adresse, etwa auf See, zeigen ihre Koordinaten statt eines leeren Namens |
+| <picture><img src="https://img.shields.io/badge/Wetter-3B82F6?style=flat-square" alt="Wetter"></picture> | Die empfohlene Wetterquelle stimmt gleich nach dem Ortswechsel |
+| <picture><img src="https://img.shields.io/badge/Wetter-3B82F6?style=flat-square" alt="Wetter"></picture> | Orte ohne vollständige Regionalvorhersage zeigen beim ersten Abruf die vorhandenen Tage |
+| <picture><img src="https://img.shields.io/badge/System-F59E0B?style=flat-square" alt="System"></picture> | Endet LibreHardwareMonitor, stehen Striche statt eingefrorener Werte da |
+| <picture><img src="https://img.shields.io/badge/System-F59E0B?style=flat-square" alt="System"></picture> | Fehlende Sensoren zeigen einen Strich statt 0 |
+| <picture><img src="https://img.shields.io/badge/System-F59E0B?style=flat-square" alt="System"></picture> | Laufwerkstemperaturen gehören auch nach dem Umstecken zum richtigen Laufwerk |
+| <picture><img src="https://img.shields.io/badge/System-F59E0B?style=flat-square" alt="System"></picture> | Die Gesamtmenge des Grafikspeichers stimmt auch bei wenig Belegung, Spannungen sind gekürzt |
+| <picture><img src="https://img.shields.io/badge/System-F59E0B?style=flat-square" alt="System"></picture> | Von Hand eingetragene Sensoren bleiben erhalten |
+| <picture><img src="https://img.shields.io/badge/System-F59E0B?style=flat-square" alt="System"></picture> | Die Sensorsuche sagt, wenn die CPU-Temperatur fehlt oder die Datei nicht beschreibbar ist |
+| <picture><img src="https://img.shields.io/badge/System-F59E0B?style=flat-square" alt="System"></picture> | Der CPU-Name erscheint beim Einschalten sofort, „Auto“ lernt die Höchstdrehzahl des Lüfters neu |
+| <picture><img src="https://img.shields.io/badge/System-F59E0B?style=flat-square" alt="System"></picture> | Beide System-Karten übernehmen neu erkannte Sensoren sofort, auch wenn sie gleichzeitig offen sind |
+
+</details>
+
 ## 26.12.29
 
 - GPU-Anzeige bleibt auch unter Volllast bei höchstens 100 %

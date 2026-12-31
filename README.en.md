@@ -101,7 +101,7 @@ Choose your weather service · coloured weather warnings · "rain from 14:45" ·
 
 - Themes save layout, wallpaper and look with one click. Three are included: Sonder Layout, Lunar and Wald.
 - A theme changes only the look: language, units, places, habits and weather service stay as they are.
-- The theme switcher changes between a day and a night theme at sunrise and sunset.
+- The theme switcher changes between a day and a night theme at sunrise and sunset. What you pick by hand in between stays until the next switch.
 - Colours by slider, as RGB or HEX, or picked from the screen with the eyedropper. "All accent colours" changes them all at once.
 - Settings completely in German and English, time and date in about 30 languages. Text size of the windows 70–100 %.
 - Updates keep your settings: habits, CPU, graphics card, drives and visualizer included.
@@ -155,7 +155,7 @@ Choose your weather service · coloured weather warnings · "rain from 14:45" ·
 - No API key needed; only Weather.com needs your own.
 - Official warnings exist for Austria, Germany and the USA, not elsewhere.
 - MET Norway covers about 9 days, Weather.com gives 12 hours.
-- Temperatures and fans need LibreHardwareMonitor: run it as administrator, turn on the web server under Options → Remote Web Server (port 8085), then click "Detect sensors" under Advanced system in Sonder.
+- Temperatures and fans need LibreHardwareMonitor: run it as administrator, turn on the web server under Options → Remote Web Server (port 8085), then click "Detect sensors" under Advanced system in Sonder. If a sensor is missing or LibreHardwareMonitor is not running, a dash is shown.
 - ISS pass times are gone because the service was shut down.
 - Needs Rainmeter 5.0, that is 64-bit Windows 10 version 1903 or later, or Windows 11.
 

@@ -10,6 +10,51 @@
 
 </div>
 
+## 26.12.30
+
+- Habit calendar counts correctly across the turn of the year, clicks hit the right day
+- Theme switcher stays on and keeps a theme picked by hand until the next sunrise or sunset
+- System shows a dash for missing or ended sensors instead of old or wrong values
+- After an outage or a change of location, weather tells you when and where the data is from
+
+<details>
+<summary><picture><img align="absmiddle" src="https://cdn.jsdelivr.net/gh/Hiarni/Rainmeter-Sonder@main/docs/badges/fix-en-28.svg" alt="28 bug fixes – Show list"></picture></summary>
+
+<br>
+
+| Area | What is better now |
+|:--|:--|
+| <picture><img src="https://img.shields.io/badge/Calendar-D946EF?style=flat-square" alt="Calendar"></picture> | Habits: after midnight and at the turn of the year, a click in the month view hits the right day |
+| <picture><img src="https://img.shields.io/badge/Calendar-D946EF?style=flat-square" alt="Calendar"></picture> | Habits: the streak counts beyond one year and is right in leap years too |
+| <picture><img src="https://img.shields.io/badge/Calendar-D946EF?style=flat-square" alt="Calendar"></picture> | Habits: turning a habit off or ticking it later no longer unticks finished days |
+| <picture><img src="https://img.shields.io/badge/Calendar-D946EF?style=flat-square" alt="Calendar"></picture> | Habits: a briefly wrong clock no longer clears all ticks |
+| <picture><img src="https://img.shields.io/badge/Calendar-D946EF?style=flat-square" alt="Calendar"></picture> | Habits: the mini view updates at once, the reminder opens the calendar only once |
+| <picture><img src="https://img.shields.io/badge/Calendar-D946EF?style=flat-square" alt="Calendar"></picture> | Habits: "Reset" also clears habits 6 to 10 if you enabled them by hand |
+| <picture><img src="https://img.shields.io/badge/Themes-8B5CF6?style=flat-square" alt="Themes"></picture> | Theme switcher: it stays on after the first change |
+| <picture><img src="https://img.shields.io/badge/Themes-8B5CF6?style=flat-square" alt="Themes"></picture> | Theme switcher: a theme picked by hand stays until the next sunrise or sunset |
+| <picture><img src="https://img.shields.io/badge/Themes-8B5CF6?style=flat-square" alt="Themes"></picture> | Theme switcher: brackets and other characters in names no longer cause constant switching, deleted themes no longer get in the way |
+| <picture><img src="https://img.shields.io/badge/Themes-8B5CF6?style=flat-square" alt="Themes"></picture> | Themes with umlauts in the name or a solid background can be saved and loaded again |
+| <picture><img src="https://img.shields.io/badge/Themes-8B5CF6?style=flat-square" alt="Themes"></picture> | Themes and visualizers also work when the Windows user name contains umlauts |
+| <picture><img src="https://img.shields.io/badge/Themes-8B5CF6?style=flat-square" alt="Themes"></picture> | The day and night theme lists show all themes with the mouse wheel |
+| <picture><img src="https://img.shields.io/badge/Themes-8B5CF6?style=flat-square" alt="Themes"></picture> | Your own date format is kept when changing themes |
+| <picture><img src="https://img.shields.io/badge/Themes-8B5CF6?style=flat-square" alt="Themes"></picture> | If only the theme for the other half of the day is changed, the theme picked by hand stays |
+| <picture><img src="https://img.shields.io/badge/Weather-3B82F6?style=flat-square" alt="Weather"></picture> | After an outage the source line shows how old the data is; old warnings and rain lines disappear |
+| <picture><img src="https://img.shields.io/badge/Weather-3B82F6?style=flat-square" alt="Weather"></picture> | After changing the location, weather for the old place is no longer shown unnoticed, and the radar follows |
+| <picture><img src="https://img.shields.io/badge/Weather-3B82F6?style=flat-square" alt="Weather"></picture> | Regional services: if forecast days are missing, the last complete data stays |
+| <picture><img src="https://img.shields.io/badge/Weather-3B82F6?style=flat-square" alt="Weather"></picture> | Places without an address, such as at sea, show their coordinates instead of an empty name |
+| <picture><img src="https://img.shields.io/badge/Weather-3B82F6?style=flat-square" alt="Weather"></picture> | The recommended weather source is right immediately after changing the location |
+| <picture><img src="https://img.shields.io/badge/Weather-3B82F6?style=flat-square" alt="Weather"></picture> | Places without a complete regional forecast show the available days on the first request |
+| <picture><img src="https://img.shields.io/badge/System-F59E0B?style=flat-square" alt="System"></picture> | When LibreHardwareMonitor ends, dashes appear instead of frozen values |
+| <picture><img src="https://img.shields.io/badge/System-F59E0B?style=flat-square" alt="System"></picture> | Missing sensors show a dash instead of 0 |
+| <picture><img src="https://img.shields.io/badge/System-F59E0B?style=flat-square" alt="System"></picture> | Drive temperatures belong to the right drive even after replugging |
+| <picture><img src="https://img.shields.io/badge/System-F59E0B?style=flat-square" alt="System"></picture> | Total video memory is right even at low use, voltages are shortened |
+| <picture><img src="https://img.shields.io/badge/System-F59E0B?style=flat-square" alt="System"></picture> | Manually entered sensors are kept |
+| <picture><img src="https://img.shields.io/badge/System-F59E0B?style=flat-square" alt="System"></picture> | The sensor search tells you when the CPU temperature is missing or the file cannot be written |
+| <picture><img src="https://img.shields.io/badge/System-F59E0B?style=flat-square" alt="System"></picture> | The CPU name appears at once when turned on, "Auto" relearns the maximum fan speed |
+| <picture><img src="https://img.shields.io/badge/System-F59E0B?style=flat-square" alt="System"></picture> | Both system cards pick up newly detected sensors at once, even when open together |
+
+</details>
+
 ## 26.12.29
 
 - GPU reading stays at 100 % at most, even under full load
