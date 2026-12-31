@@ -41,7 +41,7 @@ Wetterdienst frei wählbar · farbige Unwetterwarnungen · „Regen ab 14:45“ 
 ## Schnellstart
 
 1. [Rainmeter](https://www.rainmeter.net) 5.0 oder neuer installieren.
-2. **`Sonder-v….rmskin`** aus den [Releases](../../releases/latest) doppelklicken und das Layout **Sonder Layout** laden (das Titelbild ist **Sonder - Wald**). Bei Updates bleiben deine Einstellungen erhalten.
+2. **`Sonder-v….rmskin`** aus den [Releases](../../releases/latest) doppelklicken und das Layout **Sonder Layout** laden (das Titelbild ist **Sonder - Wald**). Bei Updates bleiben deine Einstellungen erhalten; damit auch die Anordnung auf dem Desktop bleibt, im Installationsfenster den Haken zum Anwenden des Layouts („Apply included layout“) entfernen. War er gesetzt, liegt die alte Anordnung in Rainmeter unter Layouts als **@Backup**.
 3. Auf die Temperatur klicken: Ort eintragen oder erkennen lassen, unter **Daten: …** den Wetterdienst wählen. Der für dein Land empfohlene steht mit ★ direkt darunter.
 
 ## Funktionen

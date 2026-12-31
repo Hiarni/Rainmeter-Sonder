@@ -41,7 +41,7 @@ Choose your weather service · coloured weather warnings · "rain from 14:45" ·
 ## Quick start
 
 1. Install [Rainmeter](https://www.rainmeter.net) 5.0 or newer.
-2. Double-click **`Sonder-v….rmskin`** from the [releases](../../releases/latest) and load the **Sonder Layout** (the title image is **Sonder - Wald**). Your settings are kept when updating.
+2. Double-click **`Sonder-v….rmskin`** from the [releases](../../releases/latest) and load the **Sonder Layout** (the title image is **Sonder - Wald**). Your settings are kept when updating; to keep your desktop arrangement as well, untick “Apply included layout” in the installer window. If it was ticked, your old arrangement is in Rainmeter under Layouts as **@Backup**.
 3. Click the temperature: enter your place or let it be detected, and pick the weather service under **Data: …**. The one recommended for your country is right below it, marked ★.
 
 ## Features
