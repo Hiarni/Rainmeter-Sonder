@@ -98,18 +98,22 @@ for ($g = 0; $g -lt 4; $g++) {
 # Laufwerke: Buchstabe -> Datenträgernummer -> Speicher-Hardware /<typ>/<nummer>
 $byNum = @{}
 foreach ($h in $hw) { if ($h.Id -match '^/(ata|scsi|nvme|usb|sd|mmc|raid|sas|ahci|virtual|disk|hdd|ssd)/(\d+)$') { $byNum[[int]$Matches[2]] = $h } }
-$letters = @{}
-try { foreach ($pt in Get-Partition -ErrorAction Stop | Where-Object { $_.DriveLetter }) { $letters[[string]$pt.DriveLetter] = [int]$pt.DiskNumber } } catch { }
+$letters = @{}; $noLetters = $false
+try { foreach ($pt in Get-Partition -ErrorAction Stop | Where-Object { $_.DriveLetter }) { $letters[[string]$pt.DriveLetter] = [int]$pt.DiskNumber } } catch { $noLetters = $true }
 foreach ($c in [char[]]'ABCDEFGHIJKLMNOPQRSTUVWXYZ') {
     $h = $(if ($letters.ContainsKey([string]$c)) { $byNum[$letters[[string]$c]] } else { $null })
     $v["LHM-SMART-Disk$($c)Temp"] = Get-Rx (Find-Sensor $h @('Temperature') @('^Temperature$', '^Temperature #1$', '.'))
 }
 
+# System und System erweitert erkennen beim ersten Start gleichzeitig: nacheinander lesen und schreiben
+$mx = New-Object Threading.Mutex $false, 'Local\SonderLhmSensors'
+try { [void]$mx.WaitOne(15000) } catch { }
 $old = $(if (Test-Path $Out) { [IO.File]::ReadAllText($Out) } else { '' })
-# Von Hand eingetragene SensorId behalten, solange die Erkennung dort nichts findet und es den Sensor gibt (Laufwerke ausgenommen: ihre Nummern wechseln)
+# Von Hand eingetragene SensorId behalten, solange die Erkennung dort nichts findet und es den Sensor gibt (Laufwerke: nur ohne eigenen Treffer und wenn kein anderes den Sensor hat, denn ihre Nummern wechseln)
 $known = @{}; foreach ($h in $hw) { foreach ($s in $h.Sensors) { $known[[string]$s.SensorId] = 1; $known[(Get-Rx $s)] = 1 } }
 foreach ($k in @($v.Keys)) {
-    if ($v[$k] -eq 'none' -and $k -notlike 'LHM-SMART-*' -and $old -match "(?m)^$([regex]::Escape($k))=(\S+)\s*$" -and $known.ContainsKey($Matches[1])) { $v[$k] = $Matches[1] }
+    if ($k -match '^LHM-SMART-Disk(\w)Temp$' -and -not $noLetters -and -not $letters.ContainsKey($Matches[1])) { continue }
+    if ($v[$k] -eq 'none' -and $old -match "(?m)^$([regex]::Escape($k))=(\S+)\s*$" -and $known.ContainsKey($Matches[1]) -and ($k -notlike 'LHM-SMART-*' -or $noLetters -or @($v.Values) -notcontains $Matches[1])) { $v[$k] = $Matches[1] }
 }
 if ($v['LHM-CPU0-PackageTemp'] -ne 'none') { $v['lhmFound'] = 1 }
 
@@ -123,6 +127,6 @@ if ($DisksOnly -and $old) {
     $text = $sb.ToString()
 }
 $none = $(if ($v['lhmFound']) { '' } else { ' none' })
-if ($old -eq $text) { "same$none"; exit 0 }
+if ($old -eq $text) { "same$(if ($DisksOnly) { ' disks' })$none"; exit 0 }
 [IO.File]::WriteAllText($Out, $text, [Text.Encoding]::Unicode)
 "ok$none"
