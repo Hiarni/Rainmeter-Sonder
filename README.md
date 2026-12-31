@@ -119,6 +119,8 @@ Wetterdienst frei wählbar · farbige Unwetterwarnungen · „Regen ab 14:45“ 
 </tr>
 </table>
 
+<img src="docs/screenshots/regen-vorschau.png" width="100%" alt="Regenzeile unter dem Wetter: links „Regen bis 17:30“, rechts „Regen ab 14:00“ mit geöffnetem Infofeld">
+
 <img src="docs/screenshots/wetter-varianten.png" width="100%" alt="Die acht Wetter-Varianten im Vergleich">
 
 <img src="docs/screenshots/datum-stile.png" width="100%" alt="Drei der sieben Datums-Stile: Handschrift, große Tageszahl, Global">

@@ -119,6 +119,8 @@ Choose your weather service · coloured weather warnings · "rain from 14:45" ·
 </tr>
 </table>
 
+<img src="docs/screenshots/regen-vorschau.png" width="100%" alt="Rain line below the weather: rain until 17:30 on the left, rain from 14:00 with the info box open on the right (German UI)">
+
 <img src="docs/screenshots/wetter-varianten.png" width="100%" alt="The eight weather variants compared">
 
 <img src="docs/screenshots/datum-stile.png" width="100%" alt="Three of the seven date styles: handwriting, large day number, global">

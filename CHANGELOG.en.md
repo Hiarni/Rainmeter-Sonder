@@ -10,6 +10,11 @@
 
 </div>
 
+## 26.12.32
+
+- The rain line below the weather also tells you when long rain ends, up to 24 hours ahead
+- Hover over the rain line to see the amount of rain, when it is heaviest and when it ends
+
 ## 26.12.31
 
 - Habit calendar shows future days dimmed, so ticks from last year no longer look done

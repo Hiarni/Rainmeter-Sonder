@@ -10,6 +10,11 @@
 
 </div>
 
+## 26.12.32
+
+- Die Regenzeile unter dem Wetter nennt auch bei langem Regen, wann er aufhört, bis 24 Stunden voraus
+- Mit der Maus über der Regenzeile siehst du Regenmenge, stärksten Zeitpunkt und Ende
+
 ## 26.12.31
 
 - Gewohnheits-Kalender zeigt künftige Tage blass, Haken vom Vorjahr sehen nicht mehr wie erledigt aus
