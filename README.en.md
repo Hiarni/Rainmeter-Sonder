@@ -81,7 +81,7 @@ Choose your weather service · coloured weather warnings · "rain from 14:45" ·
 - Clock horizontal or vertical, 12 or 24 hours, 23 fonts, free to rotate and skew.
 - Seven date styles, including handwriting and a large day number.
 - The month calendar has a notes list: click the month name to open it. If you like, a click on a day opens Google Calendar.
-- Habit calendar for up to five habits with year and month view, a streak counter that carries on over New Year, and a reminder at a fixed time.
+- Habit calendar for up to five habits with year and month view, a streak counter that carries on over New Year, and a reminder at a fixed time. Future days are dimmed, so ticks from last year do not look done.
 
 **System and network**
 

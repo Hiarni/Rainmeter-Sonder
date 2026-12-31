@@ -10,15 +10,16 @@
 
 </div>
 
-## 26.12.30
+## 26.12.31
 
+- Gewohnheits-Kalender zeigt künftige Tage blass, Haken vom Vorjahr sehen nicht mehr wie erledigt aus
 - Gewohnheits-Kalender zählt über den Jahreswechsel richtig, Klicks treffen den richtigen Tag
 - Design-Wechsler bleibt an und lässt ein von Hand gewähltes Theme bis zum nächsten Sonnenauf- oder -untergang stehen
 - System zeigt für fehlende oder beendete Sensoren einen Strich statt alter oder falscher Werte
 - Wetter nennt nach einem Ausfall oder Ortswechsel, von wann und wo die Daten sind
 
 <details>
-<summary><picture><img align="absmiddle" src="https://cdn.jsdelivr.net/gh/Hiarni/Rainmeter-Sonder@main/docs/badges/fix-de-28.svg" alt="28 Fehlerbehebungen – Liste anzeigen"></picture></summary>
+<summary><picture><img align="absmiddle" src="https://cdn.jsdelivr.net/gh/Hiarni/Rainmeter-Sonder@main/docs/badges/fix-de-30.svg" alt="30 Fehlerbehebungen – Liste anzeigen"></picture></summary>
 
 <br>
 
@@ -44,6 +45,7 @@
 | <picture><img src="https://img.shields.io/badge/Wetter-3B82F6?style=flat-square" alt="Wetter"></picture> | Orte ohne Adresse, etwa auf See, zeigen ihre Koordinaten statt eines leeren Namens |
 | <picture><img src="https://img.shields.io/badge/Wetter-3B82F6?style=flat-square" alt="Wetter"></picture> | Die empfohlene Wetterquelle stimmt gleich nach dem Ortswechsel |
 | <picture><img src="https://img.shields.io/badge/Wetter-3B82F6?style=flat-square" alt="Wetter"></picture> | Orte ohne vollständige Regionalvorhersage zeigen beim ersten Abruf die vorhandenen Tage |
+| <picture><img src="https://img.shields.io/badge/Wetter-3B82F6?style=flat-square" alt="Wetter"></picture> | Fehlen einzelne Vorhersagetage, steht dort das Zeichen für keine Daten statt einer Wolke mit leeren Werten |
 | <picture><img src="https://img.shields.io/badge/System-F59E0B?style=flat-square" alt="System"></picture> | Endet LibreHardwareMonitor, stehen Striche statt eingefrorener Werte da |
 | <picture><img src="https://img.shields.io/badge/System-F59E0B?style=flat-square" alt="System"></picture> | Fehlende Sensoren zeigen einen Strich statt 0 |
 | <picture><img src="https://img.shields.io/badge/System-F59E0B?style=flat-square" alt="System"></picture> | Laufwerkstemperaturen gehören auch nach dem Umstecken zum richtigen Laufwerk |
@@ -52,6 +54,7 @@
 | <picture><img src="https://img.shields.io/badge/System-F59E0B?style=flat-square" alt="System"></picture> | Die Sensorsuche sagt, wenn die CPU-Temperatur fehlt oder die Datei nicht beschreibbar ist |
 | <picture><img src="https://img.shields.io/badge/System-F59E0B?style=flat-square" alt="System"></picture> | Der CPU-Name erscheint beim Einschalten sofort, „Auto“ lernt die Höchstdrehzahl des Lüfters neu |
 | <picture><img src="https://img.shields.io/badge/System-F59E0B?style=flat-square" alt="System"></picture> | Beide System-Karten übernehmen neu erkannte Sensoren sofort, auch wenn sie gleichzeitig offen sind |
+| <picture><img src="https://img.shields.io/badge/System-F59E0B?style=flat-square" alt="System"></picture> | Ein Laufwerk ohne eigenen Temperatursensor zeigt nicht mehr die Temperatur eines anderen |
 
 </details>
 

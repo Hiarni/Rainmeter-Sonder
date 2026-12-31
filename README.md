@@ -81,7 +81,7 @@ Wetterdienst frei wählbar · farbige Unwetterwarnungen · „Regen ab 14:45“ 
 - Uhr waagrecht oder senkrecht, 12 oder 24 Stunden, 23 Schriften, frei dreh- und neigbar.
 - Sieben Datums-Stile, auch in Handschrift oder mit großer Tageszahl.
 - Der Monatskalender hat eine Notizliste: Klick auf den Monatsnamen klappt sie auf. Auf Wunsch öffnet ein Klick auf einen Tag Google Kalender.
-- Gewohnheits-Kalender für bis zu fünf Gewohnheiten mit Jahres- und Monatsansicht, Serienzähler auch über Neujahr und Erinnerung zu fester Uhrzeit.
+- Gewohnheits-Kalender für bis zu fünf Gewohnheiten mit Jahres- und Monatsansicht, Serienzähler auch über Neujahr und Erinnerung zu fester Uhrzeit. Künftige Tage sind blass, damit Haken vom Vorjahr nicht wie erledigt aussehen.
 
 **System und Netzwerk**
 
