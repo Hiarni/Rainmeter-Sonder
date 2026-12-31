@@ -13,7 +13,7 @@
 ## 26.12.30
 
 - Habit calendar counts correctly across the turn of the year, clicks hit the right day
-- Theme switcher stays on and keeps a theme picked by hand until the next sunrise or sunset
+- Theme Changer stays on and keeps a theme picked by hand until the next sunrise or sunset
 - System shows a dash for missing or ended sensors instead of old or wrong values
 - After an outage or a change of location, weather tells you when and where the data is from
 
@@ -30,9 +30,9 @@
 | <picture><img src="https://img.shields.io/badge/Calendar-D946EF?style=flat-square" alt="Calendar"></picture> | Habits: a briefly wrong clock no longer clears all ticks |
 | <picture><img src="https://img.shields.io/badge/Calendar-D946EF?style=flat-square" alt="Calendar"></picture> | Habits: the mini view updates at once, the reminder opens the calendar only once |
 | <picture><img src="https://img.shields.io/badge/Calendar-D946EF?style=flat-square" alt="Calendar"></picture> | Habits: "Reset" also clears habits 6 to 10 if you enabled them by hand |
-| <picture><img src="https://img.shields.io/badge/Themes-8B5CF6?style=flat-square" alt="Themes"></picture> | Theme switcher: it stays on after the first change |
-| <picture><img src="https://img.shields.io/badge/Themes-8B5CF6?style=flat-square" alt="Themes"></picture> | Theme switcher: a theme picked by hand stays until the next sunrise or sunset |
-| <picture><img src="https://img.shields.io/badge/Themes-8B5CF6?style=flat-square" alt="Themes"></picture> | Theme switcher: brackets and other characters in names no longer cause constant switching, deleted themes no longer get in the way |
+| <picture><img src="https://img.shields.io/badge/Themes-8B5CF6?style=flat-square" alt="Themes"></picture> | Theme Changer: it stays on after the first change |
+| <picture><img src="https://img.shields.io/badge/Themes-8B5CF6?style=flat-square" alt="Themes"></picture> | Theme Changer: a theme picked by hand stays until the next sunrise or sunset |
+| <picture><img src="https://img.shields.io/badge/Themes-8B5CF6?style=flat-square" alt="Themes"></picture> | Theme Changer: brackets and other characters in names no longer cause constant switching, deleted themes no longer get in the way |
 | <picture><img src="https://img.shields.io/badge/Themes-8B5CF6?style=flat-square" alt="Themes"></picture> | Themes with umlauts in the name or a solid background can be saved and loaded again |
 | <picture><img src="https://img.shields.io/badge/Themes-8B5CF6?style=flat-square" alt="Themes"></picture> | Themes and visualizers also work when the Windows user name contains umlauts |
 | <picture><img src="https://img.shields.io/badge/Themes-8B5CF6?style=flat-square" alt="Themes"></picture> | The day and night theme lists show all themes with the mouse wheel |

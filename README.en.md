@@ -101,7 +101,7 @@ Choose your weather service · coloured weather warnings · "rain from 14:45" ·
 
 - Themes save layout, wallpaper and look with one click. Three are included: Sonder Layout, Lunar and Wald.
 - A theme changes only the look: language, units, places, habits and weather service stay as they are.
-- The theme switcher changes between a day and a night theme at sunrise and sunset. What you pick by hand in between stays until the next switch.
+- The Theme Changer switches between a day and a night theme at sunrise and sunset. What you pick by hand in between stays until the next switch.
 - Colours by slider, as RGB or HEX, or picked from the screen with the eyedropper. "All accent colours" changes them all at once.
 - Settings completely in German and English, time and date in about 30 languages. Text size of the windows 70–100 %.
 - Updates keep your settings: habits, CPU, graphics card, drives and visualizer included.
